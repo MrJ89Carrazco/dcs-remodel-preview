@@ -33,21 +33,24 @@ var I18N = {
     "hero.sub": "Websites, digital presence, advertising and visual production — designed to work together. For Mat-Su trade and service businesses.",
     "hero.scroll": "Scroll — Act I · the film is the page.",
     "commercial.eyebrow": "DCS Commercial",
-    "commercial.h": "The commercial lands here.",
-    "commercial.note": "The DCS commercial will play here — about 30–60 seconds, scored with the DCS jingle. What you see now is the scroll-driven motion study: the mark unfolding through five beats — website, vertical creative, presence, automation, launch. It plays once when it enters view. Replay is yours.",
-    "commercial.caption": "Studio concept — scroll-driven motion study",
-    "commercial.play": "Play the study", "commercial.replay": "Replay",
+    "commercial.h": "The commercial is here.",
+    "commercial.note": "Thalia’s film is the centerpiece — scroll and the page builds itself in front of you, then the full commercial plays below. Both cuts are silent for now; the DCS jingle scores them when it lands.",
+    "commercial.caption": "Thalia’s film — Concept A: Watch a Homepage Get Built. Scroll to scrub the build; Play to watch it straight through.",
+    "commercial.play": "Play the film", "commercial.replay": "Replay",
     "commercial.pause": "Pause", "commercial.resume": "Resume",
-    "commercial.score": "Score: DCS’s own branded jingle — our audio logo, laid across the whole cut.",
+    "commercial.full-h": "The full menu — 46 seconds.",
+    "commercial.full-note": "Six beats and an end card — the whole menu, no prices. Silent picture cut.",
+    "commercial.full-cap": "Plays in place, muted. The DCS jingle will score it when it lands.",
+    "commercial.score": "Score: the DCS jingle is still owed — both cuts play silent until it lands.",
     "samples.eyebrow": "Watch what we make",
     "samples.h": "Samples, labeled as samples.",
-    "samples.lead": "Samples, labeled as samples. The motion study plays here — five beats, built in the browser. Each sample sits beside its price and a book-a-call route.",
-    "samples.m-tag": "Motion study · Plays",
-    "samples.m-h": "The film is the page.",
-    "samples.m-price": "Motion study · plays in the commercial slot",
-    "samples.m-p": "Motion study — the commercial slot.",
-    "samples.m-d": "The scroll-driven motion study in the commercial slot — five beats, built in the browser, with the same choreography the film will use.",
-    "samples.m-play": "Play the motion study",
+    "samples.lead": "Samples, labeled as samples. Thalia’s film plays in the commercial slot — a homepage built before your eyes. Each sample sits beside its price and a book-a-call route.",
+    "samples.m-tag": "Thalia’s film · Plays",
+    "samples.m-h": "Watch a homepage get built.",
+    "samples.m-price": "Thalia’s film · plays in the commercial slot",
+    "samples.m-p": "Thalia’s film — the commercial slot.",
+    "samples.m-d": "Thalia’s scroll-hero film in the commercial slot — a blank page assembles the hero, three service blocks and the call button, as you scroll.",
+    "samples.m-play": "Play the film",
     "samples.call": "Book a call",
     "samples.s1-h": "UGC sample — Thalia", "samples.s1-d": "Thalia's fresh UGC sample — plays in place, captioned.", "samples.s1-p": "UGC video · from $150",
     "samples.s2-h": "Faceless sample — Thalia", "samples.s2-d": "Thalia's fresh faceless sample — plays in place, captioned.", "samples.s2-p": "Faceless video · from $60",
@@ -303,21 +306,24 @@ var I18N = {
     "hero.sub": "Sitios web, presencia digital, publicidad y producción visual: diseñados para trabajar juntos. Para los negocios de oficio y servicio de Mat-Su.",
     "hero.scroll": "Desliza — Acto I · la película es la página.",
     "commercial.eyebrow": "Comercial de DCS",
-    "commercial.h": "El comercial va aquí.",
-    "commercial.note": "El comercial de DCS se reproducirá aquí: unos 30–60 segundos, con la música del jingle de DCS. Lo que ves ahora es el estudio de movimiento con desplazamiento: la marca desplegándose en cinco actos — sitio web, creativo vertical, presencia, automatización, lanzamiento. Se reproduce una vez al entrar en vista. Puedes repetirlo.",
-    "commercial.caption": "Concepto del estudio — estudio de movimiento",
-    "commercial.play": "Reproducir el estudio", "commercial.replay": "Repetir",
+    "commercial.h": "El comercial está aquí.",
+    "commercial.note": "La película de Thalia es la pieza central: desplázate y la página se construye sola ante ti; debajo, el comercial completo. Ambos cortes son mudos por ahora; el jingle de DCS les pondrá música cuando llegue.",
+    "commercial.caption": "La película de Thalia — Concepto A: Mira cómo se construye una página. Desplázate para recorrer la construcción; Reproducir para verla de principio a fin.",
+    "commercial.play": "Reproducir la película", "commercial.replay": "Repetir",
     "commercial.pause": "Pausa", "commercial.resume": "Continuar",
-    "commercial.score": "Música: nuestro propio jingle — el audio logo de DCS, a lo largo de todo el corte.",
+    "commercial.full-h": "El menú completo — 46 segundos.",
+    "commercial.full-note": "Seis actos y una tarjeta final: todo el menú, sin precios. Corte de imagen en silencio.",
+    "commercial.full-cap": "Se reproduce aquí, en silencio. El jingle de DCS le pondrá música cuando llegue.",
+    "commercial.score": "Música: el jingle de DCS aún está pendiente; ambos cortes se reproducen en silencio hasta que llegue.",
     "samples.eyebrow": "Mira lo que hacemos",
     "samples.h": "Muestras, marcadas como muestras.",
-    "samples.lead": "Muestras, marcadas como muestras. El estudio de movimiento se reproduce aquí: cinco actos, construido en el navegador. Cada muestra junto a su precio y una ruta para agendar una llamada.",
-    "samples.m-tag": "Estudio de movimiento · Reproduce",
-    "samples.m-h": "La película es la página.",
-    "samples.m-price": "Estudio de movimiento · se reproduce en el espacio del comercial",
-    "samples.m-p": "Estudio de movimiento: el espacio del comercial.",
-    "samples.m-d": "El estudio de movimiento con desplazamiento en el espacio del comercial: cinco actos, construido en el navegador, con la misma coreografía que usará la película.",
-    "samples.m-play": "Reproducir el estudio de movimiento",
+    "samples.lead": "Muestras, marcadas como muestras. La película de Thalia se reproduce en el espacio del comercial: una página construida ante tus ojos. Cada muestra junto a su precio y una ruta para agendar una llamada.",
+    "samples.m-tag": "La película de Thalia · Reproduce",
+    "samples.m-h": "Mira cómo se construye una página.",
+    "samples.m-price": "La película de Thalia · se reproduce en el espacio del comercial",
+    "samples.m-p": "La película de Thalia: el espacio del comercial.",
+    "samples.m-d": "La película de Thalia en el espacio del comercial: una página en blanco arma el héroe, tres bloques de servicios y el botón de llamada, mientras te desplazas.",
+    "samples.m-play": "Reproducir la película",
     "samples.call": "Agenda una llamada",
     "samples.s1-h": "Muestra UGC — Thalia", "samples.s1-d": "La muestra UGC nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s1-p": "Video UGC · desde $150",
     "samples.s2-h": "Muestra sin rostro — Thalia", "samples.s2-d": "La muestra sin rostro nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s2-p": "Video sin rostro · desde $60",
@@ -597,11 +603,11 @@ if (typeof document !== "undefined") {
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       try { window.localStorage.setItem("dcs-lang", next); } catch (e) { /* private mode: session only */ }
-      if (typeof pauseBtn !== "undefined" && pauseBtn && (seq.state === "paused" || motionPaused)) {
+      if (typeof pauseBtn !== "undefined" && pauseBtn && (typeof filmState !== "undefined" && filmState === "paused" || motionPaused)) {
         pauseBtn.textContent = i18nGet(next, "commercial.resume");
       }
       if (typeof updateEstimator === "function") updateEstimator();
-      syncBeatLabel();
+      if (typeof syncTimeLabel === "function") syncTimeLabel();
     }
     document.querySelectorAll(".lang-btn").forEach(function (b) {
       b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
@@ -664,65 +670,87 @@ if (typeof document !== "undefined") {
       });
     }
 
-    /* ----- commercial stage: scroll-driven sequence, plays once ----- */
+    /* ----- commercial stage: Thalia's scroll-hero film (scrub + play) -----
+       The film is the centerpiece now; the motion study was the interim piece
+       and is retired. Scroll scrubs the film (same frames as the WebP scrub
+       sequence); Play watches it straight through. The video is muted and
+       lazy: preload stays "none" until the stage first enters view, then
+       metadata only; the full file loads on play/scrub demand. */
     var stage = document.getElementById("stage");
-    var scene = document.getElementById("stage-scene");
-    var beatLabel = document.getElementById("stage-beat-label");
+    var heroFilm = document.getElementById("hero-film");
+    var timeLabel = document.getElementById("stage-time-label");
     var playBtn = document.getElementById("stage-play");
     var replayBtn = document.getElementById("stage-replay");
     var pauseBtn = document.getElementById("stage-pause");
-    var STAGE_MS = 18000; /* elevation: 5 beats, 0–18s timing targets */
-    var seq = { state: "idle", progress: 0, timer: 0, startedAt: 0, autoPlayed: false };
+    var filmState = "idle"; /* idle | scrub | playing | paused | done */
+    var filmMetaLoaded = false;
 
-    function syncBeatLabel() {
-      if (beatLabel) beatLabel.textContent = i18nGet(lang, "stage.beat").replace("{n}", String(beatFor(seq.progress)));
+    function fmtTime(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
     }
-    function renderSeq() {
+    function syncTimeLabel() {
+      if (!timeLabel || !heroFilm || !isFinite(heroFilm.duration)) return;
+      timeLabel.textContent = fmtTime(heroFilm.currentTime) + " / " + fmtTime(heroFilm.duration);
+    }
+    function renderFilm() {
       if (!stage) return;
-      stage.setAttribute("data-state", seq.state);
-      stage.setAttribute("data-beat", String(beatFor(seq.progress)));
-      syncBeatLabel();
+      stage.setAttribute("data-state", filmState);
+      syncTimeLabel();
     }
-    function stopTimer() { if (seq.timer) { clearInterval(seq.timer); seq.timer = 0; } }
-    function runTimer() {
-      stopTimer();
-      seq.startedAt = Date.now() - seq.progress * STAGE_MS;
-      seq.timer = setInterval(function () {
-        seq.progress = clamp((Date.now() - seq.startedAt) / STAGE_MS, 0, 1);
-        renderSeq();
-        if (seq.progress >= 1) { stopTimer(); seq.state = "done"; renderSeq(); }
-      }, 50);
+    function loadFilmMeta() {
+      if (!heroFilm || filmMetaLoaded) return;
+      filmMetaLoaded = true;
+      heroFilm.preload = "metadata";
+      heroFilm.load();
     }
-    function playStudy() {
-      if (reduced) { seq.progress = 1; seq.state = "done"; renderSeq(); return; }
+    function playFilm() {
+      if (!heroFilm) return;
+      loadFilmMeta();
       motionPaused = false;
-      seq.state = "playing";
+      filmState = "playing";
       pauseBtn.textContent = i18nGet(lang, "commercial.pause");
-      renderSeq();
-      runTimer();
+      renderFilm();
+      var pr = heroFilm.play();
+      if (pr && pr.catch) pr.catch(function () { filmState = "paused"; renderFilm(); });
     }
-    function pauseAll() {
-      stopTimer();
+    function pauseFilm() {
+      if (!heroFilm) return;
+      heroFilm.pause();
       motionPaused = true;
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      if (seq.state === "playing") seq.state = "paused";
+      if (filmState === "playing") filmState = "paused";
       pauseBtn.textContent = i18nGet(lang, "commercial.resume");
-      renderSeq();
+      renderFilm();
     }
-    function resumeAll() {
+    function resumeFilm() {
       motionPaused = false;
-      if (seq.state === "paused") { seq.state = "playing"; pauseBtn.textContent = i18nGet(lang, "commercial.pause"); renderSeq(); runTimer(); }
+      if (filmState === "paused") {
+        filmState = "playing";
+        pauseBtn.textContent = i18nGet(lang, "commercial.pause");
+        renderFilm();
+        heroFilm.play();
+      }
+    }
+    if (heroFilm) {
+      heroFilm.addEventListener("timeupdate", syncTimeLabel);
+      heroFilm.addEventListener("loadedmetadata", syncTimeLabel);
+      heroFilm.addEventListener("ended", function () { filmState = "done"; renderFilm(); });
     }
     playBtn.addEventListener("click", function () {
       stage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-      seq.progress = 0; playStudy();
+      if (heroFilm) { try { heroFilm.currentTime = 0; } catch (e) { /* metadata not ready yet; play starts at 0 */ } }
+      playFilm();
     });
-    replayBtn.addEventListener("click", function () { seq.progress = 0; playStudy(); });
+    replayBtn.addEventListener("click", function () {
+      if (heroFilm) { try { heroFilm.currentTime = 0; } catch (e) { /* see above */ } }
+      playFilm();
+    });
     pauseBtn.addEventListener("click", function () {
-      if (seq.state === "paused" || motionPaused) { resumeAll(); } else { pauseAll(); }
+      if (filmState === "paused" || motionPaused) { resumeFilm(); } else { pauseFilm(); }
     });
 
-    /* sample-grid play buttons: jump to the commercial slot and play the study */
+    /* sample-grid play buttons: jump to the commercial slot and play the film */
     document.querySelectorAll("[data-play-stage]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var commercial = document.getElementById("commercial");
@@ -854,30 +882,32 @@ if (typeof document !== "undefined") {
     }
     if (autoPlay) autoPlay.addEventListener("click", autoRun);
 
-    /* scroll drives the sequence; taking the wheel cancels the timer */
+    /* scroll scrubs the film; taking the wheel (Play) cancels the scrub.
+       Scrub is user-driven (the visitor's own scroll), so it runs under
+       reduced motion too — nothing moves on its own. */
     var ticking = false;
     function onScroll() {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
         heroScroll();
-        if (!stage) return;
+        if (!stage || !heroFilm) return;
         var r = stage.getBoundingClientRect();
         var inView = r.bottom > 0 && r.top < window.innerHeight;
-        if (inView && seq.state === "idle") {
-          seq.progress = progressOf(r.top, r.height, window.innerHeight);
-          renderSeq();
+        if (inView && (filmState === "idle" || filmState === "scrub")) {
+          loadFilmMeta();
+          filmState = "scrub";
+          if (heroFilm.readyState >= 1 && isFinite(heroFilm.duration)) {
+            var target = progressOf(r.top, r.height, window.innerHeight) * heroFilm.duration;
+            if (Math.abs(heroFilm.currentTime - target) > 0.05) {
+              try { heroFilm.currentTime = target; } catch (e) { /* not seekable yet */ }
+            }
+          }
+          renderFilm();
         }
-        if (inView && seq.state === "idle" && !seq.autoPlayed && !reduced && r.top < window.innerHeight * 0.6) {
-          seq.autoPlayed = true;
-          playStudy();
-        }
-        if (!inView && seq.timer) {
-          /* scrolled away mid-play: rest the timer; resume is explicit */
-          stopTimer();
-          seq.state = "paused";
-          pauseBtn.textContent = i18nGet(lang, "commercial.resume");
-          renderSeq();
+        if (!inView && filmState === "playing") {
+          /* scrolled away mid-play: pause; resume is explicit */
+          pauseFilm();
         }
       });
     }
@@ -960,7 +990,7 @@ if (typeof document !== "undefined") {
 
     /* ----- go ----- */
     if (lang !== "en") applyLang(lang);
-    renderSeq();
+    renderFilm();
     onScroll();
     heroScroll();
     renderAdSamples();

@@ -160,42 +160,19 @@ h3 { font-size: 1.35rem; }
 /* ---------- commercial stage (plum film chapter) ---------- */
 .stage-beat { background: var(--plum); color: var(--mineral); }
 .stage {
-  position: relative; margin: 32px 0 16px; border: 2px solid var(--champagne); border-radius: var(--radius);
-  aspect-ratio: 16 / 9; overflow: hidden; background: var(--plum);
+  position: relative; margin: 32px auto 16px; max-width: 460px; border: 2px solid var(--champagne); border-radius: var(--radius);
+  aspect-ratio: 9 / 16; overflow: hidden; background: var(--plum-deep);
   box-shadow: 0 0 60px rgba(118, 82, 206, 0.35), 0 0 0 1px rgba(216, 188, 132, 0.25);
 }
-.stage-poster { position: absolute; inset: 0; pointer-events: none; /* decorative: must never cover the stage controls */ }
-.stage-poster img { width: 100%; height: 100%; object-fit: cover; }
-.stage-scene {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px;
-  padding: 24px; perspective: 1000px; background: var(--plum);
-  transform: translateY(100%); transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  pointer-events: none; /* decorative, aria-hidden: must never cover the stage controls */
-}
-.stage[data-state="playing"] .stage-scene, .stage[data-state="done"] .stage-scene { transform: translateY(0); }
-.scene-card {
-  flex: 1; max-width: 240px; min-height: 200px; padding: 18px; border-radius: 12px;
-  display: flex; flex-direction: column; gap: 8px;
-  transform: translateY(24px) rotateY(10deg);
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  background: var(--plum-deep); color: var(--mineral); border: 2px solid var(--plum-bright);
-}
-.scene-card:nth-child(2) { background: var(--petrol); color: var(--mineral); }
-.scene-card:nth-child(3) { background: var(--plum-deep); color: var(--mineral); border: 2px solid var(--champagne); }
-.sc-auto { background: var(--plum-deep); border: 2px solid var(--plum-bright); }
-.sc-launch { background: var(--petrol); }
-.stage[data-beat="1"] .sc-web { transform: translateY(0) rotateY(0); }
-.stage[data-beat="2"] .sc-web, .stage[data-beat="2"] .sc-vert { transform: translateY(0) rotateY(0); }
-.stage[data-beat="3"] .sc-web, .stage[data-beat="3"] .sc-vert, .stage[data-beat="3"] .sc-pres { transform: translateY(0) rotateY(0); }
-.stage[data-beat="4"] .sc-web, .stage[data-beat="4"] .sc-vert, .stage[data-beat="4"] .sc-pres, .stage[data-beat="4"] .sc-auto { transform: translateY(0) rotateY(0); }
-.stage[data-beat="5"] .scene-card, .stage[data-state="done"] .scene-card { transform: translateY(0) rotateY(0); }
-.sc-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: var(--muted-ink); }
-.sc-sub { font-size: 0.9rem; color: var(--muted-ink); }
-.scene-card:nth-child(2) .sc-tag, .scene-card:nth-child(2) .sc-sub { color: var(--mineral); }
-.sc-mark { position: absolute; right: 18px; bottom: 18px; }
+/* the scroll-hero film fills the 9:16 frame exactly (source is 1080x1920) */
+.film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--plum-deep); }
+.film-noscript { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* full-menu commercial: same 9:16 frame, native controls, plays in place */
+.full-commercial { margin: 36px auto 0; max-width: 460px; }
+.full-commercial h3 { margin-bottom: 8px; }
+.film-video-full { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; border: 2px solid var(--champagne); border-radius: var(--radius); background: var(--plum-deep); margin: 14px 0; }
 .stage-caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 0; font-size: 0.95rem; }
 .stage-controls { display: flex; gap: 12px; flex-wrap: wrap; }
-.stage-noscript { color: var(--champagne); }
 
 /* ---------- samples (petrol chapter) ---------- */
 .samples { background: var(--petrol); color: var(--mineral); }
@@ -296,9 +273,6 @@ h3 { font-size: 1.35rem; }
   .band span { display: none; } /* mobile: band labels cross the hero sub line at rest; bands keep their color blocks */
   .hero { padding-top: 56px; }
   .stage { aspect-ratio: 9 / 16; }
-  .stage-scene { flex-direction: column; gap: 10px; padding: 16px; }
-  .scene-card { min-height: 0; max-width: none; width: 100%; padding: 12px; }
-  .sc-mark { display: none; }
   .form { grid-template-columns: 1fr; }
   .price-list li { grid-template-columns: 1fr auto; }
   .price-list li a { grid-column: 1 / -1; }
@@ -312,10 +286,6 @@ h3 { font-size: 1.35rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal-in { transform: none; }
-  .stage-scene { transform: none; position: static; background: var(--plum); }
-  .stage { aspect-ratio: auto; }
-  .stage-poster { display: none; }
-  .scene-card { transform: none; }
   .ov-figure, .blob, .hero-in { transform: none !important; }
   .beat .proof-grid, .beat .feed-list, .beat .teardown-list, .beat .stage,
   .beat .sample-grid, .beat .gallery-grid, .beat .net-grid, .beat .chapter-grid,
@@ -437,7 +407,7 @@ h3 { font-size: 1.35rem; }
 .btn.p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%); transform: translateX(-120%); transition: transform 500ms ease; pointer-events: none; }
 .btn.p:hover::after { transform: translateX(120%); }
 
-/* §2D stage state cue — Pause reads as live while the study plays */
+/* §2D stage state cue — Pause reads as live while the film plays */
 .stage[data-state="playing"] #stage-pause { border-color: var(--gold-bright); }
 
 /* §3B cards carry a top highlight so the plum reads as layered, not flat.

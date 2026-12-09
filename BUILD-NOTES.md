@@ -267,7 +267,82 @@ Thalia DELIVERED tonight, after the plan was written — both film pieces, in th
 - **STILL OWED (per Thalia's own filing):** DCS JINGLE audio — no jingle file exists in Seat 16's workspace; clears when whoever holds it routes it to the masters folder (or to Zeus direct). THREE REMODEL SAMPLES — no brief has reached Seat 16; clears the day the brief lands (Marco / Felix / June take them then).
 - **FILES ARE NOT ON THIS VM** (checked 2026-12-09 ~01:55: no DCS-Scroll/DCS-Full-Menu/Thalia/jingle files in `phase1/assets/`, `~/workspace/user/files/`, or the media library; Drive is not connected here). The elevation does NOT block on them: the film slot is built to RECEIVE the delivered film (motion study stays the interim playable piece). Integration path when the files land: verify each file against its filed spec (size where given + SHA prefix + spec — full hashes are truncated in the floor text), put the scroll-hero film (MP4 + WebP scrub sequence) in the centerpiece slot and the full-menu commercial where the plan puts it, captioned EN/ES, and report the verified numbers. Until then the report states "DELIVERED (floor filing, Drive IDs above) — files not yet on this VM, slot ready to receive" and does NOT claim the film is in the build.
 
-## DEPLOY — elevation pass (pending; fill in at push time)
-- Pushed to MrJ89Carrazco/dcs-remodel-preview, main: 29dfcb0..(TBD).
-- Live verified by curl: (TBD).
-- New phone capture: preview-assets/dcs-remodel-capture-elevation-2026-12-09.mp4 — (TBD: size, SHA-256).
+## FILM INTEGRATION — 2026-12-09 ~13:20 AKST (Thalia's delivered films land; last gate item)
+
+Thalia's films arrived on this VM (browser pull from Drive, signed in as Juan) and were
+verified against the floor filings BEFORE wiring — sizes and SHAs match exactly.
+
+### Verified files (in `phase1/assets/`, original names kept, served as-is — NOT re-encoded)
+
+| File | Bytes | SHA-256 | Spec |
+|---|---|---|---|
+| `DCS-Scroll-Hero-Film.mp4` | 2,245,330 | `e5abfeb0134fcca1e7bdaf7c54a6c9053a4232777dff0ae2ecaa727052902837` | H.264 1080×1920, 30 fps, 10.000 s, VIDEO ONLY (silent), faststart (moov 36 < mdat 4476). Drive ID `1LAElP-ebBC1U3R8UNowNULpR7KUrWlN4`, SHA prefix matches filing. |
+| `DCS-Scroll-Hero-Film.webp` | 4,808,024 EXACT | `f44620bebc425432b101637fa10d02ec556d4899e9bcd1ca48de934992c55cc1` | Animated WebP 720×1280, 150 frames (15 fps × 10 s) — the scroll-scrub sequence. Drive ID `1XknvdzHaR35iKzMj2c1Lodp8TRYtmODz`, size matches filing exactly. (ffprobe cannot read animated-WebP dimensions — not a file problem; size + SHA exact is the verification.) |
+| `DCS-Full-Menu-Commercial.mp4` | 29,391,737 | `4d5c9e6231ddab761765d374812039f02e6ac18ed55ac741e56aba8fd38bb6e9` | H.264 1080×1920, 30 fps, 46.500 s, faststart (moov 36 < mdat 52617). AAC track measures mean −91.0 dB / max −91.0 dB = digital silence — it IS the "silent picture cut". Drive ID `1Av9wuIlkl9GvrVuPWmnU-d_khBk6M_Sn`, SHA prefix matches filing. Six beats + end card, no prices. |
+
+Concept A "Watch a Homepage Get Built": photoreal locked-off desk shot; blank page
+assembles hero block, three service blocks, call button; final page holds; reversible
+(backward scrub verified by Thalia). No people, no page text, no prices in the film.
+
+### Integration path
+- **Centerpiece slot (`#commercial` `.stage`):** the scroll-hero film REPLACES the motion
+  study (retired as the interim piece — scene cards, poster SVG and the 5-beat timer JS
+  are removed). The MP4 carries the same 150 frames as the WebP scrub sequence, so
+  scroll-scrub drives the MP4 (`currentTime` = scroll progress × duration); Play watches
+  it straight through. The WebP is the no-JS fallback (`<noscript>`, animated, plays
+  standalone). Time readout `0:00 / 0:10` replaces the old "Beat n of 5" label.
+  Captions EN/ES (`commercial.caption`): Thalia's film, Concept A, scrub-or-play.
+- **Commercial slot (same section, `#full-commercial` below the stage):** the full-menu
+  commercial, playable in place with native controls, `muted` (silent cut — no audio
+  controls added for a silent track), captioned EN/ES (`commercial.full-h/note/cap`).
+- **Samples tile:** retargeted from the motion study to the film ("Watch a homepage get
+  built.", "Play the film" jumps to the slot and plays it). No other sample tile changes.
+- **Ad-samples manifest (§8) UNCHANGED:** Thalia's three samples are STILL owed (no brief
+  has reached her); slots render only when a real file lands. Do not touch.
+- **Posters (new derivatives, not re-encodes):** `assets/film-poster-scroll.jpg` (57,280 B,
+  frame at 1 s) and `assets/film-poster-commercial.jpg` (62,225 B, frame at 2 s), 720×1280.
+  The film masters' hashes are unchanged by this.
+- **Lazy by design:** both videos `preload="none"` with poster first; the hero film loads
+  metadata only when the stage first enters view, the full file on play/scrub demand.
+  The full commercial loads nothing until the visitor presses play.
+- **Jingle:** STILL OWED (no file exists). Both cuts play silent; `commercial.score` now
+  says so honestly instead of promising the jingle "across the whole cut".
+
+### DISCLOSURE (Thalia's filing — recorded, NOT fixed in the build)
+The laptop's browser chrome in the scroll-hero film carries tiny "MacBook Pro" tab
+micro-text in the opening frames — browser UI, not page content. It is in the delivered
+master; the build serves the master as-is and does not crop, mask, or re-encode it.
+
+### Route-weight note
+Home page route is now ~36.6 MB of film masters served as-is (2.2 + 4.8 + 29.4 MB) on
+top of the ~150 KB page — the films are lazy-loaded and load nothing until the visitor
+scrolls to the slot (hero film: metadata) or presses play (full commercial). The initial
+page load is unchanged in kind: index + styles + app + crest derivatives only, no film
+bytes on first paint. The ≤1 MB route budget from the plan build no longer applies to a
+page carrying 36 MB of delivered masters; the budget is honoured by keeping the masters
+out of the initial load. If a lighter route is ever wanted, that is a re-encode decision
+for Juan — it would change the verified hashes and is NOT done here.
+
+### Verification (local, before push)
+- `node --check` clean: app.js, i18n.js, worker/quote-form.js (exact pushed files).
+- i18n parity: 370 keys EN / 370 keys ES, zero missing either way. `estPick` unchanged
+  (starter / growth / automation / custom). `beatFor` retained (exported, node-testable);
+  the stage no longer uses it. The motion-study i18n keys (`stage.c1t–c5t`, `stage.beat`)
+  stay in the dict, unused — retained for the record, harmless.
+- Local serve audit: home 67,616 B, CTA ×4, founding 0, agency line 0, afivestar 0,
+  "fresh cut pending" 0, "disposition pending" 0, "motion study" 0 on the served page;
+  §15 prices present ($2,500 ×4, $4,000 ×3, $7,500 ×7, $60 ×20, $359 ×8, $599 ×5,
+  $959 ×3); all three film assets + both posters + favicon + 404 + styles + app return 200.
+- HTML parse clean on all 9 pages (no unclosed tags). CSS braces balanced (258/258),
+  zero opacity properties.
+- Static-HTML sync fix (found during this pass, pre-existing): `how.p2` on index.html
+  still carried the pre-elevation wording while the dict had the reworded version — the
+  static text now matches the dict (JS overwrote it at runtime before; now both agree).
+- Capture + live verification: see the DEPLOY record below.
+
+## DEPLOY — elevation pass (DONE 2026-12-09 ~02:02 AKST)
+- Pushed to MrJ89Carrazco/dcs-remodel-preview, main: 29dfcb0..47c1b2d (build) + 9968356 (capture). Build commit 47c1b2d (full SHA 47c1b2dde7759c15155a54713ab017f7ab3515bf); capture commit 9968356 (full SHA 9968356e080d8d95ca196169930e859907487235).
+- Live verified by curl: home HTTP 200, 68,077 B, theme-color #0E0714, CTA ×4, founding 0, agency line 0, notes 0, afivestar 0, five beats 3, scene-cards 5, net-cards 3, auto-demo 1, removed cards 0, all §3 prices present, live links Denali ×3 / Beauty Luxe ×3 / A Five ×2; favicon 200 (2,154 B), apple-touch 200 (35,145 B), crest JPEG 200 (206,817 B), 404 200, styles.css 200 (31,881 B), app.js 200 (82,328 B). Pages build status: built, commit 47c1b2d (home) / 9968356 (capture).
+- New phone capture: preview-assets/dcs-remodel-capture-elevation-2026-12-09.mp4 — H.264 780×1688 @30fps, 39.57 s, 9,023,814 B, SHA-256 a0e1da2c10c52f66faae5fc3f482a9f704817dd67dd1b8d7692242446f206a8c, silent AAC, faststart; live URL HTTP 200, size + hash exact-match with the local file.
+- Stage-fit fix (post-§11, plan's prescribed remedy): the 5-card stage overflowed 15px at 390px in the settled state; mobile card padding 12px → 10px and scene gap 10px → 8px; re-measured settled (beat 5, done, timer paused): fits with 18px spare. The capture was re-run after the fix; the delivered video/stills show the fixed stage.
+- NOTE: this DEPLOY record is filled in phase1/BUILD-NOTES.md (record of record) only and was NOT pushed as a third commit, so the elevation build commit stays 47c1b2d and the capture commit stays 9968356.

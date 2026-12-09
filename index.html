@@ -157,34 +157,31 @@
     </div>
   </section>
 
-  <!-- BEAT 1 — COMMERCIAL SLOT: plum film stage -->
+  <!-- BEAT 1 — COMMERCIAL SLOT: Thalia's films (scroll-hero centerpiece + full commercial) -->
   <section class="beat stage-beat" id="commercial" aria-labelledby="commercial-h">
     <div class="wrap">
       <p class="eyebrow on-dark" data-i18n="commercial.eyebrow">DCS Commercial</p>
-      <h2 id="commercial-h" class="on-dark" data-i18n="commercial.h">The commercial lands here.</h2>
-      <p class="lead on-dark" data-i18n="commercial.note">The DCS commercial will play here — about 30–60 seconds, scored with the DCS jingle. What you see now is the scroll-driven motion study: the mark unfolding through five beats — website, vertical creative, presence, automation, launch. It plays once when it enters view. Replay is yours.</p>
+      <h2 id="commercial-h" class="on-dark" data-i18n="commercial.h">The commercial is here.</h2>
+      <p class="lead on-dark" data-i18n="commercial.note">Thalia&rsquo;s film is the centerpiece — scroll and the page builds itself in front of you, then the full commercial plays below. Both cuts are silent for now; the DCS jingle scores them when it lands.</p>
 
       <div class="stage" id="stage" data-state="idle">
-        <div class="stage-poster">
-          <img src="assets/brand/static-phone.svg" alt="" width="400" height="360">
-        </div>
-        <div class="stage-scene" id="stage-scene" aria-hidden="true">
-          <div class="scene-card sc-web"><span class="sc-tag">01</span><strong data-i18n="stage.c1t">Website</strong><span class="sc-sub" data-i18n="stage.c1s">One studio. Every surface.</span></div>
-          <div class="scene-card sc-vert"><span class="sc-tag">02</span><strong data-i18n="stage.c2t">Vertical creative</strong><span class="sc-sub" data-i18n="stage.c2s">UGC · Faceless · Ads</span></div>
-          <div class="scene-card sc-pres"><span class="sc-tag">03</span><strong data-i18n="stage.c3t">Presence</strong><span class="sc-sub" data-i18n="stage.c3s">Wasilla · Palmer · Anchorage</span></div>
-          <div class="scene-card sc-auto"><span class="sc-tag">04</span><strong data-i18n="stage.c4t">Automation</strong><span class="sc-sub" data-i18n="stage.c4s">Answers, texts back, books.</span></div>
-          <div class="scene-card sc-launch"><span class="sc-tag">05</span><strong data-i18n="stage.c5t">Launch</strong><span class="sc-sub" data-i18n="stage.c5s">Live, owned, cared for.</span></div>
-          <img class="sc-mark" src="assets/brand/ov-mineral-on-plum.svg" alt="" width="72" height="72">
-        </div>
-        <p class="stage-caption"><span data-i18n="commercial.caption">Studio concept — scroll-driven motion study</span> <span class="stage-beat-label" id="stage-beat-label">Beat 1 of 5</span></p>
-        <div class="stage-controls">
-          <button type="button" class="btn s btn-sm" id="stage-play" data-i18n="commercial.play">Play the study</button>
-          <button type="button" class="btn s btn-sm" id="stage-replay" data-i18n="commercial.replay">Replay</button>
-          <button type="button" class="btn s btn-sm" id="stage-pause" data-i18n="commercial.pause">Pause</button>
-        </div>
-        <noscript><p class="stage-noscript">Film needs JavaScript. Offers still work.</p></noscript>
+        <video id="hero-film" class="film-video" src="assets/DCS-Scroll-Hero-Film.mp4" poster="assets/film-poster-scroll.jpg" muted playsinline preload="none"></video>
+        <noscript><img class="film-noscript" src="assets/DCS-Scroll-Hero-Film.webp" alt="Thalia&rsquo;s scroll film — a homepage builds itself on a desk"></noscript>
       </div>
-      <p class="small on-dark" data-i18n="commercial.score">Score: DCS&rsquo;s own branded jingle — our audio logo, laid across the whole cut when the commercial lands.</p>
+      <p class="stage-caption"><span data-i18n="commercial.caption">Thalia&rsquo;s film — Concept A: Watch a Homepage Get Built. Scroll to scrub the build; Play to watch it straight through.</span> <span class="stage-beat-label" id="stage-time-label">0:00 / 0:10</span></p>
+      <div class="stage-controls">
+        <button type="button" class="btn s btn-sm" id="stage-play" data-i18n="commercial.play">Play the film</button>
+        <button type="button" class="btn s btn-sm" id="stage-replay" data-i18n="commercial.replay">Replay</button>
+        <button type="button" class="btn s btn-sm" id="stage-pause" data-i18n="commercial.pause">Pause</button>
+      </div>
+
+      <div class="full-commercial" id="full-commercial">
+        <h3 class="on-dark" data-i18n="commercial.full-h">The full menu — 46 seconds.</h3>
+        <p class="small on-dark" data-i18n="commercial.full-note">Six beats and an end card — the whole menu, no prices. Silent picture cut.</p>
+        <video id="full-film" class="film-video-full" src="assets/DCS-Full-Menu-Commercial.mp4" poster="assets/film-poster-commercial.jpg" muted playsinline preload="none" controls></video>
+        <p class="small on-dark" data-i18n="commercial.full-cap">Plays in place, muted. The DCS jingle will score it when it lands.</p>
+      </div>
+      <p class="small on-dark" data-i18n="commercial.score">Score: the DCS jingle is still owed — both cuts play silent until it lands.</p>
     </div>
   </section>
 
@@ -193,20 +190,20 @@
     <div class="wrap">
       <p class="eyebrow" data-i18n="samples.eyebrow">Watch what we make</p>
       <h2 id="samples-h" data-i18n="samples.h">Samples, labeled as samples.</h2>
-      <p class="lead" data-i18n="samples.lead">Samples, labeled as samples. The motion study plays here — five beats, built in the browser. Each sample sits beside its price and a book-a-call route.</p>
+      <p class="lead" data-i18n="samples.lead">Samples, labeled as samples. Thalia&rsquo;s film plays in the commercial slot — a homepage built before your eyes. Each sample sits beside its price and a book-a-call route.</p>
       <div class="sample-grid">
 <article class="sample">
-          <div class="sample-frame sample-frame-live" aria-label="Motion study — plays in the commercial slot">
-            <span class="sample-tag" data-i18n="samples.m-tag">Motion study · Plays</span>
-            <span class="sample-title" data-i18n="samples.m-h">The film is the page.</span>
-            <span class="sample-meta">16:9 · scroll-driven</span>
-            <span class="sample-pending" data-i18n="samples.m-p">Motion study — the commercial slot.</span>
+          <div class="sample-frame sample-frame-live" aria-label="Thalia's film — plays in the commercial slot">
+            <span class="sample-tag" data-i18n="samples.m-tag">Thalia&rsquo;s film · Plays</span>
+            <span class="sample-title" data-i18n="samples.m-h">Watch a homepage get built.</span>
+            <span class="sample-meta">9:16 · scroll film</span>
+            <span class="sample-pending" data-i18n="samples.m-p">Thalia&rsquo;s film — the commercial slot.</span>
           </div>
           <div class="sample-body">
-            <h3 data-i18n="samples.m-h">The film is the page.</h3>
-            <p class="price" data-i18n="samples.m-price">Motion study · plays in the commercial slot</p>
-            <p class="small muted" data-i18n="samples.m-d">The scroll-driven motion study in the commercial slot — five beats, built in the browser, with the same choreography the film will use.</p>
-            <button type="button" class="btn s btn-sm" data-play-stage data-i18n="samples.m-play">Play the motion study</button>
+            <h3 data-i18n="samples.m-h">Watch a homepage get built.</h3>
+            <p class="price" data-i18n="samples.m-price">Thalia&rsquo;s film · plays in the commercial slot</p>
+            <p class="small muted" data-i18n="samples.m-d">Thalia&rsquo;s scroll-hero film in the commercial slot — a blank page assembles the hero, three service blocks and the call button, as you scroll.</p>
+            <button type="button" class="btn s btn-sm" data-play-stage data-i18n="samples.m-play">Play the film</button>
             <a class="btn s btn-sm" href="tel:+19074147574" data-i18n="samples.call">Book a call</a>
           </div>
         </article>
@@ -602,7 +599,7 @@
         </article>
         <article class="how-card">
           <h3 data-i18n="how.h2">Automation on our own funnel</h3>
-          <p data-i18n="how.p2">DCS runs its own product on itself: the quote form below delivers to a real inbox, missed calls get an automatic text-back, and every delivery triggers a review request. This page is the case study — the same systems, on our own door, working where you can watch them.</p>
+          <p data-i18n="how.p2">DCS runs its own product on itself: the quote form below and the review engine on this page are the same systems we install for clients. This page is the case study — the same systems, on our own door, working where you can watch them.</p>
         </article>
         <article class="how-card">
           <h3 data-i18n="how.h3">Structured for search</h3>
