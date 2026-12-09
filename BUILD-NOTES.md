@@ -1,0 +1,189 @@
+# DCS Remodel — Complete Site Build — Build Notes
+
+**Built:** 2026-12-07 (Juan's order; remodel brief `dcs-website-remodel-brief-2026-12-07.md`; **no-phases ruling ~08:58 AKST — "I want everything done today. I don't want a Phase 2."** The phase schedule delivered 08:34 is WITHDRAWN and was not followed.)
+**Builder:** Zeus (Seat 9). **Design authority:** Aphrodite — OPEN VOLUME (`design-direction-10x.md`, 2026-11-15).
+**Checklist authority:** carryover inventory `~/workspace/zeus/dcs-remodel/carryover-inventory-2026-12-07.md` (132 items: 25 carry over, 57 needs work, 15 cannot carry over, 35 new, 6 raise-to-Juan).
+**Location:** `~/workspace/zeus/dcs-remodel/phase1/` — the complete site, built in place on the Phase 1 scroll build.
+**Status:** Complete preview build. NOT deployed, NOT pushed to any repo, NOT a live site. Demeter QA gate and Aphrodite design review still owed. Juan's watch (standing rule) still owed.
+
+## File list (285,966 B total on disk, incl. these notes)
+
+| File | Bytes | What it is |
+|---|---|---|
+| `index.html` | 59,499 | Complete home page: hero → proof strip → free teardown → commercial slot → samples → mockup gallery → built-sites network → services → video tiers → priced menu → care → add-ons → process → FAQ → how-this-site-works + reviews → conversion form |
+| `styles.css` | 20,482 | OPEN VOLUME tokens; transform-only motion; zero opacity properties |
+| `app.js` | 65,065 | Scroll journey, mouse-reactive depth, EN/ES toggle (293 keys, zero missing), quote-form submit to `/api/quote` |
+| `towns/sitka.html` | 8,905 | Town page — Sitka |
+| `towns/ketchikan.html` | 8,961 | Town page — Ketchikan |
+| `towns/homer.html` | 8,810 | Town page — Homer |
+| `towns/kodiak.html` | 8,846 | Town page — Kodiak |
+| `towns/bethel.html` | 8,882 | Town page — Bethel |
+| `links.html` | 9,711 | Links hub: 3 entry offers + 4 Fiverr gigs + flagged disclosure |
+| `privacy.html` | 6,972 | Privacy, carried over (Oct 20, 2026), founding mentions stripped, hold note on stale facts |
+| `terms.html` | 5,134 | Terms, carried over (Oct 20, 2026), founding mentions stripped |
+| `i18n.js` | 37,156 | Shared EN/ES toggle for satellite pages (178 keys, zero missing, zero unused) |
+| `satellite.css` | 5,109 | Shared satellite-page styles, OPEN VOLUME, transform-only, zero opacity |
+| `sitemap.xml` | 1,047 | Launch-domain sitemap: home + 5 towns + links + privacy + terms |
+| `robots.txt` | 82 | Allow all; points at the launch-domain sitemap |
+| `llms.txt` | 2,489 | Machine-readable business + §15 price summary |
+| `seo-drift-baseline.json` | 4,934 | SEO Drift baseline snapshot (title/meta/canonical/schema/robots per page) |
+| `worker/quote-form.js` | 4,109 | Cloudflare Worker stub: POST /api/quote, server-side validation, Turnstile via env only |
+| `worker/wrangler.toml` | 187 | Worker config (name dcs-quote-form, compatibility_date 2026-12-07, no secrets) |
+| `_headers` | 569 | Cloudflare Pages headers: strict CSP + security headers |
+| `assets/brand/` | 5,552 | Real Open Volume SVGs + favicon (ov-master-flat, ov-mineral-on-plum, ov-icon32, static-desk, static-phone) |
+| `BUILD-NOTES.md` | — | This file |
+
+**Route weight:** home page route ~142 KB (index + styles + app + brand assets), well under the ≤1 MB route budget. Whole directory 279 KB.
+
+## Per-item checklist
+
+Status key: **BUILT** = in the build, verified · **PENDING-ASSET** = needs a file that has not landed · **PENDING-ACCOUNT** = needs an off-site account/action · **PENDING-KEY** = needs a key/secret · **PENDING-RULING** = needs Juan's (or a named seat's) decision · **PENDING-GATE** = needs Demeter/Aphrodite.
+
+| # | Item | Status | Evidence / note |
+|---|---|---|---|
+| 1 | Proof strip (real proof only) | **BUILT** | A Five + Beauty Luxe real case copy (problem/built, from the 10x prototype). No invented testimonials/reviews/numbers. Named-testimonial flag on the page: pending, Peitho sources. |
+| 2 | Before/after mockup gallery + $60 mockup + Stripe pay button | **BUILT** | 3 concept before/after frames, honestly labeled CONCEPT; real captures pending client approval. Pay button uses the RECORDED door `https://buy.stripe.com/4gMbJ1347cQreCoeifdjO02` (old price, footnote on the page). No new door invented. |
+| 3 | 5 town pages (Sitka, Ketchikan, Homer, Kodiak, Bethel) | **BUILT** | Distinct copy per town, no doorway copies. Each states honestly "No DCS client site in [Town] yet — be the first." Per-town proof: **PENDING-ASSET** (none exists on this VM). |
+| 4 | Contact row (click-to-call, text, short quote form) | **BUILT** | tel:+19074147574, sms same, mailto on every contact surface. Form posts same-origin to `/api/quote` (Worker stub in `worker/`). Turnstile wiring: **PENDING-KEY** (placeholder note on the form, no key invented). |
+| 5 | Free homepage teardown, top of funnel, ending at $60 mockup | **BUILT** | Teardown section after the hero + "Free homepage teardown" service option in the form. |
+| 6 | Bookable call link next to every price and every "Get a quote" | **BUILT (tel) / PENDING-ACCOUNT** | Every price row carries a tel: book-a-call link. Online scheduling is a clearly-marked placeholder (`#book-call-pending` note on the menu): booking provider not connected. No booking URL invented. |
+| 7 | Reviews strip + review-request automation skeleton | **BUILT (skeleton) / PENDING-ACCOUNT** | Strip shows the truth: 0 Google reviews. Automation skeleton documented on the page + in these notes: day 3 ask, day 10 nudge, day 30 final; first asks A Five (in person only) + Denali; Beauty Luxe EXCLUDED. "Leave a review" link: pending GBP connection. No reviews fabricated. |
+| 8 | Built-sites network | **BUILT** | Denali, A Five (real link `https://mrjcarrazco.github.io/afivestar/`), True Owner Recovery, Armstrong Diesel Repair, Mat-Su Family Restaurant, Demaster Electric + Empire of Gods as a flagged R&D footnote (placement under review — raise-to-Juan #2). Real captures: **PENDING-ASSET**. No other URLs invented. |
+| 9 | Technical SEO + GEO | **BUILT** | ProfessionalService + FAQPage JSON-LD on home; LocalBusiness/areaServed JSON-LD per town; canonical + og/twitter meta (launch domain); sitemap + robots; llms.txt; EN+ES parity (293 keys home, 178 keys satellite, zero missing). SEO Drift baseline snapshotted in `seo-drift-baseline.json`. |
+| 10 | "How this site works" proof element | **BUILT** | Three honest proof cards (scroll-film page, automation on DCS's own funnel, structured data) + the self-use case study (text-back, review requests, day 3/10/30 cadence on DCS's funnel). No internal systems or secrets exposed. |
+| 11 | Security headers + strict CSP | **BUILT** | `_headers` (CSP: default-src 'self'; script/style/img/font/connect/form-action 'self'; frame-ancestors 'none'; object-src 'none'; + nosniff, referrer, permissions, frame-options). No secrets/keys/seat codes anywhere in code. Third-party scripts: none. |
+| 12 | Single §15 prices, no founding/standard framing | **BUILT** | Price audit clean (see Verification). One price per line, EN+ES. |
+| 13 | Button "Start Your Project Today" | **BUILT** | Header, hero, entry offers, form submit. 3× on the home page. |
+| 14 | OPEN VOLUME | **BUILT** | Tokens mineral #F3F0E8 / plum #1C1425 / petrol #123F43 / champagne #D8BC84 / ultraviolet #7652CE / muted-ink #62596D throughout; real Open Volume brand assets. |
+| 15 | Transform-only motion, phone-smooth, no scroll hijack | **BUILT** | Zero opacity properties in either stylesheet; masked slide-up reveals; mouse-reactive degrades to scroll/touch; no pinned sections. Physical-phone test: **PENDING-GATE** (no browser on this VM; Demeter's gate). |
+| 16 | All facts in plain crawlable HTML under the motion | **BUILT** | Every section's facts are live HTML text; schema mirrors them. |
+| 17 | links.html hub | **BUILT** | 3 entry offers at §15 + 4 Fiverr gig links (verified URLs) + affiliate disclosure contradiction preserved inside a flagged "Disclosure — resolution pending" box (raise-to-Juan #5). |
+| 18 | privacy.html / terms.html | **BUILT** | Carried over from the 10x prototype (Oct 20, 2026), founding mentions stripped. Privacy hold note on the page: the carried text still describes Google Fonts / `lang` key / FormSubmit; the truth is system fonts / `dcs-lang` / Worker stub. Wording kept verbatim pending Themis review. |
+| 19 | Commercial slot + samples | **BUILT (slots) / PENDING-ASSET** | Slot + motion study and 3 sample slots honestly labeled pending. Thalia's commercial + 3 fresh samples NOT embedded (not landed). Retired November samples absent. |
+| 20 | Live AI assistant + voice receptionist demo | **NOT USED** | Reason: fit + security (flagship 7, see below). Real integration needs a backend + keys — **PENDING-KEY** + Digy backend. No decorative fake. Contact block + book-a-call stand in. |
+| 21 | Modern Web Guidance | **NOT INSTALLED** | Gated candidate, not an install order. No library installed. |
+| 22 | Inventory sign-off: every CARRIES OVER item in its new home | **BUILT, except the flagged holds** | Pages/URLs, privacy/terms, brand mark, headline, trust terms, A Five/Beauty Luxe copy, contact routes, footer, Fiverr links, build/check tooling — all present. Redirects for the GitHub Pages → launch-domain move are a launch item (see Gaps). |
+| 23 | Inventory sign-off: every NEEDS WORK item reworked | **BUILT, except prices pending the full sheet** | §15 reprice done on every surface the headlines cover. Pending the full §15/§17 sheet: custom-systems figure, bundle/extras dollar figures, GBP/social/review/SEO/email/analytics/booking/refresh add-on figures, rights-stack percentage confirmation. Those lines show "Price confirmed in writing" and are flagged, never priced by arithmetic. |
+| 24 | Inventory sign-off: every CANNOT CARRY OVER item retired | **BUILT** | Retired samples, storyboard-seek films, v5 logo, dark theme, marquee, Google Fonts, "40+ products"/"58 reviews" claims, founding framing, FormSubmit activation flow — all absent from the build. |
+| 25 | The 6 raise-to-Juan items | **PENDING-RULING** | (1) Stripe doors: old prices, new $60/$150/$60 doors minted on Juan's word, not silently swapped. (2) Empire of Gods placement: kept as a labeled R&D footnote pending his rule. (3) Booking-scope hold: booking add-on vs standalone install. (4) Ads-formula wording hold: disposition pending. (5) Links disclosure contradiction: flagged box on links.html. (6) Mockup revision/no-credit authority readback: still owed. |
+
+## Flagship accounting (8 required — brief §"Flagship shortlist")
+
+| # | Flagship | Verdict | Where / reason |
+|---|---|---|---|
+| 1 | Scroll-film page (AI Labs carrying-idea grammar) | **IN THE BUILD** | The whole home page. Sixteen sections, each a landing the scroll settles on; ends on conversion (`#start`). |
+| 2 | SIGNAL FOUNDRY hero commercial | **PARTIAL — slot built, asset pending** | Commercial slot (`#commercial`, plum film stage, 16:9 desktop / 9:16-aware phone) with a scroll-driven motion study standing in, plays once, rest, explicit replay, pause stops all movement. The commercial asset itself is NOT in the build — Thalia's ~30–60 s asset has not landed. Slot is honestly labeled "The commercial lands here." |
+| 3 | Scroll-controlled real 3D objects (Three.js, 3–5 beats) | **NOT USED as literal Three.js objects** | Reason: phone performance + route budget (route ≤1 MB, phone ≥30 fps). The same journey grammar is carried by the CSS 3D band sequence (3 sub-beats: website → vertical creative → presence) driven by scroll progress. |
+| 4 | Mouse-reactive depth | **IN THE BUILD** | Pointer viewpoint + 3-layer parallax (`--mx`/`--my`, rAF-lerped). Touch/keyboard get the same content; pointer layer is `pointer:fine`-only and never gates a CTA. |
+| 5 | Hover pop-up preview cards + tactile micro-interactions | **IN THE BUILD** | Network cards bloom a preview card at the cursor (transform + visibility only, no opacity fade); tap toggles on touch; Escape/blur/scroll dismiss. Buttons have physical press life (translateY + shadow shrink, 120 ms). |
+| 6 | Transform-don't-dissolve + masked text | **IN THE BUILD** | Masked slide-up reveals (`translateY(112%)` → 0). Zero cross-dissolves: neither stylesheet contains an opacity property (one "opacity" hit in styles.css is the word in a comment). |
+| 7 | Live AI assistant + voice receptionist demo | **NOT USED** | Reason: fit + security. A live assistant needs a backend and keys — no secrets/keys in client-side code (brief security rules) — and a decorative fake is forbidden by the design direction. The contact block + book-a-call route stands in. Real integration is backend work (Digy) + keys. |
+| 8 | Saltline material standard | **APPLIED AS ADAPTED** | Volumetric-light/material language translated through Aphrodite's tokens (satin mineral faces, black-plum walls, petrol cut edges, champagne speculars) in CSS. No Saltline assets copied. |
+
+**The other 26 inventory items:** the 34-item Brain feature inventory file (`dcs-brain-feature-inventory-2026-12-07.md`) is NOT on this VM, so the remaining items cannot be individually accounted for here. They are NOT silently dropped — they are **unverified**, listed under Gaps below. Demeter's gate check on the named-not-used list needs that file.
+
+## Prices used — every one, with its brief source
+
+All prices are the brief's **§15 single prices** (founding/standard schedule SCRAPPED 2026-12-07; no founding framing anywhere on the site). Source: remodel brief §"Full service menu" + Dec 7 decisions; tier/scope names from the 10x prototype source on this VM.
+
+| Line | Price on page | Brief source |
+|---|---|---|
+| Starter Site | $2,500 | §15 Websites $2,500/$4,000/$7,500 |
+| Growth Site | $4,000 | §15 Websites |
+| Site + Automation | $7,500 | §15 Websites |
+| Custom systems | Quoted after a free scoping call (no price) | §15 — no headline figure given |
+| Landing page | $355+ | §15 Landing page $355+ |
+| Homepage Mockup | $60 | §15 Mockup $60 |
+| Ads setup | $500 | §15 Ads setup $500 |
+| Ads management | $750/mo | §15 mgmt $750/mo |
+| Ads video | $800/mo | §15 video $800/mo |
+| UGC video | $150 / $250 / $375 | §15 UGC $150/$250/$375 |
+| Faceless video | $60 / $130 / $270 | §15 Faceless $60/$130/$270 |
+| AI Assistants | $359 / $599 / $959 | §15 Assistants $359/$599/$959 |
+| Missed-Call Text-Back | $359 | §15 new line $359 |
+| AI Phone Agent | $719 | §15 new line $719 |
+| Monthly Content Pack | $599/mo | §15 new line $599/mo |
+| Design Pack | $299 | §15 new line $299 |
+| Branded Jingle / Audio Logo | $239 | §15 new line $239 |
+| Care / Growth Care / Systems Care | $179 / $479 / $1,079 per mo | §15 Care $179/$479/$1,079/mo |
+| Entry offers | Mockup $60 · UGC ≤30s $150 · Faceless ≤30s $60 | Brief "Entry offers with a working pay/quote route" |
+| Sample-side prices | Mockup $60 · UGC from $150 · Faceless from $60 | Same §15 lines |
+| Bundles / extras / add-ons | "Price confirmed in writing" (no figure) | §15/§17 sheet text NOT on this VM — never priced by arithmetic |
+
+**Price audit:** grep across the whole directory for every superseded figure ($1,500 / $3,500 / $450 / $349 / $75 / $110 / $225 / $149 / $399 / $899 / $295, "founding", "January 8/9, 2027", "save $") returns **zero hits**. The single "$5,000" occurrences are the ad-spend threshold inside the source spend formula ("Once monthly ad spend passes about $5,000…"), not a price. **Derivations (not prices):** the contact-form budget bands (Under $2,500 / $2,500–$4,000 / $4,000–$7,500 / $7,500+) follow the §15 website tiers. The ES button "Empieza tu proyecto hoy" is the translation of the locked EN button text "Start Your Project Today" (language parity per the design direction).
+
+## Assets — every one, with provenance
+
+| Asset | Provenance |
+|---|---|
+| `assets/brand/ov-master-flat.svg` (258 B) | REAL — Open Volume flat master from `prototype-10x/assets/brand/` (Aphrodite's §3 geometry, 10x proofs). Header lockup + hero mark. |
+| `assets/brand/ov-mineral-on-plum.svg` (296 B) | REAL — same source. Commercial-stage mark. |
+| `assets/brand/ov-icon32-plum-on-mineral.png` (183 B) | REAL — same source. Favicon (32px; the 16px icon referenced by the prototype does not exist in `assets/brand/`, so only the 32px icon is referenced). |
+| `assets/brand/static-phone.svg` (2,399 B) | REAL — static-equivalent render from the 10x proofs. Commercial-stage poster (shown before play / no-JS). |
+| `assets/brand/static-desk.svg` (2,416 B) | REAL — same source. Copied for completeness; not referenced by the page yet (desktop poster spare). |
+| Commercial-stage sequence | BUILT GRAPHIC — CSS 3D band cards (website / vertical creative / presence). No video file. Honestly labeled a motion study standing in for Thalia's commercial. |
+| Sample slots (3× 9:16) | BUILT GRAPHIC — typographic frames. No video file. Labeled SAMPLE, "Fresh cut pending from Thalia". |
+| Mockup gallery frames (3× before/after) | BUILT GRAPHIC — typographic concept frames. Labeled CONCEPT. Real before/after captures land with client approval. |
+| Built-sites cards (6) + proof cases (2) | TYPOGRAPHIC + REAL COPY — case copy from the 10x prototype; no captures exist on this VM (see Gaps). No stock photos anywhere on the site. |
+| Town pages (5) | BUILT COPY — distinct local copy per town; no client proof exists for any of them (stated on each page). |
+| Fonts | System stack only (design direction: licensed fonts only after local license verification). |
+
+**NOT used, deliberately:** the Nov 15 storyboard-seek proof films — REJECTED by Juan as the standard ("kind of basic, kind of lame"). The three retired sample videos (Beauty Luxe before-after, A Five Drywall UGC, Hades MuseTalk hook) — retired by the Dec 7 decisions. The DCS walkthrough shelf video ("From Online Brochure to Working Website," 5:21) — **not on this VM**, so no rehearsal film is embedded.
+
+## Real facts reused from the site source (all verified on disk)
+
+- Contact: (907) 414-7574, sms same, digitalconsultingstudios@gmail.com, Wasilla AK, Mon–Fri 09:00–18:00, socials facebook/instagram/tiktok/youtube @digitalconsultingstudios — from `prototype-10x/index.html` schema + contact block.
+- A Five Drywall live link: https://mrjcarrazco.github.io/afivestar/ — from the 10x work section. Beauty Luxe AK: https://beautyluxeak.com (GlossGenius booking) — same source. Empire of Gods demo: https://mrjcarrazco.github.io/eog/ — same source.
+- Entry-offer Stripe doors (recorded links from the 10x prototype): mockup https://buy.stripe.com/4gMbJ1347cQreCoeifdjO02 · UGC https://buy.stripe.com/fZu9AT3476s38e0eifdjO00 · faceless https://buy.stripe.com/fZu7sL0VZ7w7gKw7TRdjO01. **Flagged:** these doors were recorded under the old pricing; the pages show the §15 prices beside them and carry a footnote that amounts are confirmed against §15 before launch. No checkout was tested (no purchase in this build).
+- Fiverr gig links (verified, from prototype links.html): landing page, business website, homepage mockup, AI assistant + booking — 4 gigs under mr_carrazco89, with the "orders placed there are made, paid and handled through Fiverr" note.
+- Quote form: posts same-origin to `/api/quote` (Worker stub). The old FormSubmit route is retired and does not appear in the form. Service options now include the §15 lines (AI Assistant, Missed-Call Text-Back, AI Phone Agent, Free homepage teardown). Budget bands re-banded to §15. Sensitive-data warning and no-newsletter note carry verbatim.
+- Headline "One studio. Every surface." / ES "Un estudio. Cada punto de contacto." — design direction §4 candidates. The niche sentence ("For Mat-Su trade and service businesses") is the brief's gap-#3 candidate; **Juan confirms it at build review** — flagged, not presented as approved copy.
+
+## Security
+
+- `_headers`: strict CSP (default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none') + X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy (camera/microphone/geolocation off), X-Frame-Options DENY. Stripe doors are outbound links, not form actions, so no Stripe origin is in the CSP.
+- No secrets, keys, or seat codes anywhere in code or repo files. Third-party scripts: none (system fonts only, no external assets).
+- Quote form: same-origin POST to `/api/quote`; Worker stub validates server-side (required name/email/message, email format, length caps, rejects URLs/passwords/card-like strings in the message); Turnstile verify via env `TURNSTILE_SECRET_KEY` only — no value anywhere; returns 503 `{error:"quote endpoint not configured — Turnstile key pending"}` when the key is absent. Inbox delivery is a TODO at deploy. Worker smoke-tested in Node: GET → 404, bad JSON → 400, missing fields → 400, URL in message → 400, valid body with no key → 503.
+- Security audit pass (Cloudflare security-audit skill) + Demeter independent verification: **PENDING-GATE** — owed before launch, not claimed here.
+
+## Testing performed (on this VM)
+
+- `node --check app.js` — clean. `node --check i18n.js` — clean. `node --check worker/quote-form.js` — clean.
+- Node logic tests — PASS: clamp/lerp/progress/beat helpers; i18n completeness home (293 keys, zero missing in EN or ES; 4 code-used keys — commercial.resume, form.sent-ok, form.sent-err, stage.beat — are set from JS, not data-i18n attributes); i18n completeness satellite (178 keys, zero missing, zero unused).
+- HTML parse (python `html.parser`) — home + all 8 satellite pages: no unclosed tags, no mismatches; every `#anchor` target exists.
+- CSS — braces balanced (styles.css 213/213); zero opacity properties in either stylesheet.
+- Price audit — clean (see above).
+- JSON-LD (towns/links/privacy), sitemap.xml, seo-drift-baseline.json — all parse. Baseline corrected during verification: the index entry originally recorded "(none on page)" for canonical — index.html DOES carry `<link rel="canonical" href="https://digitalconsultingstudios.com/">` (line 9) and FAQPage schema; the baseline now records both.
+- Served over `python3 -m http.server` — all 22 checked paths return **200** (home, both stylesheets, both JS files, 5 town pages, links, privacy, terms, sitemap, robots, llms.txt, baseline, _headers, worker files, both brand assets). Served HTML contains the CTA 3×.
+- Weight — home route ~142 KB, whole directory 279 KB, well under the ≤1 MB route budget (no film file in the route).
+
+## NOT tested — owed to the parent / Demeter
+
+- **No browser exists on this VM** (no Chromium/Firefox binary; no Playwright). The pages have NOT been opened in a browser by this build: no rendered screenshots, no measured LCP/CLS/fps, no live exercise of scroll/pointer/toggle/controls/form, no 360 px overflow check in a real viewport. The parent agent must exercise it in the live browser and produce the playable capture. CSS was audited for overflow (`overflow-x: clip`, `max-width: 100%` on media, single-column phone layout, stacked tables on phone), but that is not a rendered check.
+- No form submission against a live endpoint (Worker is a stub, not deployed), no Stripe checkout test (no purchases in this build).
+- No physical-phone test (design direction §9 requires a named physical phone).
+- EGM iterations 05–10 have not run (01–04 logged in the 10x evidence; 05 has a capture but no verdict). The ten-iteration loop must finish before the Demeter gate.
+
+## Gaps — needs assets, accounts, keys, rulings, or gates (never invented)
+
+1. **Thalia's DCS commercial (~30–60 s)** — not landed. The slot + motion study stand in.
+2. **Thalia's three fresh samples** (before-and-after showcase, trades UGC, short hook — 9:16, ≤30 s, burned-in captions) — not landed. Slots are honestly labeled pending.
+3. **Real build captures** (Denali Quality Homes, True Owner Recovery, demo homepages; A Five Drywall has a live link but no capture file on this VM) — the brief's quality requirement #1 (real proof imagery) cannot be satisfied until captures exist. Network cards are typographic in the meantime.
+4. **Denali / True Owner Recovery / demo-homepage URLs** — not on this VM (no links in the site source). Cards carry no link rather than an invented one.
+5. **Brain 34-item feature inventory** (`dcs-brain-feature-inventory-2026-12-07.md`) — not on this VM. Only the 8 flagships (named in the brief) are accounted for above; the other 26 are unverified, not dropped.
+6. **Full §15/§17 pricing-sheet text** — not on this VM. Prices use the brief's §15 headlines only. **Invoice processing** is named in the commercial's full-menu scope but has no §15 headline price in the brief, so it is not a priced line on the page. Bundle/extras/add-on dollar figures and the rights-stack confirmation wait on the sheet.
+7. **DCS's own jingle audio file** — not on this VM. The commercial slot notes the jingle as the score when the commercial lands; no audio is embedded (no score exists to embed).
+8. **Burst #12 Matteo card / AI Labs codex / Goldie & MiladiCode video contents** — title-only survey entries on this VM; patterns applied from the brief's descriptions only, nothing copied.
+9. **Aphrodite design review + Demeter QA gate** — owed, not claimed. The niche sentence, the Stripe-door amounts, the budget-band derivation, and the privacy hold (stale Google Fonts/FormSubmit wording pending Themis) are all flagged for their review.
+10. **Turnstile keys** — pending; the Worker returns 503 until they land. **Booking provider** — not connected; the online book-a-call link is a placeholder. **Google Business Profile** — not connected; no GBP data, no review link, no directory listings claimed (Clutch, DesignRush, Expertise, BestProsInTown, The Manifest are launch-companion account actions, not code). **Named testimonials** — pending from Peitho; none shown. **2026-11-08 SEO audit + action plan** — host path only, not on this VM; the pre-launch re-run needs the files. **Launch-domain redirects** (GitHub Pages preview → digitalconsultingstudios.com) — a launch item, not built here. **AI assistant / voice receptionist backend** — pending Digy + keys.
+
+## Capture fixes — 2026-12-08 ~07:40 AKST (Zeus, from the playable-capture run)
+
+The capture run found and fixed three defects in `styles.css` (all verified in the re-run;
+the capture video evidences the result):
+1. `.stage-scene` and `.stage-poster`: `pointer-events: none` — both decorative layers covered
+   the commercial stage's Play button while playing; a normal click now succeeds mid-playback.
+2. Mobile (≤860px): `.band span { display: none; }` — the hero figure's "Website" label
+   crossed the hero sub line at rest on a 390px viewport. Bands keep their color blocks;
+   the sub reads clean in EN and ES. One rule, easily reverted if Aphrodite rules otherwise
+   at her design gate.

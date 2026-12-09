@@ -1,0 +1,97 @@
+{
+  "generated": "2026-12-07",
+  "domain": "https://digitalconsultingstudios.com",
+  "pages": {
+    "index": {
+      "url": "https://digitalconsultingstudios.com/",
+      "title": "Digital Consulting Studios — Websites, presence, advertising and visual production",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska: websites, digital presence, advertising and visual production, designed to work together. One price per line. Mat-Su trade and service businesses.",
+      "canonical": "https://digitalconsultingstudios.com/",
+      "schema": [
+        "ProfessionalService",
+        "FAQPage"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "towns/sitka": {
+      "url": "https://digitalconsultingstudios.com/towns/sitka.html",
+      "title": "Sitka — Websites, presence and video | Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska, serving Sitka: websites from $2,500, landing pages from $355, video and AI assistants. Free homepage teardown.",
+      "canonical": "https://digitalconsultingstudios.com/towns/sitka.html",
+      "schema": [
+        "ProfessionalService"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "towns/ketchikan": {
+      "url": "https://digitalconsultingstudios.com/towns/ketchikan.html",
+      "title": "Ketchikan — Websites, presence and video | Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska, serving Ketchikan: websites from $2,500, landing pages from $355, video and AI assistants. Free homepage teardown.",
+      "canonical": "https://digitalconsultingstudios.com/towns/ketchikan.html",
+      "schema": [
+        "ProfessionalService"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "towns/homer": {
+      "url": "https://digitalconsultingstudios.com/towns/homer.html",
+      "title": "Homer — Websites, presence and video | Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska, serving Homer: websites from $2,500, landing pages from $355, video and AI assistants. Free homepage teardown.",
+      "canonical": "https://digitalconsultingstudios.com/towns/homer.html",
+      "schema": [
+        "ProfessionalService"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "towns/kodiak": {
+      "url": "https://digitalconsultingstudios.com/towns/kodiak.html",
+      "title": "Kodiak — Websites, presence and video | Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska, serving Kodiak: websites from $2,500, landing pages from $355, video and AI assistants. Free homepage teardown.",
+      "canonical": "https://digitalconsultingstudios.com/towns/kodiak.html",
+      "schema": [
+        "ProfessionalService"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "towns/bethel": {
+      "url": "https://digitalconsultingstudios.com/towns/bethel.html",
+      "title": "Bethel — Websites, presence and video | Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska, serving Bethel: websites from $2,500, landing pages from $355, video and AI assistants. Free homepage teardown.",
+      "canonical": "https://digitalconsultingstudios.com/towns/bethel.html",
+      "schema": [
+        "ProfessionalService"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "links": {
+      "url": "https://digitalconsultingstudios.com/links.html",
+      "title": "Links — Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska: entry offers, studio links, and Fiverr gigs. One price per line.",
+      "canonical": "https://digitalconsultingstudios.com/links.html",
+      "schema": [
+        "WebPage"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "privacy": {
+      "url": "https://digitalconsultingstudios.com/privacy.html",
+      "title": "Privacy — Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska: how browsing and project inquiries are handled.",
+      "canonical": "https://digitalconsultingstudios.com/privacy.html",
+      "schema": [
+        "WebPage"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    },
+    "terms": {
+      "url": "https://digitalconsultingstudios.com/terms.html",
+      "title": "Website Terms — Digital Consulting Studios",
+      "meta_description": "Digital Consulting Studios, Wasilla, Alaska: website terms — using the site, content and outside services, questions.",
+      "canonical": "https://digitalconsultingstudios.com/terms.html",
+      "schema": [
+        "WebPage"
+      ],
+      "robots": "(no robots meta — default index, follow)"
+    }
+  }
+}

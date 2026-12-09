@@ -1,0 +1,53 @@
+# Digital Consulting Studios
+
+> Digital Consulting Studios (DCS) is a web studio in Wasilla, Alaska. Websites, digital presence, advertising and visual production — designed to work together. One price per line.
+
+## Entity facts
+
+- Name: Digital Consulting Studios
+- Location: Wasilla, Alaska, USA (Mat-Su Borough)
+- Phone: +1 907-414-7574 (call or text)
+- Email: digitalconsultingstudios@gmail.com
+- Hours: Mon–Fri 09:00–18:00 AKST
+- Website: https://digitalconsultingstudios.com
+- Socials: https://www.facebook.com/digitalconsultingstudios · https://www.instagram.com/digitalconsultingstudios · https://www.tiktok.com/@digitalconsultingstudios · https://www.youtube.com/@DigitalConsultingStudios
+- Area served: Wasilla, Palmer, Anchorage, Eagle River, Mat-Su Borough, Sitka, Ketchikan, Homer, Kodiak, Bethel (Alaska)
+- Languages: English and Spanish
+- Google reviews: 0 (DCS has no Google reviews yet)
+- Online booking: scheduling link pending provider connection — call (907) 414-7574 or text to book now.
+
+## Services and prices (single prices, effective December 7, 2026)
+
+- Websites: $2,500 / $4,000 / $7,500
+- Landing page: $355+
+- Homepage Mockup: $60
+- Ads: setup $500; management $750/mo; video $800/mo
+- UGC video: $150 / $250 / $375
+- Faceless video: $60 / $130 / $270
+- AI Assistants: $359 / $599 / $959
+- Missed-Call Text-Back: $359
+- AI Phone Agent: $719
+- Monthly Content Pack: $599/mo
+- Design Pack: $299
+- Branded Jingle: $239
+- Care plans: $179 / $479 / $1,079 per month
+- Custom systems: Quoted after a free scoping call
+- Free first step: free homepage teardown (short written audit), ending at the $60 homepage mockup
+
+## Pages
+
+- Home: https://digitalconsultingstudios.com/
+- Sitka: https://digitalconsultingstudios.com/towns/sitka.html
+- Ketchikan: https://digitalconsultingstudios.com/towns/ketchikan.html
+- Homer: https://digitalconsultingstudios.com/towns/homer.html
+- Kodiak: https://digitalconsultingstudios.com/towns/kodiak.html
+- Bethel: https://digitalconsultingstudios.com/towns/bethel.html
+- Links: https://digitalconsultingstudios.com/links.html
+- Privacy: https://digitalconsultingstudios.com/privacy.html
+- Terms: https://digitalconsultingstudios.com/terms.html
+
+## Notes
+
+- No DCS client site exists yet in Sitka, Ketchikan, Homer, Kodiak, or Bethel.
+- Payment for entry offers runs through Stripe hosted pay doors; no card data touches the site.
+- Prices are one price per line; a project price is locked when the written scope is signed.
