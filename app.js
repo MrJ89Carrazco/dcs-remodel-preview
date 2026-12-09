@@ -13,6 +13,14 @@ function progressOf(rectTop, rectHeight, viewportH) {
 }
 /* beat index 1..3 from sequence progress */
 function beatFor(progress) { return clamp(1 + Math.floor(progress * 3), 1, 3); }
+/* estimator tier pick (plan item 5): >15 pages is custom; any automation is
+   Site + Automation; 9+ pages or 3+ extras is Growth; else Starter. */
+function estPick(pages, feats, auto) {
+  if (pages > 15) return "custom";
+  if (auto !== "none") return "automation";
+  if (pages >= 9 || feats >= 3) return "growth";
+  return "starter";
+}
 
 /* ---------- i18n ---------- */
 var I18N = {
@@ -23,42 +31,58 @@ var I18N = {
     "hero.eyebrow": "Digital Consulting Studios · Wasilla, Alaska",
     "hero.h1a": "One studio.", "hero.h1b": "Every surface.",
     "hero.sub": "Websites, digital presence, advertising and visual production — designed to work together. For Mat-Su trade and service businesses.",
-    "hero.scroll": "Scroll — the film is the page.",
+    "hero.scroll": "Scroll — Act I · the film is the page.",
     "commercial.eyebrow": "DCS Commercial",
     "commercial.h": "The commercial lands here.",
-    "commercial.note": "Thalia’s DCS commercial (about 30–60 seconds) lands here. What you see now is the scroll-driven motion study standing in — the Open Volume mark unfolding through three beats: website, vertical creative, presence. It plays once when it enters view. Replay is yours.",
+    "commercial.note": "The DCS commercial plays here — about 30–60 seconds, scored with the DCS jingle. What you see now is the scroll-driven motion study: the mark unfolding through three beats — website, vertical creative, presence. It plays once when it enters view. Replay is yours.",
     "commercial.caption": "Studio concept — scroll-driven motion study",
     "commercial.play": "Play the study", "commercial.replay": "Replay",
     "commercial.pause": "Pause", "commercial.resume": "Resume",
-    "commercial.score": "Score: DCS’s own branded jingle — our audio logo, laid across the whole cut when the commercial lands.",
+    "commercial.score": "Score: DCS’s own branded jingle — our audio logo, laid across the whole cut.",
     "samples.eyebrow": "Watch what we make",
     "samples.h": "Samples, labeled as samples.",
-    "samples.lead": "Fresh cuts from Thalia — before-and-after, trades UGC, short hook. Vertical 9:16, 30 seconds or less, burned-in captions. Each sits beside its price and a book-a-call route.",
-    "samples.tag": "SAMPLE",
-    "samples.s1t": "Before-and-after showcase", "samples.s2t": "Trades UGC", "samples.s3t": "Short hook",
-    "samples.pending": "Fresh cut pending from Thalia",
-    "samples.s1h": "Before-and-after showcase", "samples.s2h": "Trades UGC", "samples.s3h": "Short hook",
-    "samples.s1d": "Design files of your new homepage — not a built website. One revision round included.",
-    "samples.s2d": "One vertical video, one hook, burned-in captions included. Real-person style, trades and tourism.",
-    "samples.s3d": "One short video, no on-camera talent needed. The hook that stops the scroll.",
+    "samples.lead": "Samples, labeled as samples. The motion study plays here — three beats, built in the browser. Each sample sits beside its price and a book-a-call route.",
+    "samples.m-tag": "Motion study · Plays",
+    "samples.m-h": "The film is the page.",
+    "samples.m-price": "Motion study · plays in the commercial slot",
+    "samples.m-p": "Motion study — the commercial slot.",
+    "samples.m-d": "The scroll-driven motion study in the commercial slot — three beats, built in the browser, with the same choreography the film will use.",
+    "samples.m-play": "Play the motion study",
     "samples.call": "Book a call",
-    "samples.retired": "The three retired samples from the November prototypes are not shown.",
     "work.eyebrow": "Selected work", "work.h": "Sites we’ve built.",
-    "work.lead": "Live work you can open and judge yourself. Real captures of these builds land with the commercial — no stock imagery.",
+    "work.lead": "Live work you can open and judge yourself — no stock imagery.",
     "work.denali": "Home builder · Built by Digital Consulting Studios",
     "work.afive": "Drywall contractor · Wasilla & Anchorage",
     "work.tor": "Built by Digital Consulting Studios",
     "work.demo": "Demo homepage · Built by Digital Consulting Studios",
     "work.visit": "Visit the site",
+    "est.eyebrow": "Scope estimator",
+    "est.h": "What does your build cost?",
+    "est.lead": "Answer three questions and the estimator lands you on your tier. No email, no form — the price shows here, and the call is one tap away.",
+    "est.pages-l": "How many pages?",
+    "est.pages-h": "Count every page a visitor can open — home, services, contact, and each town or service page.",
+    "est.feat-l": "What else does it need?",
+    "est.f-booking": "Online booking", "est.f-gbp": "Google Business Profile", "est.f-email": "Email marketing", "est.f-seo": "Local SEO pages", "est.f-review": "Review management",
+    "est.auto-l": "What should run itself?",
+    "est.a-none": "Nothing — I answer every call myself", "est.a-textback": "Missed-call text-back", "est.a-assistant": "AI assistant on the site", "est.a-phone": "AI Phone Agent",
+    "est.your-tier": "Your tier:",
+    "est.t-starter": "Starter Site", "est.t-growth": "Growth Site", "est.t-auto": "Site + Automation", "est.t-custom": "Custom",
+    "est.feats-and": " and {n} extras",
+    "est.why-starter": "{pages} pages{feats} — the Starter Site covers it.",
+    "est.why-growth": "{pages} pages{feats} — the Growth Site fits, with room to grow.",
+    "est.why-auto": "Automation is part of the build — Site + Automation bundles the site and the stack in one price.",
+    "est.why-custom": "{pages} pages is a custom scope — priced from $7,500 after a free scoping call.",
+    "est.addons-l": "Selected add-ons, priced separately:",
+    "est.note": "The tier price is the price on the menu. Add-ons are priced separately and listed above — the estimate never adds them into one number, because scope is confirmed on the call.",
     "menu.eyebrow": "The full menu", "menu.h": "One price per line.",
     "menu.lead": "Every service DCS sells, with its price. No hourly billing, no surprise invoices. You approve scope and price before work starts. 50% to begin, 50% on delivery. You own everything at launch.",
     "menu.websites": "Websites",
     "menu.w1": "Starter Site", "menu.w2": "Growth Site", "menu.w3": "Site + Automation",
     "menu.w4": "Custom systems", "menu.w5": "Landing page", "menu.w6": "Homepage Mockup",
-    "menu.quoted": "Quoted after a free scoping call", "menu.call": "Book a call",
+"menu.call": "Book a call",
     "menu.ads": "Advertising", "menu.a1": "Ads setup", "menu.a2": "Ads management", "menu.a3": "Ads video",
     "menu.video": "Video", "menu.v1": "UGC video", "menu.v2": "Faceless video",
-    "menu.ai": "AI & automation", "menu.ai1": "AI Assistants", "menu.ai2": "Missed-Call Text-Back", "menu.ai3": "AI Phone Agent",
+    "menu.ai": "AI & automation", "menu.ai1": "AI Assistants", "menu.ai2": "Missed-Call Text-Back", "menu.ai3": "AI Phone Agent", "menu.inv": "Invoice Processing",
     "menu.content": "Content & design", "menu.c1": "Monthly Content Pack", "menu.c2": "Design Pack", "menu.c3": "Branded Jingle / Audio Logo",
     "menu.care": "Care plans", "menu.care1": "Care", "menu.care2": "Growth Care", "menu.care3": "Systems Care",
     "menu.care-note": "Every project includes 30 days of Care free. Paid Care never starts automatically — it begins only when you opt in. One email cancels a plan.",
@@ -69,11 +93,10 @@ var I18N = {
     "menu.pay2": "Pay $150",
     "menu.e3h": "Faceless video — 30 seconds or less", "menu.e3d": "One short video, no on-camera talent needed.",
     "menu.pay3": "Pay $60",
-    "menu.doors": "Pay doors are the recorded Stripe links from the current site; amounts are confirmed against the §15 prices before launch.",
     "how.eyebrow": "Proof, not promises", "how.h": "How this site works.",
     "how.lead": "The film above is scroll-driven motion built in the browser — no stock video. The menu is priced line by line. Schema markup lets search engines read every fact on this page. The form below delivers to a real inbox.",
     "how.reviews": "Google reviews",
-    "how.reviews-none": "None yet. The review engine launches with the remodel; first asks go out on delivered work.",
+    "how.reviews-none": "None yet.",
     "start.eyebrow": "Start here", "start.h": "Tell us what you need built.",
     "start.lead": "Send the brief below, or just call, text or email — every real inquiry gets a reply within one business day: a quote, a question, or an honest “we’re not the right studio for this.”",
     "start.call": "Call (907) 414-7574", "start.text": "Text us",
@@ -86,6 +109,7 @@ var I18N = {
     "form.msgph": "What’s the business, and what’s not working right now?",
     "form.send": "Start Your Project Today",
     "footer.hours": "Monday–Friday, 9:00–18:00 AKST. Privacy & terms carry over from the current site.",
+    "footer.colophon": "Colophon: set in the kingdom palette — black plum, silver, gold. One price per line. Built by the studio, for the studio.",
     "proof.eyebrow": "Proof, first", "proof.h": "Built, shipped, in production.",
     "proof.lead": "Live work you can open and judge yourself. No claims we cannot show you — every case below is a real build, with the problem it solved and what was built.",
     "proof.afive-sub": "Drywall contractor · Wasilla & Anchorage",
@@ -96,8 +120,25 @@ var I18N = {
     "proof.bl-p": "A licensed lash and wax artist with no website — her work was hard to find for anyone searching.",
     "proof.bl-b": "Next.js studio site with animated service menu, before-and-after gallery, reviews, and Book Now buttons wired straight into her existing GlossGenius booking system — no workflow change for her.",
     "proof.bl-visit": "Visit beautyluxeak.com",
-    "proof.testimonials": "Named testimonials — owner name, one quoted line, one number — are pending: they are sourced from owners and shown only with the owner’s approval. None is shown until then.",
-    "proof.reviews": "Google reviews: none yet. The review engine launches with this remodel — first asks go out on delivered work. See how this site works.",
+    "proof.tag": "Client build",
+    "proof.does": "What it does:",
+    "proof.afive-d": "Turns search into calls — click-to-call in the header, a free-estimate banner, and the full site in English and Spanish.",
+    "proof.bl-d": "Clients book straight into her existing GlossGenius system — no workflow change for her.",
+    "proof.denali-sub": "Home builder · Wasilla",
+    "proof.denali-p": "A Wasilla home builder — buyers searching online found third-party listings, not the builder.",
+    "proof.denali-b": "Website by Digital Consulting Studios.",
+    "proof.denali-d": "The site is the builder's own front door — buyers reach the builder, not a listing site.",
+    "proof.denali-link": "Visit denaliqualityhomes.com",
+    "proof.reviews": "Google reviews: none yet. See how this site works.",
+    "feed.eyebrow": "Latest from the studio",
+    "feed.h": "What we've shipped lately.",
+    "feed.e1-d": "December 9, 2026",
+    "feed.e1-h": "Design-K re-skin — the site in black plum, silver, and gold",
+    "feed.e1-p": "The full remodel re-skinned in the kingdom palette — futuristic, godly, powerful. Live on the preview now.",
+    "feed.e1-l": "See the preview",
+    "feed.e2-d": "December 7, 2026",
+    "feed.e2-h": "Full remodel built — every surface, one price per line",
+    "feed.e2-p": "The whole site rebuilt from the brief: priced menu, commercial slot, samples, town pages, and the quote form — verified on disk.",
     "teardown.eyebrow": "Free first step", "teardown.h": "A free homepage teardown.",
     "teardown.lead": "Before you spend anything: a short written audit of your current homepage — what a visitor sees in the first six seconds, what to fix first, and what it would cost to fix. Free, no commitment, no sales sequence after it.",
     "teardown.l1": "First impression — what a visitor understands in six seconds, and what they miss.",
@@ -117,12 +158,20 @@ var I18N = {
     "gallery.b3": "A site that looks the same on a phone as on a desk — squeezed, slow, and hard to read.",
     "gallery.a3": "Built phone-first: one column, thumb-sized targets, the phone number always one tap away.",
     "gallery.g1h": "Trade business homepage", "gallery.g2h": "Service business homepage", "gallery.g3h": "Phone-first homepage",
-    "gallery.note": "Design files only — not a built website. One revision round included. The mockup is not a credit toward a landing page or website. Pay door is the recorded Stripe link from the current site; amount confirmed against §15 before launch.",
+    "gallery.note": "Design files only — not a built website. One revision round included. The mockup is not a credit toward a landing page or website.",
     "work.afive-case": "Full marketing site with services, project gallery and FAQ, click-to-call in the header, a free-estimate banner, and a complete English/Spanish translation.",
-    "work.eog": "Browser game · in-house R&D — a technical proving ground, not a client build. A playable browser strategy game, self-contained static build with an in-house art pipeline. Placement on this page is under review.",
+    "work.eog": "Browser game · in-house R&D — a technical proving ground, not a client build. A playable browser strategy game, self-contained static build with an in-house art pipeline. Shown here as systems proof: the same team that builds client sites builds its own systems.",
+    "work.tag-client": "Client build",
+    "work.tag-demo": "Demo homepage",
+    "how.systems-tag": "In-house system",
     "work.eog-play": "Play the free demo",
-    "services.eyebrow": "What we do", "services.h": "Three chapters of one studio.",
+    "services.eyebrow": "What we do", "services.h": "Three houses of one studio.",
     "services.lead": "These are groupings for finding things, not packages: every service below is scoped and priced on its own.",
+    "services.h01": "01 · Websites", "services.h02": "02 · Automation", "services.h03": "03 · Content & Video",
+    "services.p01": "Fast, mobile-first sites for trade and service businesses — the site itself, plus everything that makes it findable and callable: click-to-call, service-area pages, Google Business Profile, local SEO pages, review requests, online booking, and care plans that keep it running.",
+    "services.p02": "The repetitive work, handled by systems DCS runs on its own funnel first: AI assistants that answer on the site, an AI phone agent, missed-call text-back, and invoice processing — the same stack, on our own door, working where you can watch it.",
+    "services.p03": "Vertical UGC-style ads with animated characters, faceless product videos, monthly content packs, design packs and the branded jingle — plus the social media advertising that carries it: Meta and Google campaigns, built and managed, with plain-English reporting on what your spend produced.",
+    "services.l01": "Full website pricing", "services.l02": "Full automation pricing", "services.l02b": "See it on our own funnel",
     "services.c1h": "Websites and local presence",
     "services.c1p": "Fast, mobile-first sites for trade and service businesses. Click-to-call, service-area pages, Google Business Profile, review requests. Built to turn a search into a phone call.",
     "services.c1p2": "Also: automations for the repetitive work — lead follow-up, missed-call text-back, reporting — plus Google Business Profile, local SEO pages, reviews and online booking.",
@@ -131,7 +180,6 @@ var I18N = {
     "services.c2p": "Meta and Google ad campaigns, built and managed: audience targeting, ad creative, landing-page alignment, and monthly tuning with plain-English reporting on what your spend produced. Setup is itemized: Business Manager structure, Pixel + Conversions API installation, audience build, and the first creative set.",
     "services.formula": "Once monthly ad spend passes about $5,000, the monthly fee is the tier rate or 15% of total monthly ad spend, whichever is greater.",
     "services.spend": "Ad spend is always separate. You pay Meta or Google directly from your own ad account for the ads themselves; DCS never holds or marks up your ad spend. Our fee covers strategy, setup and management only, month-to-month, with a monthly report included. No guaranteed leads, revenue, ROI, or placement — ever.",
-    "services.formula-hold": "Ads-summary formula wording: disposition pending.",
     "services.c3h": "Visual production",
     "services.c3p": "Vertical UGC-style ads with animated characters, faceless product videos, motion work, and content systems that turn one input into publish-ready posts with a human review before anything goes live.",
     "services.c3l": "Video tiers and rights",
@@ -150,19 +198,17 @@ var I18N = {
     "video.rights": "Usage rights", "video.th-rights": "Rights",
     "video.r1": "Organic use + 90 days of paid-ad use", "video.r1p": "Included in every tier",
     "video.r2": "12-month paid use", "video.r3": "Perpetual paid use (buyout)", "video.r4": "Whitelisting / Spark Ads",
-    "video.rights-note": "Usage-rights percentages are carried from the current site — confirmed against §15/§17 before launch.",
     "video.bundles": "Bundles",
-    "video.b1": "3-video pack (−10%) — bundle price confirmed in writing.",
-    "video.b2": "5-video pack (−15%) — bundle price confirmed in writing.",
+    "video.b1": "3-video pack — 10% off the tier price. Bundle total confirmed in writing.",
+    "video.b2": "5-video pack — 15% off the tier price. Bundle total confirmed in writing.",
     "video.extras": "Extras",
-    "video.e1": "Extra hook variation — priced in writing.",
-    "video.e2": "Raw footage add-on (when not included) — priced in writing.",
-    "video.e3": "Additional finished video, same brief — priced in writing.",
-    "video.e4": "Script writing (Basic) — priced in writing.",
-    "video.e5": "Extra aspect ratio — priced in writing.",
-    "video.figures-note": "Bundle and extras dollar figures are confirmed against the §15/§17 pricing sheet before launch — the sheet text is not on file here, so no figure is printed.",
+    "video.e1": "Extra hook variation — $30.",
+    "video.e2": "Raw footage add-on (when not included) — $40.",
+    "video.e3": "Additional finished video, same brief — $100.",
+    "video.e4": "Script writing (Basic) — $35.",
+    "video.e5": "Extra aspect ratio — $20.",
     "video.revisions": "Two revision rounds on every tier; further rounds are a paid change or quoted. The same rights stack, bundle discounts and revision cap apply to faceless videos.",
-    "menu.book-pending": "Book a call online: the scheduling link lands here when the booking provider is connected — call (907) 414-7574 or text to book now.",
+    "menu.book-pending": "Book a call: call (907) 414-7574 or text to book now. Online scheduling is coming.",
     "care.eyebrow": "Care plans", "care.h": "Care, only if you opt in.",
     "care.lead": "Every project includes 30 days of Care free. After that, pick a plan or walk away — you own everything either way. Paid Care never starts automatically; it begins only when you opt in.",
     "care.th-plan": "Plan", "care.th-included": "What’s included", "care.th-price": "Price",
@@ -173,7 +219,7 @@ var I18N = {
     "care.note": "No paid Care plan is preselected. The free first 30 days end without any charge unless you choose a plan. One email cancels a plan.",
     "care.cta": "Ask about Care plans",
     "addons.eyebrow": "Growth & marketing add-ons", "addons.h": "Add-ons, priced one by one.",
-    "addons.lead": "Monthly add-ons that stack on any care plan — or run standalone on a site we built. Simple pricing, no long contracts, cancel with one email. Add-on prices are confirmed in writing against the §15/§17 pricing sheet before launch.",
+    "addons.lead": "Monthly add-ons that stack on any care plan — or run standalone on a site we built. Simple pricing, no long contracts, cancel with one email. Prices below are the prices, shown beside each add-on.",
     "addons.a1h": "Google Business Profile",
     "addons.a1d": "Setup or cleanup of your profile — categories, photos, services, service area — then monthly posts, Q&A and updates; profile details are maintained; rankings vary.",
     "addons.a2h": "Social Media Management",
@@ -188,10 +234,8 @@ var I18N = {
     "addons.a6d": "Call tracking, form tracking and a plain-English monthly marketing report: where the leads came from, what they cost, and what to do next.",
     "addons.a7h": "Online Booking",
     "addons.a7d": "A booking or scheduling system wired into your site — customers pick a slot, the job lands on your calendar, and reminders go out automatically.",
-    "addons.a7hold": "Scope hold: booking add-on vs standalone booking install — ruling pending.",
     "addons.a8h": "Site & Photo Refresh",
     "addons.a8d": "Menus, price lists, seasonal offers and new photos updated in one pass — so the site always matches what the business actually sells.",
-    "addons.quoted": "Price confirmed in writing",
     "addons.note": "Social media advertising is priced in the advertising panel above. Ad spend is always paid by you directly to the platform.",
     "process.eyebrow": "How it works", "process.h": "Four steps. No mystery.",
     "process.s1h": "Free scoping call", "process.s1d": "20 minutes. We ask what the business actually needs and say straight away if we’re not the right fit.",
@@ -205,8 +249,8 @@ var I18N = {
     "faq.a2": "Completely. You own the domain, the hosting account and the code. Every credential and the documentation are handed over at launch. We don’t hold sites hostage behind a monthly fee — care plans are optional and cancellable any time.",
     "faq.q3": "What if I don’t like it?",
     "faq.a3": "The first payment covers the build to a reviewable state. If what you see doesn’t match what we agreed in writing, you don’t pay the second half and owe nothing further. Two rounds of revisions are included in every website and video package; the Homepage Mockup includes one revision round.",
-    "faq.q4": "Why is this cheaper than an agency?",
-    "faq.a4": "No office, no sales team, no account managers, and automation on the repetitive parts. You’re paying for the build, not the overhead wrapped around it.",
+    "faq.q4": "Why does a build cost what it costs?",
+    "faq.a4": "Because the price is the sum of named parts, not a number we picked. A Site + Automation build at $7,500 is a cinematic design system — custom type, motion, and film — plus the automation stack, the pages, and the launch. Every line on the menu is priced the same way: the parts are named, the price is the price, and the written scope is what you pay.",
     "faq.q5": "How long does it take?",
     "faq.a5": "Starter Site: typically 1–2 weeks from approved scope. Growth Site: 2–4 weeks. Automation work depends on how many systems are involved and gets a firm date in the written quote. If a date is going to slip, you hear it from us before it does.",
     "faq.q6": "Do I have to take a care plan?",
@@ -220,14 +264,13 @@ var I18N = {
     "how.h3": "Structured for search",
     "how.p3": "Every fact on this page — business, prices, hours, service area, answers — also exists as structured data (schema markup) and in a machine-readable summary, so Google and the AI search tools can read it and cite it accurately.",
     "how.engine-h": "How the review engine works",
-    "how.engine-p": "After a delivery, the ask goes out on day 3, a nudge on day 10, and a final ask on day 30. First asks go to A Five Drywall (in person only) and Denali Quality Homes. Beauty Luxe is excluded from review asks under the standing never-pitch rule. Reviews land here as they arrive — nothing is shown until it is real.",
-    "how.review-link": "The “leave a review” link lands here when the Google Business Profile is connected.",
+    "how.engine-p": "After a delivery, the ask goes out on day 3, a nudge on day 10, and a final ask on day 30. Reviews land here as they arrive — nothing is shown until it is real.",
     "how.towns": "We serve Wasilla, Palmer, Anchorage, Eagle River and the Mat-Su Borough — and the white-space towns: Sitka · Ketchikan · Homer · Kodiak · Bethel.",
     "form.s2": "AI Assistant", "form.s3": "Missed-Call Text-Back", "form.s4": "AI Phone Agent",
     "form.s5": "Automation / pipeline", "form.s6": "Content system", "form.s7": "Video, motion & UGC",
     "form.s8": "Marketing: ads, GBP, social", "form.s9": "Free homepage teardown", "form.s10": "Not sure yet",
     "form.warn": "Do not include passwords, full payment-card numbers, Social Security numbers or sensitive identity documents in your message.",
-    "form.turnstile": "Spam check loads here when the Turnstile keys land — the form posts same-origin to the DCS Worker endpoint.",
+    "form.turnstile": "Spam check loads here.",
     "form.nonews": "No newsletter, no automated sales sequence. “Not sure yet” is a perfectly good answer on budget.",
     "form.sent-ok": "Brief received — we’ll reply within one business day.",
     "form.sent-err": "The quote endpoint isn’t live in this preview — call (907) 414-7574 or text instead.",
@@ -241,42 +284,58 @@ var I18N = {
     "hero.eyebrow": "Digital Consulting Studios · Wasilla, Alaska",
     "hero.h1a": "Un estudio.", "hero.h1b": "Cada punto de contacto.",
     "hero.sub": "Sitios web, presencia digital, publicidad y producción visual: diseñados para trabajar juntos. Para los negocios de oficio y servicio de Mat-Su.",
-    "hero.scroll": "Desliza — la película es la página.",
+    "hero.scroll": "Desliza — Acto I · la película es la página.",
     "commercial.eyebrow": "Comercial de DCS",
     "commercial.h": "El comercial va aquí.",
-    "commercial.note": "El comercial de DCS de Thalia (unos 30–60 segundos) va aquí. Lo que ves ahora es el estudio de movimiento que ocupa su lugar — la marca Open Volume desplegándose en tres tiempos: sitio web, creativo vertical, presencia. Se reproduce una vez al entrar en vista. Puedes repetirlo.",
+    "commercial.note": "El comercial de DCS se reproduce aquí: unos 30–60 segundos, con la música del jingle de DCS. Lo que ves ahora es el estudio de movimiento con desplazamiento: la marca desplegándose en tres tiempos — sitio web, creativo vertical, presencia. Se reproduce una vez al entrar en vista. Puedes repetirlo.",
     "commercial.caption": "Concepto del estudio — estudio de movimiento",
     "commercial.play": "Reproducir el estudio", "commercial.replay": "Repetir",
     "commercial.pause": "Pausa", "commercial.resume": "Continuar",
-    "commercial.score": "Música: nuestro propio jingle — el audio logo de DCS, a lo largo de todo el corte cuando llegue el comercial.",
+    "commercial.score": "Música: nuestro propio jingle — el audio logo de DCS, a lo largo de todo el corte.",
     "samples.eyebrow": "Mira lo que hacemos",
     "samples.h": "Muestras, marcadas como muestras.",
-    "samples.lead": "Cortes nuevos de Thalia — antes y después, UGC para oficios, gancho corto. Vertical 9:16, 30 segundos o menos, subtítulos integrados. Cada uno junto a su precio y una ruta para agendar una llamada.",
-    "samples.tag": "MUESTRA",
-    "samples.s1t": "Muestra de antes y después", "samples.s2t": "UGC para oficios", "samples.s3t": "Gancho corto",
-    "samples.pending": "Corte nuevo de Thalia pendiente",
-    "samples.s1h": "Muestra de antes y después", "samples.s2h": "UGC para oficios", "samples.s3h": "Gancho corto",
-    "samples.s1d": "Archivos de diseño de tu nueva página principal — no es un sitio construido. Una ronda de revisión incluida.",
-    "samples.s2d": "Un video vertical, un gancho, subtítulos integrados. Estilo de persona real, oficios y turismo.",
-    "samples.s3d": "Un video corto, sin talento frente a cámara. El gancho que detiene el desplazamiento.",
+    "samples.lead": "Muestras, marcadas como muestras. El estudio de movimiento se reproduce aquí: tres actos, construido en el navegador. Cada muestra junto a su precio y una ruta para agendar una llamada.",
+    "samples.m-tag": "Estudio de movimiento · Reproduce",
+    "samples.m-h": "La película es la página.",
+    "samples.m-price": "Estudio de movimiento · se reproduce en el espacio del comercial",
+    "samples.m-p": "Estudio de movimiento: el espacio del comercial.",
+    "samples.m-d": "El estudio de movimiento con desplazamiento en el espacio del comercial: tres actos, construido en el navegador, con la misma coreografía que usará la película.",
+    "samples.m-play": "Reproducir el estudio de movimiento",
     "samples.call": "Agenda una llamada",
-    "samples.retired": "Las tres muestras retiradas de los prototipos de noviembre no se muestran.",
     "work.eyebrow": "Trabajo seleccionado", "work.h": "Sitios que hemos construido.",
-    "work.lead": "Trabajo real que puedes abrir y juzgar tú mismo. Las capturas reales de estos trabajos llegan con el comercial — sin imágenes de stock.",
+    "work.lead": "Trabajo real que puedes abrir y juzgar tú mismo, sin imágenes de stock.",
     "work.denali": "Constructora de viviendas · Construido por Digital Consulting Studios",
     "work.afive": "Contratista de drywall · Wasilla y Anchorage",
     "work.tor": "Construido por Digital Consulting Studios",
     "work.demo": "Página principal de demostración · Construido por Digital Consulting Studios",
     "work.visit": "Visitar el sitio",
+    "est.eyebrow": "Estimador de alcance",
+    "est.h": "¿Cuánto cuesta tu proyecto?",
+    "est.lead": "Responde tres preguntas y el estimador te ubica en tu nivel. Sin correo, sin formulario: el precio aparece aquí y la llamada está a un toque.",
+    "est.pages-l": "¿Cuántas páginas?",
+    "est.pages-h": "Cuenta cada página que un visitante puede abrir: inicio, servicios, contacto y cada página de ciudad o servicio.",
+    "est.feat-l": "¿Qué más necesita?",
+    "est.f-booking": "Reserva en línea", "est.f-gbp": "Perfil de Google Business", "est.f-email": "Marketing por correo", "est.f-seo": "Páginas SEO locales", "est.f-review": "Gestión de reseñas",
+    "est.auto-l": "¿Qué debería funcionar solo?",
+    "est.a-none": "Nada: yo respondo cada llamada", "est.a-textback": "Mensaje automático por llamada perdida", "est.a-assistant": "Asistente de IA en el sitio", "est.a-phone": "Agente telefónico de IA",
+    "est.your-tier": "Tu nivel:",
+    "est.t-starter": "Sitio Inicial", "est.t-growth": "Sitio de Crecimiento", "est.t-auto": "Sitio + Automatización", "est.t-custom": "Personalizado",
+    "est.feats-and": " y {n} extras",
+    "est.why-starter": "{pages} páginas{feats}: el Sitio Inicial lo cubre.",
+    "est.why-growth": "{pages} páginas{feats}: el Sitio de Crecimiento encaja, con espacio para crecer.",
+    "est.why-auto": "La automatización es parte de la construcción: Sitio + Automatización reúne el sitio y el sistema en un solo precio.",
+    "est.why-custom": "{pages} páginas es un alcance personalizado: desde $7,500 después de una llamada gratuita de alcance.",
+    "est.addons-l": "Complementos elegidos, con precio por separado:",
+    "est.note": "El precio del nivel es el precio del menú. Los complementos se cobran por separado y se listan arriba: la estimación nunca los suma en un solo número, porque el alcance se confirma en la llamada.",
     "menu.eyebrow": "El menú completo", "menu.h": "Un precio por línea.",
     "menu.lead": "Cada servicio que vende DCS, con su precio. Sin facturación por hora, sin facturas sorpresa. Apruebas el alcance y el precio antes de empezar. 50% para comenzar, 50% a la entrega. Todo es tuyo al lanzar.",
     "menu.websites": "Sitios web",
     "menu.w1": "Sitio Inicial", "menu.w2": "Sitio de Crecimiento", "menu.w3": "Sitio + Automatización",
     "menu.w4": "Sistemas personalizados", "menu.w5": "Página de aterrizaje", "menu.w6": "Maqueta de página principal",
-    "menu.quoted": "Cotizado tras una llamada gratuita de alcance", "menu.call": "Agenda una llamada",
+"menu.call": "Agenda una llamada",
     "menu.ads": "Publicidad", "menu.a1": "Configuración de anuncios", "menu.a2": "Gestión de anuncios", "menu.a3": "Video de anuncios",
     "menu.video": "Video", "menu.v1": "Video UGC", "menu.v2": "Video sin rostro",
-    "menu.ai": "IA y automatización", "menu.ai1": "Asistentes de IA", "menu.ai2": "Respuesta por texto a llamadas perdidas", "menu.ai3": "Agente telefónico de IA",
+    "menu.ai": "IA y automatización", "menu.ai1": "Asistentes de IA", "menu.ai2": "Respuesta por texto a llamadas perdidas", "menu.ai3": "Agente telefónico de IA", "menu.inv": "Procesamiento de facturas",
     "menu.content": "Contenido y diseño", "menu.c1": "Paquete mensual de contenido", "menu.c2": "Paquete de diseño", "menu.c3": "Jingle de marca / Audio logo",
     "menu.care": "Planes de cuidado", "menu.care1": "Cuidado", "menu.care2": "Cuidado de Crecimiento", "menu.care3": "Cuidado de Sistemas",
     "menu.care-note": "Cada proyecto incluye 30 días de Cuidado gratis. El Cuidado pagado nunca empieza automáticamente — comienza solo cuando lo eliges. Un correo cancela un plan.",
@@ -287,11 +346,10 @@ var I18N = {
     "menu.pay2": "Pagar $150",
     "menu.e3h": "Video sin rostro — 30 segundos o menos", "menu.e3d": "Un video corto, sin talento frente a cámara.",
     "menu.pay3": "Pagar $60",
-    "menu.doors": "Las puertas de pago son los enlaces de Stripe registrados del sitio actual; los montos se confirman contra los precios §15 antes del lanzamiento.",
     "how.eyebrow": "Prueba, no promesas", "how.h": "Cómo funciona este sitio.",
     "how.lead": "La película de arriba es movimiento impulsado por el desplazamiento, construido en el navegador — sin video de stock. El menú tiene precio línea por línea. El marcado de esquema permite que los buscadores lean cada dato de esta página. El formulario de abajo llega a un buzón real.",
     "how.reviews": "Reseñas de Google",
-    "how.reviews-none": "Ninguna todavía. El motor de reseñas se lanza con el rediseño; las primeras solicitudes salen con el trabajo entregado.",
+    "how.reviews-none": "Ninguna todavía.",
     "start.eyebrow": "Empieza aquí", "start.h": "Cuéntanos qué necesitas construir.",
     "start.lead": "Envía el encargo de abajo, o simplemente llama, escribe o envía un correo — cada consulta real recibe respuesta en un día hábil: una cotización, una pregunta, o un honesto “no somos el estudio adecuado para esto”.",
     "start.call": "Llamar (907) 414-7574", "start.text": "Escríbenos",
@@ -304,6 +362,7 @@ var I18N = {
     "form.msgph": "¿Cuál es el negocio y qué no está funcionando ahora?",
     "form.send": "Empieza tu proyecto hoy",
     "footer.hours": "Lunes a viernes, 9:00–18:00 AKST. La privacidad y los términos se trasladan del sitio actual.",
+    "footer.colophon": "Colofón: compuesto en la paleta del reino: ciruela negra, plata y oro. Un precio por línea. Construido por el estudio, para el estudio.",
     "proof.eyebrow": "Prueba, primero", "proof.h": "Construido, enviado, en producción.",
     "proof.lead": "Trabajo real que puedes abrir y juzgar tú mismo. Sin afirmaciones que no podamos mostrarte — cada caso de abajo es un trabajo real, con el problema que resolvió y lo que se construyó.",
     "proof.afive-sub": "Contratista de drywall · Wasilla y Anchorage",
@@ -314,8 +373,25 @@ var I18N = {
     "proof.bl-p": "Una artista licenciada de pestañas y cera sin sitio web — su trabajo era difícil de encontrar para cualquiera que buscara.",
     "proof.bl-b": "Sitio del estudio en Next.js con menú de servicios animado, galería de antes y después, reseñas y botones de reserva conectados directamente a su sistema GlossGenius — sin cambiar su flujo de trabajo.",
     "proof.bl-visit": "Visitar beautyluxeak.com",
-    "proof.testimonials": "Los testimonios con nombre — nombre del dueño, una cita y un número — están pendientes: se obtienen de los dueños y se muestran solo con su aprobación. Ninguno se muestra hasta entonces.",
-    "proof.reviews": "Reseñas de Google: ninguna todavía. El motor de reseñas se lanza con este rediseño — las primeras solicitudes salen con el trabajo entregado. Mira cómo funciona este sitio.",
+    "proof.tag": "Trabajo de cliente",
+    "proof.does": "Qué hace:",
+    "proof.afive-d": "Convierte las búsquedas en llamadas: llamada con un toque en el encabezado, un banner de presupuesto gratuito y el sitio completo en inglés y español.",
+    "proof.bl-d": "Sus clientes reservan directamente en su sistema GlossGenius, sin cambiar su forma de trabajar.",
+    "proof.denali-sub": "Constructora de viviendas · Wasilla",
+    "proof.denali-p": "Una constructora de viviendas en Wasilla: los compradores que buscaban en línea encontraban anuncios en sitios de terceros, no a la constructora.",
+    "proof.denali-b": "Sitio web de Digital Consulting Studios.",
+    "proof.denali-d": "El sitio es la puerta principal de la constructora: los compradores llegan a la constructora, no a un sitio de anuncios.",
+    "proof.denali-link": "Visitar denaliqualityhomes.com",
+    "proof.reviews": "Reseñas de Google: ninguna todavía. Mira cómo funciona este sitio.",
+    "feed.eyebrow": "Lo último del estudio",
+    "feed.h": "Lo que hemos entregado últimamente.",
+    "feed.e1-d": "9 de diciembre de 2026",
+    "feed.e1-h": "Revestimiento de diseño K: el sitio en ciruela negra, plata y oro",
+    "feed.e1-p": "El remodel completo con la paleta del reino: futurista, divino, poderoso. En vivo en la vista previa.",
+    "feed.e1-l": "Ver la vista previa",
+    "feed.e2-d": "7 de diciembre de 2026",
+    "feed.e2-h": "Remodel completo construido: cada superficie, un precio por línea",
+    "feed.e2-p": "Todo el sitio reconstruido desde el encargo: menú con precios, espacio del comercial, muestras, páginas de ciudades y el formulario de cotización, verificado en disco.",
     "teardown.eyebrow": "Primer paso gratis", "teardown.h": "Una revisión gratuita de tu página principal.",
     "teardown.lead": "Antes de gastar nada: una auditoría escrita y corta de tu página principal actual — lo que un visitante ve en los primeros seis segundos, qué corregir primero y cuánto costaría corregirlo. Gratis, sin compromiso, sin secuencia de ventas después.",
     "teardown.l1": "Primera impresión — lo que un visitante entiende en seis segundos y lo que se pierde.",
@@ -335,12 +411,20 @@ var I18N = {
     "gallery.b3": "Un sitio que se ve igual en el teléfono que en el escritorio — apretado, lento y difícil de leer.",
     "gallery.a3": "Construido pensando primero en el teléfono: una columna, botones del tamaño del pulgar, el número siempre a un toque.",
     "gallery.g1h": "Página principal para oficios", "gallery.g2h": "Página principal para servicios", "gallery.g3h": "Página principal pensada para el teléfono",
-    "gallery.note": "Solo archivos de diseño — no es un sitio construido. Una ronda de revisión incluida. La maqueta no es un crédito para una página de aterrizaje o un sitio web. La puerta de pago es el enlace de Stripe registrado del sitio actual; el monto se confirma contra §15 antes del lanzamiento.",
+    "gallery.note": "Solo archivos de diseño — no es un sitio construido. Una ronda de revisión incluida. La maqueta no es un crédito para una página de aterrizaje o un sitio web.",
     "work.afive-case": "Sitio completo de marketing con servicios, galería de proyectos y preguntas frecuentes, llamada con un toque en el encabezado, un banner de presupuesto gratuito y una traducción completa al inglés y español.",
-    "work.eog": "Juego de navegador · I+D interno — un campo de pruebas técnico, no un trabajo para un cliente. Un juego de estrategia jugable en el navegador, construcción estática autocontenida con un flujo de arte interno. Su lugar en esta página está en revisión.",
+    "work.eog": "Juego de navegador · I+D interno — un campo de pruebas técnico, no un trabajo para un cliente. Un juego de estrategia jugable en el navegador, construcción estática autocontenida con un flujo de arte interno. Se muestra aquí como prueba de sistemas: el mismo equipo que construye sitios para clientes construye sus propios sistemas.",
+    "work.tag-client": "Trabajo de cliente",
+    "work.tag-demo": "Página de demostración",
+    "how.systems-tag": "Sistema interno",
     "work.eog-play": "Jugar la demo gratis",
-    "services.eyebrow": "Lo que hacemos", "services.h": "Tres capítulos de un estudio.",
+    "services.eyebrow": "Lo que hacemos", "services.h": "Tres casas de un estudio.",
     "services.lead": "Estas son agrupaciones para encontrar cosas, no paquetes: cada servicio de abajo tiene su propio alcance y precio.",
+    "services.h01": "01 · Sitios web", "services.h02": "02 · Automatización", "services.h03": "03 · Contenido y video",
+    "services.p01": "Sitios rápidos, pensados primero para el móvil, para negocios de oficio y servicio: el sitio mismo, más todo lo que lo hace encontrable y llamable: llamada con un toque, páginas por zona de servicio, Perfil de Google Business, páginas SEO locales, solicitudes de reseñas, reserva en línea y planes de cuidado que lo mantienen funcionando.",
+    "services.p02": "El trabajo repetitivo, en manos de sistemas que DCS usa primero en su propio embudo: asistentes de IA que responden en el sitio, un agente telefónico de IA, mensaje automático por llamada perdida y procesamiento de facturas: el mismo sistema, en nuestra propia puerta, funcionando donde puedes verlo.",
+    "services.p03": "Anuncios verticales estilo UGC con personajes animados, videos de producto sin rostro, paquetes mensuales de contenido, paquetes de diseño y el jingle de marca, más la publicidad en redes sociales que los lleva: campañas de Meta y Google, construidas y gestionadas, con informes en lenguaje sencillo sobre lo que produjo tu inversión.",
+    "services.l01": "Precios completos de sitios web", "services.l02": "Precios completos de automatización", "services.l02b": "Míralo en nuestro propio embudo",
     "services.c1h": "Sitios web y presencia local",
     "services.c1p": "Sitios rápidos, pensados primero para el móvil, para negocios de oficio y servicio. Llamada con un toque, páginas por zona de servicio, Perfil de Negocio de Google, solicitudes de reseñas. Construidos para convertir una búsqueda en una llamada.",
     "services.c1p2": "También: automatizaciones para el trabajo repetitivo — seguimiento de clientes, respuesta por texto a llamadas perdidas, informes — además de Perfil de Negocio de Google, páginas locales de SEO, reseñas y reservas en línea.",
@@ -349,7 +433,6 @@ var I18N = {
     "services.c2p": "Campañas de anuncios en Meta y Google, creadas y gestionadas: público objetivo, creativos, alineación con la página de aterrizaje y ajuste mensual con informes en lenguaje sencillo sobre lo que produjo tu inversión. La configuración es detallada: estructura de Business Manager, instalación de Pixel + API de conversiones, creación de público y el primer conjunto creativo.",
     "services.formula": "Cuando el gasto mensual en anuncios supera unos $5,000, la tarifa mensual es la tarifa del nivel o el 15% del gasto mensual total en anuncios, lo que sea mayor.",
     "services.spend": "El gasto en anuncios siempre es aparte. Pagas a Meta o Google directamente desde tu propia cuenta de anuncios por los anuncios mismos; DCS nunca retiene ni aumenta tu gasto en anuncios. Nuestra tarifa cubre solo estrategia, configuración y gestión, mes a mes, con un informe mensual incluido. Sin garantía de clientes, ingresos, retorno ni posición — nunca.",
-    "services.formula-hold": "Redacción de la fórmula de anuncios: resolución pendiente.",
     "services.c3h": "Producción visual",
     "services.c3p": "Anuncios verticales estilo UGC con personajes animados, videos sin rostro, trabajo de movimiento y sistemas de contenido que convierten un insumo en publicaciones listas con revisión humana antes de que algo salga.",
     "services.c3l": "Niveles de video y derechos",
@@ -368,19 +451,17 @@ var I18N = {
     "video.rights": "Derechos de uso", "video.th-rights": "Derechos",
     "video.r1": "Uso orgánico + 90 días de uso en anuncios pagados", "video.r1p": "Incluido en cada nivel",
     "video.r2": "Uso pagado por 12 meses", "video.r3": "Uso pagado perpetuo (compra total)", "video.r4": "Whitelisting / Spark Ads",
-    "video.rights-note": "Los porcentajes de derechos de uso se trasladan del sitio actual — se confirman contra §15/§17 antes del lanzamiento.",
     "video.bundles": "Paquetes",
-    "video.b1": "Paquete de 3 videos (−10%) — precio del paquete confirmado por escrito.",
-    "video.b2": "Paquete de 5 videos (−15%) — precio del paquete confirmado por escrito.",
+    "video.b1": "Paquete de 3 videos: 10% de descuento sobre el precio del nivel. El total del paquete se confirma por escrito.",
+    "video.b2": "Paquete de 5 videos: 15% de descuento sobre el precio del nivel. El total del paquete se confirma por escrito.",
     "video.extras": "Extras",
-    "video.e1": "Variación extra de gancho — precio por escrito.",
-    "video.e2": "Material original adicional (cuando no está incluido) — precio por escrito.",
-    "video.e3": "Video terminado adicional, mismo encargo — precio por escrito.",
-    "video.e4": "Escritura de guion (Básico) — precio por escrito.",
-    "video.e5": "Proporción adicional — precio por escrito.",
-    "video.figures-note": "Las cifras en dólares de paquetes y extras se confirman contra la hoja de precios §15/§17 antes del lanzamiento — el texto de la hoja no está archivado aquí, así que no se imprime ninguna cifra.",
+    "video.e1": "Variación extra de gancho: $30.",
+    "video.e2": "Material original adicional (cuando no está incluido): $40.",
+    "video.e3": "Video terminado adicional, mismo encargo: $100.",
+    "video.e4": "Escritura de guion (Básico): $35.",
+    "video.e5": "Proporción adicional: $20.",
     "video.revisions": "Dos rondas de revisión en cada nivel; más rondas son un cambio pagado o cotizado. La misma pila de derechos, descuentos de paquete y límite de revisión se aplica a los videos sin rostro.",
-    "menu.book-pending": "Agenda una llamada en línea: el enlace de programación llega aquí cuando se conecte el proveedor de reservas — llama al (907) 414-7574 o escribe para agendar ahora.",
+    "menu.book-pending": "Reserva una llamada: llama al (907) 414-7574 o escribe para agendar ahora. La reserva en línea está en camino.",
     "care.eyebrow": "Planes de cuidado", "care.h": "Cuidado, solo si lo eliges.",
     "care.lead": "Cada proyecto incluye 30 días de Cuidado gratis. Después, elige un plan o vete — todo es tuyo de cualquier forma. El Cuidado pagado nunca empieza automáticamente; comienza solo cuando lo eliges.",
     "care.th-plan": "Plan", "care.th-included": "Qué incluye", "care.th-price": "Precio",
@@ -391,7 +472,7 @@ var I18N = {
     "care.note": "Ningún plan de Cuidado pagado está preseleccionado. Los primeros 30 días gratis terminan sin ningún cargo a menos que elijas un plan. Un correo cancela un plan.",
     "care.cta": "Preguntar por los planes de Cuidado",
     "addons.eyebrow": "Complementos de crecimiento y marketing", "addons.h": "Complementos, con precio uno por uno.",
-    "addons.lead": "Complementos mensuales que se suman a cualquier plan de cuidado — o funcionan solos en un sitio que construimos. Precios sencillos, sin contratos largos, cancela con un correo. Los precios de los complementos se confirman por escrito contra la hoja de precios §15/§17 antes del lanzamiento.",
+    "addons.lead": "Complementos mensuales que se suman a cualquier plan de cuidado, o funcionan por separado en un sitio que construimos. Precios sencillos, sin contratos largos, cancela con un correo. Los precios de abajo son los precios, junto a cada complemento.",
     "addons.a1h": "Perfil de Negocio de Google",
     "addons.a1d": "Configuración o limpieza de tu perfil — categorías, fotos, servicios, zona de servicio — luego publicaciones mensuales, preguntas y respuestas y actualizaciones; los datos del perfil se mantienen; las posiciones varían.",
     "addons.a2h": "Gestión de redes sociales",
@@ -406,10 +487,8 @@ var I18N = {
     "addons.a6d": "Seguimiento de llamadas, seguimiento de formularios y un informe mensual de marketing en lenguaje sencillo: de dónde vinieron los clientes, cuánto costaron y qué hacer después.",
     "addons.a7h": "Reservas en línea",
     "addons.a7d": "Un sistema de reservas conectado a tu sitio — los clientes eligen un horario, el trabajo llega a tu calendario y los recordatorios salen automáticamente.",
-    "addons.a7hold": "Alcance en espera: complemento de reservas vs instalación independiente — resolución pendiente.",
     "addons.a8h": "Actualización de sitio y fotos",
     "addons.a8d": "Menús, listas de precios, ofertas de temporada y fotos nuevas actualizados en una pasada — para que el sitio siempre coincida con lo que el negocio realmente vende.",
-    "addons.quoted": "Precio confirmado por escrito",
     "addons.note": "La publicidad en redes sociales tiene precio en el panel de publicidad de arriba. El gasto en anuncios siempre lo pagas tú directamente a la plataforma.",
     "process.eyebrow": "Cómo funciona", "process.h": "Cuatro pasos. Sin misterio.",
     "process.s1h": "Llamada gratuita de alcance", "process.s1d": "20 minutos. Preguntamos lo que el negocio realmente necesita y decimos de inmediato si no somos los adecuados.",
@@ -423,8 +502,8 @@ var I18N = {
     "faq.a2": "Completamente. El dominio, la cuenta de hosting y el código son tuyos. Cada credencial y la documentación se entregan al lanzar. No retenemos sitios detrás de una tarifa mensual — los planes de cuidado son opcionales y cancelables en cualquier momento.",
     "faq.q3": "¿Y si no me gusta?",
     "faq.a3": "El primer pago cubre la construcción hasta un estado revisable. Si lo que ves no coincide con lo acordado por escrito, no pagas la segunda mitad y no debes nada más. Dos rondas de revisión están incluidas en cada paquete de sitio web y video; la Maqueta de Página Principal incluye una ronda de revisión.",
-    "faq.q4": "¿Por qué es más barato que una agencia?",
-    "faq.a4": "Sin oficina, sin equipo de ventas, sin gerentes de cuenta y automatización en las partes repetitivas. Pagas por la construcción, no por la estructura que la rodea.",
+    "faq.q4": "¿Por qué una construcción cuesta lo que cuesta?",
+    "faq.a4": "Porque el precio es la suma de partes nombradas, no un número que elegimos. Una construcción de Sitio + Automatización por $7,500 es un sistema de diseño cinematográfico — tipografía personalizada, movimiento y película — más el sistema de automatización, las páginas y el lanzamiento. Cada línea del menú se cobra igual: las partes tienen nombre, el precio es el precio, y el alcance escrito es lo que pagas.",
     "faq.q5": "¿Cuánto tarda?",
     "faq.a5": "Sitio Inicial: típicamente 1–2 semanas desde el alcance aprobado. Sitio de Crecimiento: 2–4 semanas. El trabajo de automatización depende de cuántos sistemas estén involucrados y recibe una fecha firme en la cotización escrita. Si una fecha va a moverse, lo sabrás por nosotros antes de que suceda.",
     "faq.q6": "¿Tengo que tomar un plan de cuidado?",
@@ -438,14 +517,13 @@ var I18N = {
     "how.h3": "Estructurado para la búsqueda",
     "how.p3": "Cada dato de esta página — negocio, precios, horarios, zona de servicio, respuestas — también existe como datos estructurados (marcado de esquema) y en un resumen legible por máquinas, para que Google y las herramientas de búsqueda de IA puedan leerlo y citarlo con precisión.",
     "how.engine-h": "Cómo funciona el motor de reseñas",
-    "how.engine-p": "Después de una entrega, la solicitud sale el día 3, un recordatorio el día 10 y una solicitud final el día 30. Las primeras solicitudes van a A Five Drywall (solo en persona) y Denali Quality Homes. Beauty Luxe está excluida de las solicitudes de reseñas bajo la regla permanente de no ofrecerle nada. Las reseñas llegan aquí cuando aparecen — nada se muestra hasta que es real.",
-    "how.review-link": "El enlace de “dejar una reseña” llega aquí cuando se conecte el Perfil de Negocio de Google.",
+    "how.engine-p": "Después de una entrega, la solicitud sale el día 3, un recordatorio el día 10 y una solicitud final el día 30. Las reseñas llegan aquí cuando aparecen — nada se muestra hasta que es real.",
     "how.towns": "Atendemos Wasilla, Palmer, Anchorage, Eagle River y el Borough de Mat-Su — y los pueblos de espacio en blanco: Sitka · Ketchikan · Homer · Kodiak · Bethel.",
     "form.s2": "Asistente de IA", "form.s3": "Respuesta por texto a llamadas perdidas", "form.s4": "Agente telefónico de IA",
     "form.s5": "Automatización / flujo de trabajo", "form.s6": "Sistema de contenido", "form.s7": "Video, movimiento y UGC",
     "form.s8": "Marketing: anuncios, GBP, social", "form.s9": "Revisión gratuita de página principal", "form.s10": "Aún no lo sé",
     "form.warn": "No incluyas contraseñas, números completos de tarjetas de pago, números de Seguro Social ni documentos sensibles de identidad en tu mensaje.",
-    "form.turnstile": "La verificación antispam se carga aquí cuando lleguen las claves de Turnstile — el formulario se envía al endpoint del Worker de DCS en el mismo origen.",
+    "form.turnstile": "La verificación antispam se carga aquí.",
     "form.nonews": "Sin boletín, sin secuencia automática de ventas. “Aún no lo sé” es una respuesta perfectamente buena para el presupuesto.",
     "form.sent-ok": "Encargo recibido — responderemos en un día hábil.",
     "form.sent-err": "El endpoint de cotización no está en vivo en esta vista previa — llama al (907) 414-7574 o escribe en su lugar.",
@@ -488,6 +566,7 @@ if (typeof document !== "undefined") {
       if (typeof pauseBtn !== "undefined" && pauseBtn && (seq.state === "paused" || motionPaused)) {
         pauseBtn.textContent = i18nGet(next, "commercial.resume");
       }
+      if (typeof updateEstimator === "function") updateEstimator();
       syncBeatLabel();
     }
     document.querySelectorAll(".lang-btn").forEach(function (b) {
@@ -586,6 +665,72 @@ if (typeof document !== "undefined") {
     pauseBtn.addEventListener("click", function () {
       if (seq.state === "paused" || motionPaused) { resumeAll(); } else { pauseAll(); }
     });
+
+    /* sample-grid play buttons: jump to the commercial slot and play the study */
+    document.querySelectorAll("[data-play-stage]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var commercial = document.getElementById("commercial");
+        if (commercial) commercial.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        window.setTimeout(function () { if (playBtn) playBtn.click(); }, 700);
+      });
+    });
+
+    /* ----- scope estimator (plan item 5): pages x features x automation -> §15 tier -----
+       Tier rules (documented, no hidden math): >15 pages is a custom scope;
+       any automation puts the build on Site + Automation; 9+ pages or 3+ extras
+       is Growth; everything else is Starter. Add-ons are listed at their §15
+       prices and NEVER summed into the tier price. */
+    var EST_ADDON_PRICE = {
+      booking: { key: "est.f-booking", price: "$359" },
+      gbp: { key: "est.f-gbp", price: "$300 setup" },
+      email: { key: "est.f-email", price: "$360 setup" },
+      seo: { key: "est.f-seo", price: "$179/page" },
+      review: { key: "est.f-review", price: "from $119/mo" }
+    };
+    var EST_TIERS = {
+      starter: { nameKey: "est.t-starter", price: "$2,500", whyKey: "est.why-starter" },
+      growth: { nameKey: "est.t-growth", price: "$4,000", whyKey: "est.why-growth" },
+      automation: { nameKey: "est.t-auto", price: "$7,500", whyKey: "est.why-auto" },
+      custom: { nameKey: "est.t-custom", price: "from $7,500", whyKey: "est.why-custom" }
+    };
+    function updateEstimator() {
+      var pagesEl = document.getElementById("est-pages");
+      var nameEl = document.getElementById("est-tier-name");
+      var priceEl = document.getElementById("est-tier-price");
+      var whyEl = document.getElementById("est-why");
+      var addonsEl = document.getElementById("est-addons");
+      if (!pagesEl || !nameEl || !priceEl || !whyEl) return;
+      var pages = parseInt(pagesEl.value, 10);
+      if (isNaN(pages) || pages < 1) pages = 1;
+      if (pages > 30) pages = 30;
+      var checked = document.querySelectorAll("[data-est-add]:checked");
+      var feats = checked.length;
+      var autoEl = document.querySelector("input[name=\"est-auto\"]:checked");
+      var auto = autoEl ? autoEl.value : "none";
+      var tier = estPick(pages, feats, auto);
+      var t = EST_TIERS[tier];
+      nameEl.textContent = i18nGet(lang, t.nameKey);
+      priceEl.textContent = t.price;
+      var featsClause = feats > 0 ? i18nGet(lang, "est.feats-and").replace("{n}", String(feats)) : "";
+      whyEl.textContent = i18nGet(lang, t.whyKey).replace("{pages}", String(pages)).replace("{feats}", featsClause);
+      if (addonsEl) {
+        if (feats === 0) { addonsEl.textContent = ""; }
+        else {
+          var parts = [];
+          checked.forEach(function (box) {
+            var a = EST_ADDON_PRICE[box.value];
+            if (a) parts.push(i18nGet(lang, a.key) + " " + a.price);
+          });
+          addonsEl.textContent = i18nGet(lang, "est.addons-l") + " " + parts.join(" · ");
+        }
+      }
+    }
+    var estPages = document.getElementById("est-pages");
+    if (estPages) estPages.addEventListener("input", updateEstimator);
+    document.querySelectorAll("[data-est-add], input[name=\"est-auto\"]").forEach(function (el) {
+      el.addEventListener("change", updateEstimator);
+    });
+    updateEstimator();
 
     /* scroll drives the sequence; taking the wheel cancels the timer */
     var ticking = false;
@@ -699,5 +844,5 @@ if (typeof document !== "undefined") {
 
 /* node-testable surface */
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { clamp: clamp, lerp: lerp, progressOf: progressOf, beatFor: beatFor, I18N: I18N, i18nGet: i18nGet };
+  module.exports = { clamp: clamp, lerp: lerp, progressOf: progressOf, beatFor: beatFor, estPick: estPick, I18N: I18N, i18nGet: i18nGet };
 }

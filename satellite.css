@@ -63,6 +63,10 @@ h3{font-size:20px;margin:0 0 8px}
 .doc{max-width:70ch}
 .doc .meta{color:var(--muted-ink)}
 .toc{margin:16px 0}
+.notfound{text-align:center;padding:64px 0 48px}
+.notfound-code{font-size:clamp(72px,18vw,160px);font-weight:800;line-height:1;color:var(--gold);letter-spacing:.04em;margin:0}
+.notfound .lead{margin:0 auto 24px}
+.notfound-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .direct{font-size:18px;font-weight:700}
 .site-foot{background:var(--plum);color:var(--mineral);padding:32px 0}
 .site-foot a{color:var(--mineral)}

@@ -133,6 +133,12 @@ h3 { font-size: 1.35rem; }
 .reveal-in { display: inline-block; transform: translateY(112%); transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .in-view .reveal-in, .no-js .reveal-in { transform: translateY(0); }
 
+/* staged settle-in for every beat (plan item 2 — scroll choreography):
+   headings and leads arrive on cue as each section enters view.
+   Transform only, no opacity fade, per the motion contract. */
+.beat h2, .beat .lead { transform: translateY(14px); transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.beat.in-view h2, .beat.in-view .lead { transform: translateY(0); }
+
 /* ---------- commercial stage (plum film chapter) ---------- */
 .stage-beat { background: var(--plum); color: var(--mineral); }
 .stage {
@@ -173,7 +179,10 @@ h3 { font-size: 1.35rem; }
 .samples { background: var(--petrol); color: var(--mineral); }
 .samples .eyebrow { color: var(--champagne); }
 .samples .muted { color: var(--mineral); }
-.sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 32px 0 16px; }
+.sample-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 32px 0 16px; }
+/* single playable tile (Thalia slots do not render until samples land) */
+.sample-grid .sample:only-child { grid-column: span 2; }
+.sample-grid .sample:only-child .sample-frame { aspect-ratio: 16 / 9; max-height: none; }
 .sample { background: var(--plum-deep); color: var(--mineral); border: 2px solid var(--plum-bright); border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
 .sample-frame {
   position: relative; aspect-ratio: 9 / 16; max-height: 460px; margin: 0 auto;
@@ -184,7 +193,8 @@ h3 { font-size: 1.35rem; }
   content: ""; position: absolute; left: 18px; right: 18px; top: 38%;
   height: 2px; background: var(--champagne);
 }
-.sample-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.14em; font-size: 0.8rem; color: var(--champagne); }
+.sample-frame-live { border: 2px solid var(--gold); }
+.sample-frame-live::after { background: var(--gold); }
 .sample-title { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
 .sample-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
 .sample-pending { font-size: 0.9rem; color: var(--champagne); }
@@ -248,11 +258,17 @@ h3 { font-size: 1.35rem; }
 .site-footer { background: var(--plum); color: var(--mineral); padding: 40px 0 56px; border-top: 2px solid var(--champagne); }
 .site-footer a { color: var(--mineral); }
 .site-footer .muted { color: var(--champagne); }
+.colophon { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 20px; }
+.colophon-seal { border-radius: 10px; flex-shrink: 0; }
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
   .sample-grid, .net-grid, .entry-grid { grid-template-columns: 1fr; }
-  .layer-mid { justify-content: center; }
+  /* MOBILE HERO FIX (plan item 2): the 3D figure no longer sits on the text.
+     The hero becomes a column: copy first, figure below it in flow. */
+  .hero { flex-direction: column; align-items: stretch; }
+  .hero-in { order: 1; }
+  .layer-mid { position: static; inset: auto; order: 2; justify-content: center; padding-top: 36px; }
   .ov-figure { width: min(78vw, 320px); height: min(78vw, 320px); margin-right: 0; }
   .ov-mark { width: 84px; height: 84px; }
   .band span { display: none; } /* mobile: band labels cross the hero sub line at rest; bands keep their color blocks */
@@ -284,9 +300,10 @@ h3 { font-size: 1.35rem; }
 /* ---------- full-remodel additions (2026-12-07, no-phases build) ---------- */
 
 /* proof strip */
-.proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 32px 0 16px; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 32px 0 16px; }
 .proof-card { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
 .proof-card p { margin: 0 0 10px; }
+.proof-tag, .net-tag, .systems-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-bright); margin: 0 0 8px; }
 
 /* free teardown */
 .teardown { border-top: 2px solid var(--champagne); border-bottom: 2px solid var(--champagne); }
@@ -305,9 +322,9 @@ h3 { font-size: 1.35rem; }
 .gallery-body { padding: 18px; }
 .gallery-body .btn { margin-top: 6px; }
 
-/* network footnote (in-house R&D, off the sales path) */
-.net-footnote { margin-top: 22px; border: 2px dashed var(--muted-ink); border-radius: var(--radius); padding: 18px 22px; }
-.net-footnote h3 { margin-bottom: 4px; }
+/* systems proof (in-house R&D, off the sales path — lives in #how) */
+.systems-proof { margin-top: 22px; border: 2px dashed var(--muted-ink); border-radius: var(--radius); padding: 18px 22px; }
+.systems-proof h3 { margin-bottom: 4px; }
 
 /* services chapters (petrol chapter) */
 .services { background: var(--petrol); color: var(--mineral); }
@@ -358,9 +375,24 @@ h3 { font-size: 1.35rem; }
 .footer-nav a, .footer-nav button { color: var(--mineral); min-height: 44px; display: inline-flex; align-items: center; }
 .footer-nav button { background: transparent; border: 0; cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
 
+/* ---------- scope estimator (plan item 5) ---------- */
+.est-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 32px 0; }
+.est-field { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 18px; background: var(--plum-deep); }
+.est-field label { display: block; margin-bottom: 10px; }
+.est-field input[type="number"] { width: 100%; padding: 10px 12px; font-size: 1.1rem; background: var(--plum); color: var(--mineral); border: 1px solid var(--muted-ink); border-radius: 8px; }
+.est-result { border: 2px solid var(--gold); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
+.est-tier { font-size: 1.25rem; }
+.est-result .btn { margin-top: 6px; }
+
+/* ---------- proof of life (plan item 8) ---------- */
+.feed-list { list-style: none; margin: 32px 0 0; padding: 0; }
+.feed-list li { border-top: 2px solid var(--plum-bright); padding: 18px 0; }
+.feed-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: .1em; color: var(--gold-bright); margin: 0 0 6px; }
+.feed-list h3 { margin-bottom: 6px; }
+
 /* ---------- phone additions ---------- */
 @media (max-width: 860px) {
-  .proof-grid, .gallery-grid, .chapter-grid, .how-grid { grid-template-columns: 1fr; }
+  .proof-grid, .gallery-grid, .chapter-grid, .how-grid, .est-grid { grid-template-columns: 1fr; }
   .addon-list { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .ba-pair { grid-template-columns: 1fr; }
