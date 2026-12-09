@@ -13,7 +13,9 @@
   --gold: #C9A227;
   --gold-bright: #E6C87A;
   --ultraviolet: #7652CE;
-  --muted-ink: #A9A3B8;
+  --edge: rgba(192, 192, 200, 0.35); /* silver hairline — pulled-up silver for borders/edges */
+  --edge-faint: rgba(192, 192, 200, 0.16); /* silver seam between command-deck panels */
+  --deck: 10px; /* sharper corner for deck panels — less boxy than the 18px house radius */
   --radius: 18px;
   --max: 1280px;
   --mx: 0;
@@ -50,7 +52,7 @@ h2 { font-size: clamp(1.9rem, 5.5vw, 3rem); letter-spacing: -0.015em; }
 h3 { font-size: 1.35rem; }
 .lead { font-size: 1.15rem; max-width: 62ch; }
 .small { font-size: 0.9rem; }
-.muted { color: var(--muted-ink); }
+.muted { color: var(--silver); }
 .eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
@@ -64,7 +66,7 @@ h3 { font-size: 1.35rem; }
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: var(--plum);
+  background: var(--ink);
   border-bottom: 2px solid var(--champagne);
 }
 .header-in { display: flex; align-items: center; gap: 16px; min-height: 68px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
@@ -89,26 +91,28 @@ h3 { font-size: 1.35rem; }
   cursor: pointer; border: 2px solid transparent;
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
-.btn.p { background: var(--plum-bright); color: var(--mineral); border-color: var(--gold-bright); box-shadow: 0 4px 0 var(--gold), 0 0 28px rgba(118, 82, 206, 0.5); }
-.btn.p:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--gold), 0 0 36px rgba(118, 82, 206, 0.65); }
-.btn.p:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold), 0 0 20px rgba(118, 82, 206, 0.4); }
+.btn.p { background: var(--plum-bright); color: var(--mineral); border-color: var(--gold-bright); box-shadow: 0 4px 0 var(--gold), 0 0 24px rgba(192, 192, 200, 0.35); }
+.btn.p:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--gold), 0 0 32px rgba(192, 192, 200, 0.45); }
+.btn.p:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold), 0 0 16px rgba(192, 192, 200, 0.30); }
 .btn.s { background: transparent; color: var(--mineral); border-color: var(--champagne); box-shadow: 0 4px 0 var(--champagne); }
 .btn.s:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--champagne); }
 .btn.s:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--champagne); }
 .btn-sm { min-height: 44px; padding: 10px 16px; font-size: 0.95rem; }
-.stage-beat .btn.s { background: var(--plum-bright); color: var(--mineral); border-color: var(--gold-bright); box-shadow: 0 4px 0 var(--gold), 0 0 28px rgba(118, 82, 206, 0.5); }
-.stage-beat .btn.s:hover { box-shadow: 0 6px 0 var(--gold), 0 0 36px rgba(118, 82, 206, 0.65); }
-.stage-beat .btn.s:active { box-shadow: 0 1px 0 var(--gold), 0 0 20px rgba(118, 82, 206, 0.4); }
+.stage-beat .btn.s { background: var(--plum-bright); color: var(--mineral); border-color: var(--gold-bright); box-shadow: 0 4px 0 var(--gold), 0 0 24px rgba(192, 192, 200, 0.35); }
+.stage-beat .btn.s:hover { box-shadow: 0 6px 0 var(--gold), 0 0 32px rgba(192, 192, 200, 0.45); }
+.stage-beat .btn.s:active { box-shadow: 0 1px 0 var(--gold), 0 0 16px rgba(192, 192, 200, 0.30); }
 .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin: 26px 0 10px; }
 
 /* ---------- beats: the scroll journey ---------- */
 .beat { padding: 96px 0; position: relative; }
-.hero { min-height: 100svh; display: flex; align-items: center; padding: 72px 0 96px; overflow: hidden; background: radial-gradient(1100px 560px at 82% -10%, rgba(118, 82, 206, 0.30), transparent 62%), radial-gradient(800px 480px at 8% 108%, rgba(216, 188, 132, 0.12), transparent 62%); }
+.hero { min-height: 100svh; display: flex; align-items: center; padding: 72px 0 96px; overflow: hidden; background: radial-gradient(900px 300px at 85% 0%, rgba(192, 192, 200, 0.10), transparent 60%), radial-gradient(700px 380px at 8% 100%, rgba(216, 188, 132, 0.08), transparent 60%), linear-gradient(180deg, var(--ink), var(--plum)); }
 .layer { position: absolute; inset: 0; pointer-events: none; }
-.layer-bg .blob { position: absolute; border-radius: 50%; background: var(--champagne); }
-.blob.b1 { width: 340px; height: 340px; top: -80px; right: -60px; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px + var(--hero-scroll) * -30px), 0); box-shadow: 0 0 90px rgba(216, 188, 132, 0.45); }
-.blob.b2 { width: 220px; height: 220px; bottom: 6%; left: -70px; background: var(--ultraviolet); transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px + var(--hero-scroll) * 20px), 0); box-shadow: 0 0 90px rgba(118, 82, 206, 0.55); }
-.blob.b3 { width: 90px; height: 90px; top: 22%; left: 12%; background: var(--ultraviolet); transform: translate3d(calc(var(--mx) * 30px), calc(var(--my) * 22px), 0); box-shadow: 0 0 70px rgba(118, 82, 206, 0.6); }
+/* NOTE (2026-12-09 palette pass): the three parallax blobs (.layer-bg .blob b1/b2/b3)
+   were REMOVED — a gold disc behind the H1's right edge and purple spheres behind
+   the sub copy read as stock-glow clutter next to the Diamond Curtain, and the
+   purple spheres fed the too-purple read. The hero's signature moment is the
+   curtain; nothing else competes with it. --mx/--my/--hero-scroll still drive
+   the 3D figure and the copy parallax. */
 .layer-mid { display: flex; justify-content: flex-end; align-items: center; }
 .ov-figure {
   position: relative; width: min(46vw, 460px); height: min(46vw, 460px); margin-right: 4vw;
@@ -127,7 +131,7 @@ h3 { font-size: 1.35rem; }
 .ov-mark.seal-spin { transform: translateZ(90px) rotate(360deg); }
 .hero-in { position: relative; z-index: 2; transform: translateY(calc(var(--hero-scroll) * -24px)); }
 .hero .sub { max-width: 56ch; }
-.scroll-hint { margin-top: 48px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-ink); }
+.scroll-hint { margin-top: 48px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
 
 /* masked slide-up reveals — transform only, zero cross-dissolves */
 .reveal { display: inline-block; overflow: hidden; vertical-align: bottom; }
@@ -226,12 +230,12 @@ h3 { font-size: 1.35rem; }
 .price-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 2px solid var(--champagne); }
 .price-list li {
   display: grid; grid-template-columns: 1fr auto auto; gap: 12px 18px; align-items: center;
-  padding: 14px 4px; border-bottom: 1px solid var(--muted-ink); min-height: 56px;
+  padding: 14px 4px; border-bottom: 1px solid var(--edge); min-height: 56px;
 }
 .price-list li strong { font-size: 1.1rem; white-space: nowrap; }
 .price-list li a { white-space: nowrap; font-weight: 600; }
 .entry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-.entry { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
+.entry { border: 2px solid var(--edge); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
 .entry .price strong { font-size: 1.6rem; }
 
 /* ---------- how / reviews ---------- */
@@ -240,7 +244,7 @@ h3 { font-size: 1.35rem; }
 .reviews h3 { margin-bottom: 6px; }
 
 /* ---------- conversion (plum end frame) ---------- */
-.start { background: radial-gradient(ellipse at 50% 0%, var(--plum-bright) 0%, var(--plum) 62%); color: var(--mineral); }
+.start { background: radial-gradient(ellipse at 50% 0%, var(--plum-royal) 0%, var(--ink) 62%); color: var(--mineral); }
 .direct { display: flex; gap: 22px; flex-wrap: wrap; font-size: 1.1rem; }
 .direct a { color: var(--mineral); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; max-width: 860px; }
@@ -248,7 +252,7 @@ h3 { font-size: 1.35rem; }
 .field label { font-weight: 700; }
 .field input, .field select, .field textarea {
   min-height: 48px; padding: 12px 14px; font: inherit; color: var(--mineral);
-  background: var(--plum-deep); border: 2px solid var(--plum-bright); border-radius: 10px;
+  background: var(--plum-deep); border: 2px solid var(--edge); border-radius: 10px;
 }
 .field textarea { min-height: 120px; resize: vertical; }
 .form .btn { grid-column: 1 / -1; justify-self: start; }
@@ -262,7 +266,7 @@ h3 { font-size: 1.35rem; }
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
-  .sample-grid, .net-grid, .entry-grid { grid-template-columns: 1fr; }
+  .sample-grid, .net-grid, .entry-grid { grid-template-columns: minmax(0, 1fr); }
   /* MOBILE HERO FIX (plan item 2): the 3D figure no longer sits on the text.
      The hero becomes a column: copy first, figure below it in flow. */
   .hero { flex-direction: column; align-items: stretch; }
@@ -276,6 +280,7 @@ h3 { font-size: 1.35rem; }
   .form { grid-template-columns: 1fr; }
   .price-list li { grid-template-columns: 1fr auto; }
   .price-list li a { grid-column: 1 / -1; }
+  .price-list li strong { white-space: normal; } /* phone: a long price ("$600 setup + from $200/mo") wraps inside the card instead of crossing its edge */
   .main-nav { display: none; }
   .header-in { gap: 10px; }
   .tel { display: none; }
@@ -286,7 +291,7 @@ h3 { font-size: 1.35rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal-in { transform: none; }
-  .ov-figure, .blob, .hero-in { transform: none !important; }
+  .ov-figure, .hero-in { transform: none !important; }
   .beat .proof-grid, .beat .feed-list, .beat .teardown-list, .beat .stage,
   .beat .sample-grid, .beat .gallery-grid, .beat .net-grid, .beat .chapter-grid,
   .beat .est-grid, .beat .entry-grid, .beat .addon-list, .beat .steps,
@@ -297,7 +302,7 @@ h3 { font-size: 1.35rem; }
 
 /* proof strip */
 .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 32px 0 16px; }
-.proof-card { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
+.proof-card { border: 2px solid var(--edge); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
 .proof-card p { margin: 0 0 10px; }
 .proof-tag, .net-tag, .systems-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-bright); margin: 0 0 8px; }
 
@@ -311,7 +316,7 @@ h3 { font-size: 1.35rem; }
 .gallery-item { border: 2px solid var(--plum-bright); border-radius: var(--radius); overflow: hidden; background: var(--plum-deep); }
 .ba-pair { display: grid; grid-template-columns: 1fr 1fr; }
 .ba { padding: 16px; min-height: 220px; }
-.ba.before { background: var(--plum); color: var(--muted-ink); }
+.ba.before { background: var(--plum); color: var(--silver); }
 .ba.after { background: var(--petrol); color: var(--mineral); }
 .ba-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.12em; font-size: 0.78rem; text-transform: uppercase; color: var(--champagne); }
 .ba p { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.5; }
@@ -319,7 +324,7 @@ h3 { font-size: 1.35rem; }
 .gallery-body .btn { margin-top: 6px; }
 
 /* systems proof (in-house R&D, off the sales path — lives in #how) */
-.systems-proof { margin-top: 22px; border: 2px dashed var(--muted-ink); border-radius: var(--radius); padding: 18px 22px; }
+.systems-proof { margin-top: 22px; border: 2px dashed var(--edge); border-radius: var(--radius); padding: 18px 22px; }
 .systems-proof h3 { margin-bottom: 4px; }
 
 /* services chapters (petrol chapter) */
@@ -329,12 +334,12 @@ h3 { font-size: 1.35rem; }
 .chapter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
 .chapter { border: 2px solid var(--champagne); border-radius: var(--radius); padding: 22px; background: var(--petrol-deep); }
 .chapter .price-list { border-top-color: var(--champagne); }
-.chapter .price-list li { border-bottom-color: var(--muted-ink); }
+.chapter .price-list li { border-bottom-color: var(--silver); }
 .chapter a { color: var(--mineral); }
 
 /* rates tables (video tiers, care) */
 .rates { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
-.rates th, .rates td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--muted-ink); vertical-align: top; }
+.rates th, .rates td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--edge); vertical-align: top; }
 .rates thead th { border-bottom: 2px solid var(--champagne); }
 .rates .num { white-space: nowrap; }
 .plain-list { max-width: 62ch; padding-left: 22px; }
@@ -342,7 +347,7 @@ h3 { font-size: 1.35rem; }
 
 /* add-ons */
 .addon-list { list-style: none; margin: 24px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.addon-list li { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 20px; }
+.addon-list li { border: 2px solid var(--edge); border-radius: var(--radius); padding: 20px; }
 .addon-list h3 { margin-bottom: 6px; }
 
 /* process */
@@ -351,13 +356,13 @@ h3 { font-size: 1.35rem; }
 .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--gold); font-weight: 700; }
 
 /* FAQ */
-.faq .q { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; background: var(--plum-deep); }
+.faq .q { border: 2px solid var(--edge); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; background: var(--plum-deep); }
 .faq .q summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; min-height: 44px; display: flex; align-items: center; }
 .faq .q p { margin: 10px 0 4px; }
 
 /* how this site works */
 .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 32px 0; }
-.how-card { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px; }
+.how-card { border: 2px solid var(--edge); border-radius: var(--radius); padding: 22px; }
 
 /* form additions */
 .warn { font-size: 0.9rem; color: var(--champagne); max-width: 62ch; }
@@ -373,22 +378,22 @@ h3 { font-size: 1.35rem; }
 
 /* ---------- scope estimator (plan item 5) ---------- */
 .est-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 32px 0; }
-.est-field { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 18px; background: var(--plum-deep); }
+.est-field { border: 2px solid var(--edge); border-radius: var(--radius); padding: 18px; background: var(--plum-deep); }
 .est-field label { display: block; margin-bottom: 10px; }
-.est-field input[type="number"] { width: 100%; padding: 10px 12px; font-size: 1.1rem; background: var(--plum); color: var(--mineral); border: 1px solid var(--muted-ink); border-radius: 8px; }
+.est-field input[type="number"] { width: 100%; padding: 10px 12px; font-size: 1.1rem; background: var(--plum); color: var(--mineral); border: 1px solid var(--edge); border-radius: 8px; }
 .est-result { border: 2px solid var(--gold); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
 .est-tier { font-size: 1.25rem; }
 .est-result .btn { margin-top: 6px; }
 
 /* ---------- proof of life (plan item 8) ---------- */
 .feed-list { list-style: none; margin: 32px 0 0; padding: 0; }
-.feed-list li { border-top: 2px solid var(--plum-bright); padding: 18px 0; }
+.feed-list li { border-top: 2px solid var(--edge); padding: 18px 0; }
 .feed-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: .1em; color: var(--gold-bright); margin: 0 0 6px; }
 .feed-list h3 { margin-bottom: 6px; }
 
 /* ---------- phone additions ---------- */
 @media (max-width: 860px) {
-  .proof-grid, .gallery-grid, .chapter-grid, .how-grid, .est-grid { grid-template-columns: 1fr; }
+  .proof-grid, .gallery-grid, .chapter-grid, .how-grid, .est-grid { grid-template-columns: minmax(0, 1fr); }
   .addon-list { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .ba-pair { grid-template-columns: 1fr; }
@@ -404,7 +409,7 @@ h3 { font-size: 1.35rem; }
 
 /* §2D primary-button shine (transform-only, hover) */
 .btn.p { position: relative; overflow: hidden; }
-.btn.p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%); transform: translateX(-120%); transition: transform 500ms ease; pointer-events: none; }
+.btn.p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(232, 232, 236, 0.20) 50%, transparent 60%); transform: translateX(-120%); transition: transform 500ms ease; pointer-events: none; }
 .btn.p:hover::after { transform: translateX(120%); }
 
 /* §2D stage state cue — Pause reads as live while the film plays */
@@ -426,7 +431,7 @@ h3 { font-size: 1.35rem; }
 .chapter .price-list li { transition: transform 140ms ease; }
 .chapter .price-list li:hover { transform: translateX(4px); }
 /* §2B House 02 "Watch it answer" text-back demo */
-.auto-demo { margin-top: 18px; border-top: 1px solid var(--muted-ink); padding-top: 16px; }
+.auto-demo { margin-top: 18px; border-top: 1px solid var(--edge); padding-top: 16px; }
 .auto-bubbles p { margin: 0 0 8px; }
 .auto-bubble { max-width: 92%; padding: 10px 14px; border-radius: 12px; transform: translateY(8px); transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .auto-bubble.settled { transform: translateY(0); }
@@ -439,15 +444,15 @@ h3 { font-size: 1.35rem; }
 .est-result.tier-change { transform: translateY(6px); }
 
 /* §3A section backgrounds — layered plum, gold never above a hairline or a 0.07–0.10 glow */
-.proof { background: radial-gradient(900px 420px at 12% 0%, rgba(118, 82, 206, 0.16), transparent 60%), radial-gradient(700px 380px at 88% 100%, rgba(216, 188, 132, 0.08), transparent 60%), linear-gradient(var(--plum), var(--plum)); }
-.services { background: radial-gradient(1000px 500px at 85% 0%, rgba(118, 82, 206, 0.22), transparent 60%), linear-gradient(180deg, var(--plum-royal), var(--plum-deep)); }
+.proof { background: radial-gradient(900px 420px at 12% 0%, rgba(118, 82, 206, 0.08), transparent 60%), radial-gradient(700px 380px at 88% 100%, rgba(216, 188, 132, 0.08), transparent 60%), linear-gradient(var(--plum), var(--plum)); }
+.services { background: radial-gradient(1000px 500px at 85% 0%, rgba(118, 82, 206, 0.10), transparent 60%), linear-gradient(180deg, var(--plum-royal), var(--plum-deep)); }
 .menu { background: radial-gradient(900px 300px at 50% 0%, rgba(216, 188, 132, 0.07), transparent 65%); }
-.estimator { background: radial-gradient(800px 400px at 15% 0%, rgba(118, 82, 206, 0.18), transparent 60%), radial-gradient(600px 300px at 90% 100%, rgba(216, 188, 132, 0.07), transparent 60%); }
-.how { background: radial-gradient(900px 420px at 10% 100%, rgba(118, 82, 206, 0.15), transparent 60%), var(--plum); }
+.estimator { background: radial-gradient(800px 400px at 15% 0%, rgba(118, 82, 206, 0.08), transparent 60%), radial-gradient(600px 300px at 90% 100%, rgba(216, 188, 132, 0.07), transparent 60%); }
+.how { background: radial-gradient(900px 420px at 10% 100%, rgba(118, 82, 206, 0.08), transparent 60%), var(--plum); }
 .teardown { background: linear-gradient(180deg, var(--plum-deep), var(--ink)); }
 
 /* §3C footer colophon, more regal */
-.site-footer { background: radial-gradient(700px 260px at 50% 0%, rgba(216, 188, 132, 0.10), transparent 65%), var(--plum); }
+.site-footer { background: radial-gradient(700px 260px at 50% 0%, rgba(216, 188, 132, 0.10), transparent 65%), var(--ink); }
 .colophon { border-bottom: 1px solid rgba(216, 188, 132, 0.35); padding-bottom: 20px; }
 
 /* §4B proof band carries the seal */
@@ -462,6 +467,137 @@ h3 { font-size: 1.35rem; }
 /* §6B real captures on proof cards + work tiles (only where a file exists) */
 .proof-img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: center top; border-radius: 12px; border: 2px solid var(--plum-bright); margin-bottom: 14px; }
 .net-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; margin: -22px -22px 14px; }
+/* work-tile capture shots: the desktop frame fills the card top, the phone
+   capture sits inset at the lower right — silver edge, black shadow only. */
+.net-shots { display: block; position: relative; margin: -22px -22px 14px; }
+.net-shots .net-img { margin: 0; }
+.net-phone { position: absolute; right: 12px; bottom: 12px; width: 76px; height: auto; border: 2px solid var(--edge); border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); }
 
 /* §8A ad-samples player — in-place video fills the 9:16 frame */
 .sample-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- DIAMOND CURTAIN HERO (2026-12-09, Aphrodite re-gate build) ----------
+   The hero's signature moment: Thalia's scroll-hero film behind a curtain that
+   OPENS to reveal it. The curtain is CSS/JS only — no new video.
+   PALETTE (locked tokens only — see :root): black + black plum base, gold diamond
+   lattice, silver seam edge and frame. Purple is the base of the page; gold is
+   the accent (sparingly); silver and black are pulled UP here so they read —
+   the curtain is black, the seam and the frame are silver, the lattice is gold.
+   Alpha forms below (rgba) are the same locked tokens with opacity, the file's
+   established pattern — no new hue is introduced.
+   Mechanics: JS sets --curtain on .stage, 0 = closed, 1 = open. Scrub sets it
+   from scroll progress (same value as the film time); Play drives it from the
+   film clock. Panels are display:none until JS adds .curtain-on, so the no-JS
+   WebP fallback is never covered. Reduced motion: the curtain stays open. */
+.curtain { margin-top: 56px; }
+.curtain-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--silver); margin: 0 0 18px;
+}
+.curtain-title::before { content: "◆"; color: var(--gold); margin-right: 10px; }
+/* the hero stage sits left, not centered — asymmetry, not a neat stock row */
+.hero .stage {
+  max-width: 400px; margin: 0;
+  border: 2px solid var(--silver);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 60px rgba(118, 82, 206, 0.35), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.hero .stage-caption, .hero .stage-controls { max-width: 400px; }
+.curtain-panels { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.curtain-panel {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; display: none;
+  background-color: black;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 26px, rgba(201, 162, 39, 0.30) 26px 28px),
+    repeating-linear-gradient(-45deg, transparent 0 26px, rgba(201, 162, 39, 0.30) 26px 28px);
+  will-change: transform;
+}
+.stage.curtain-on .curtain-panel { display: block; }
+.curtain-left {
+  left: 0; border-right: 2px solid var(--silver);
+  box-shadow: 6px 0 24px rgba(192, 192, 200, 0.35);
+  transform: translateX(calc(var(--curtain, 0) * -101%));
+}
+.curtain-right {
+  right: 0; border-left: 2px solid var(--silver);
+  box-shadow: -6px 0 24px rgba(192, 192, 200, 0.35);
+  transform: translateX(calc(var(--curtain, 0) * 101%));
+}
+/* the seal on the seam: the crest in its gold diamond frame. As the curtain
+   opens it lifts clear of the stage (transform only, no fade) and shrinks. */
+.curtain-seal {
+  position: absolute; left: 50%; top: 50%; z-index: 4; display: none; pointer-events: none;
+  transform: translate(-50%, -50%) translateY(calc(var(--curtain, 0) * -170%)) scale(calc(1 - var(--curtain, 0) * 0.25));
+  will-change: transform;
+}
+.stage.curtain-on .curtain-seal { display: block; }
+.curtain-seal-frame {
+  width: 132px; height: 132px; transform: rotate(45deg); overflow: hidden;
+  border: 2px solid var(--gold); background: var(--ink);
+  box-shadow: 0 0 0 1px var(--silver), 0 0 32px rgba(192, 192, 200, 0.45), 0 0 60px rgba(201, 162, 39, 0.25);
+}
+.curtain-seal-frame img { width: 100%; height: 100%; object-fit: cover; transform: rotate(-45deg) scale(1.45); }
+
+/* phone: the curtain centers and the seal scales down — it must read at 390px */
+@media (max-width: 860px) {
+  .curtain { margin-top: 44px; }
+  .hero .stage { margin: 0 auto; max-width: 420px; }
+  .hero .stage-caption, .hero .stage-controls { max-width: 420px; margin-left: auto; margin-right: auto; }
+  .curtain-seal-frame { width: 104px; height: 104px; }
+}
+/* reduced motion: the curtain is open — the static equivalent */
+@media (prefers-reduced-motion: reduce) {
+  .stage.curtain-on .curtain-left { transform: translateX(-101%); }
+  .stage.curtain-on .curtain-right { transform: translateX(101%); }
+  .stage.curtain-on .curtain-seal { transform: translate(-50%, -50%) translateY(-170%) scale(0.75); }
+}
+
+/* ---------- PALETTE REBALANCE + COMMAND DECK (2026-12-09, Aphrodite re-gate) ----------
+   Owner addendum: purple is the base, gold is the accent (sparingly), silver and
+   black are pulled UP so they read — type, borders, edges. Futuristic: the site
+   must feel like a command deck — clean fast transitions, silver edge-glow, depth,
+   less boxy sections. Asymmetry: break the template feel, not neat stock rows.
+   Locked tokens only (see :root). The Diamond Curtain hero above is untouched. */
+
+/* silver seams between deck panels. Sections that carry their own top border
+   (teardown, stage-beat, samples, services, start) are left alone. */
+.proof, .feed, .gallery, .network, .video-tiers, .estimator, .menu, .care, .addons, .process, .faq, .how {
+  border-top: 1px solid var(--edge-faint);
+}
+
+/* asymmetry: the grids are no longer three equal columns — the lead panel is
+   wider and the tail panel narrower, so the rows stop reading as stock. */
+.proof-grid { grid-template-columns: 1.25fr 1fr 0.9fr; }
+.chapter-grid { grid-template-columns: 1.15fr 0.95fr 1fr; }
+.how-grid { grid-template-columns: 0.9fr 1.2fr 1fr; }
+.est-grid { grid-template-columns: 1.1fr 0.9fr 1fr; }
+
+/* staggered cascade — the second and third cards step down like deck panels. */
+.proof-grid .proof-card:nth-child(2), .chapter-grid .chapter:nth-child(2) { margin-top: 18px; }
+.proof-grid .proof-card:nth-child(3), .chapter-grid .chapter:nth-child(3) { margin-top: 36px; }
+
+/* less boxy: deck panels carry the sharper 10px corner, not the 18px house radius. */
+.proof-card, .chapter, .entry, .how-card, .addon-list li, .faq .q, .est-field, .est-result { border-radius: var(--deck); }
+
+/* typography with weight — headings land heavier. */
+h1, h2 { font-weight: 800; }
+
+/* fast transitions (120ms) + silver edge-glow on hover — the deck answers at once. */
+.proof-card, .entry, .how-card, .chapter { transition: transform 120ms ease, box-shadow 120ms ease; }
+.proof-card:hover, .proof-card:focus-within, .entry:hover, .entry:focus-within,
+.how-card:hover, .how-card:focus-within, .chapter:hover, .chapter:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px var(--silver), 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* phone: equal columns and the cascade reset — no overflow, no stray gaps.
+   minmax(0, 1fr), not bare 1fr: a bare fr track takes the items' min-content
+   as its automatic minimum, and the services chapters' price rows measure
+   ~383px min-content — the track blew out past the 350px container and the
+   chapter text clipped 13.5px off the right edge (scrollWidth stayed 390
+   only because html,body clip x-overflow). minmax(0, …) holds the track. */
+@media (max-width: 860px) {
+  .proof-grid, .chapter-grid, .how-grid, .est-grid { grid-template-columns: minmax(0, 1fr); }
+  .proof-grid .proof-card:nth-child(2), .proof-grid .proof-card:nth-child(3),
+  .chapter-grid .chapter:nth-child(2), .chapter-grid .chapter:nth-child(3) { margin-top: 0; }
+}

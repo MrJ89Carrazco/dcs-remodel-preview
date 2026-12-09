@@ -50,7 +50,6 @@
 <main id="main">
   <!-- BEAT 0 — HERO: mineral canvas, Open Volume mark, headline -->
   <section class="beat hero" id="top" aria-labelledby="hero-h">
-    <div class="layer layer-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
     <div class="layer layer-mid" aria-hidden="true">
       <div class="ov-figure" id="ov-figure">
         <div class="band band-a"><span>Website</span></div>
@@ -67,7 +66,29 @@
         <a class="btn p" href="#start" data-i18n="cta.start">Start Your Project Today</a>
         <a class="btn s" href="#entry-offers" data-i18n="cta.offers">See entry offers</a>
       </div>
-      <p class="scroll-hint" data-i18n="hero.scroll">Scroll — the film is the page.</p>
+      <p class="scroll-hint" data-i18n="hero.scroll">Scroll — the curtain opens on the film.</p>
+      <!-- DIAMOND CURTAIN — the hero's signature moment: Thalia's scroll-hero film
+           behind a black-plum curtain in a gold diamond lattice with a silver edge.
+           The curtain parts as you scroll (scrub) and opens straight through on Play.
+           The crest in its gold diamond frame is the seal on the seam. -->
+      <div class="curtain" id="curtain">
+        <p class="curtain-title" data-i18n="curtain.title">The Diamond Curtain</p>
+        <div class="stage" id="stage" data-state="idle">
+          <video id="hero-film" class="film-video" src="assets/DCS-Scroll-Hero-Film.mp4" poster="assets/film-poster-scroll.jpg" muted playsinline preload="none"></video>
+          <noscript><img class="film-noscript" src="assets/DCS-Scroll-Hero-Film.webp" alt="Thalia&rsquo;s scroll film — a homepage builds itself on a desk"></noscript>
+          <div class="curtain-panels" aria-hidden="true">
+            <div class="curtain-panel curtain-left"></div>
+            <div class="curtain-panel curtain-right"></div>
+            <div class="curtain-seal"><div class="curtain-seal-frame"><img src="assets/brand/crest-header-160.jpg" alt="Digital Consulting Studios — house seal" width="160" height="160"></div></div>
+          </div>
+        </div>
+        <p class="stage-caption"><span data-i18n="commercial.caption">Thalia&rsquo;s film — Concept A: Watch a Homepage Get Built. Scroll to open the curtain; Play to watch it straight through.</span> <span class="stage-beat-label" id="stage-time-label">0:00 / 0:10</span></p>
+        <div class="stage-controls">
+          <button type="button" class="btn s btn-sm" id="stage-play" data-i18n="commercial.play">Play the film</button>
+          <button type="button" class="btn s btn-sm" id="stage-replay" data-i18n="commercial.replay">Replay</button>
+          <button type="button" class="btn s btn-sm" id="stage-pause" data-i18n="commercial.pause">Pause</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -162,23 +183,12 @@
     <div class="wrap">
       <p class="eyebrow on-dark" data-i18n="commercial.eyebrow">DCS Commercial</p>
       <h2 id="commercial-h" class="on-dark" data-i18n="commercial.h">The commercial is here.</h2>
-      <p class="lead on-dark" data-i18n="commercial.note">Thalia&rsquo;s film is the centerpiece — scroll and the page builds itself in front of you, then the full commercial plays below. Both cuts are silent for now; the DCS jingle scores them when it lands.</p>
-
-      <div class="stage" id="stage" data-state="idle">
-        <video id="hero-film" class="film-video" src="assets/DCS-Scroll-Hero-Film.mp4" poster="assets/film-poster-scroll.jpg" muted playsinline preload="none"></video>
-        <noscript><img class="film-noscript" src="assets/DCS-Scroll-Hero-Film.webp" alt="Thalia&rsquo;s scroll film — a homepage builds itself on a desk"></noscript>
-      </div>
-      <p class="stage-caption"><span data-i18n="commercial.caption">Thalia&rsquo;s film — Concept A: Watch a Homepage Get Built. Scroll to scrub the build; Play to watch it straight through.</span> <span class="stage-beat-label" id="stage-time-label">0:00 / 0:10</span></p>
-      <div class="stage-controls">
-        <button type="button" class="btn s btn-sm" id="stage-play" data-i18n="commercial.play">Play the film</button>
-        <button type="button" class="btn s btn-sm" id="stage-replay" data-i18n="commercial.replay">Replay</button>
-        <button type="button" class="btn s btn-sm" id="stage-pause" data-i18n="commercial.pause">Pause</button>
-      </div>
+      <p class="lead on-dark" data-i18n="commercial.note">Thalia&rsquo;s film opens the page in the hero above — scroll and the page builds itself in front of you. The full commercial plays below, silent until the DCS jingle lands.</p>
 
       <div class="full-commercial" id="full-commercial">
         <h3 class="on-dark" data-i18n="commercial.full-h">The full menu — 46 seconds.</h3>
         <p class="small on-dark" data-i18n="commercial.full-note">Six beats and an end card — the whole menu, no prices. Silent picture cut.</p>
-        <video id="full-film" class="film-video-full" src="assets/DCS-Full-Menu-Commercial.mp4" poster="assets/film-poster-commercial.jpg" muted playsinline preload="none" controls></video>
+        <video id="full-film" class="film-video-full" src="assets/samples/DCS-Full-Menu-Commercial-v2-afive.mp4" poster="assets/film-poster-commercial.jpg" muted playsinline preload="none" controls></video>
         <p class="small on-dark" data-i18n="commercial.full-cap">Plays in place, muted. The DCS jingle will score it when it lands.</p>
       </div>
       <p class="small on-dark" data-i18n="commercial.score">Score: the DCS jingle is still owed — both cuts play silent until it lands.</p>
@@ -193,7 +203,7 @@
       <p class="lead" data-i18n="samples.lead">Samples, labeled as samples. Thalia&rsquo;s film plays in the commercial slot — a homepage built before your eyes. Each sample sits beside its price and a book-a-call route.</p>
       <div class="sample-grid">
 <article class="sample">
-          <div class="sample-frame sample-frame-live" aria-label="Thalia's film — plays in the commercial slot">
+          <div class="sample-frame sample-frame-live" aria-label="Thalia's film — plays in the hero above">
             <span class="sample-tag" data-i18n="samples.m-tag">Thalia&rsquo;s film · Plays</span>
             <span class="sample-title" data-i18n="samples.m-h">Watch a homepage get built.</span>
             <span class="sample-meta">9:16 · scroll film</span>
@@ -265,22 +275,37 @@
       <p class="lead" data-i18n="work.lead">Live work you can open and judge yourself — no stock imagery.</p>
       <div class="net-grid">
         <article class="net-card" data-preview="Denali Quality Homes — home builder." data-preview-es="Denali Quality Homes — constructora de viviendas.">
+          <a class="net-shots" href="https://denaliqualityhomes.com">
+            <img class="net-img" src="assets/captures/denali-desktop.png" alt="Denali Quality Homes homepage on a desktop screen" data-i18n-alt="work.denali-alt" width="1440" height="900" loading="lazy">
+            <img class="net-phone" src="assets/captures/denali-phone.png" alt="Denali Quality Homes homepage on a phone screen" data-i18n-alt="work.denali-phone-alt" width="390" height="844" loading="lazy">
+          </a>
           <h3>Denali Quality Homes</h3>
           <p class="net-tag" data-i18n="work.tag-client">Client build</p>
           <p class="small muted" data-i18n="work.denali">Home builder · Built by Digital Consulting Studios</p>
+          <p class="small muted" data-i18n="work.denali-cap">Denali Quality Homes homepage — desktop and phone captures, December 2026.</p>
           <p><a href="https://denaliqualityhomes.com" data-i18n="work.visit">Visit the site</a></p>
         </article>
         <article class="net-card" data-preview="A Five Drywall — drywall contractor, Wasilla &amp; Anchorage. Full marketing site with services, project gallery and FAQ." data-preview-es="A Five Drywall — contratista de drywall, Wasilla y Anchorage. Sitio completo de marketing con servicios, galería de proyectos y preguntas frecuentes.">
+          <a class="net-shots" href="https://afivedrywall.com">
+            <img class="net-img" src="assets/captures/afive-desktop.png" alt="A Five Drywall homepage on a desktop screen" data-i18n-alt="work.afive-alt" width="1440" height="900" loading="lazy">
+            <img class="net-phone" src="assets/captures/afive-phone.png" alt="A Five Drywall homepage on a phone screen" data-i18n-alt="work.afive-phone-alt" width="390" height="844" loading="lazy">
+          </a>
           <h3>A Five Drywall</h3>
           <p class="net-tag" data-i18n="work.tag-client">Client build</p>
           <p class="small muted" data-i18n="work.afive">Drywall contractor · Wasilla &amp; Anchorage</p>
           <p data-i18n="work.afive-case">Full marketing site with services, project gallery and FAQ, click-to-call in the header, a free-estimate banner, and a complete English/Spanish translation.</p>
+          <p class="small muted" data-i18n="work.afive-cap">A Five Drywall homepage — desktop and phone captures, December 2026.</p>
           <p><a href="https://afivedrywall.com" data-i18n="work.visit">Visit the site</a></p>
         </article>
         <article class="net-card" data-preview="Beauty Luxe AK — lash & wax studio, Wasilla. Next.js site with animated service menu and GlossGenius booking." data-preview-es="Beauty Luxe AK — estudio de pestañas y cera, Wasilla. Sitio en Next.js con menú de servicios animado y reservas en GlossGenius.">
+          <a class="net-shots" href="https://beautyluxeak.com">
+            <img class="net-img" src="assets/captures/beautyluxe-desktop.png" alt="Beauty Luxe AK homepage on a desktop screen" data-i18n-alt="work.bl-alt" width="1440" height="900" loading="lazy">
+            <img class="net-phone" src="assets/captures/beautyluxe-phone.png" alt="Beauty Luxe AK homepage on a phone screen" data-i18n-alt="work.bl-phone-alt" width="390" height="844" loading="lazy">
+          </a>
           <h3>Beauty Luxe AK</h3>
           <p class="net-tag" data-i18n="work.tag-client">Client build</p>
           <p class="small muted" data-i18n="work.bl">Lash &amp; wax studio · Wasilla</p>
+          <p class="small muted" data-i18n="work.bl-cap">Beauty Luxe AK homepage — desktop and phone captures, December 2026.</p>
           <p><a href="https://beautyluxeak.com" data-i18n="work.visit">Visit the site</a></p>
         </article>
     </div>

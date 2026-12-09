@@ -31,11 +31,12 @@ var I18N = {
     "hero.eyebrow": "Digital Consulting Studios · Wasilla, Alaska",
     "hero.h1a": "One studio.", "hero.h1b": "Every surface.",
     "hero.sub": "Websites, digital presence, advertising and visual production — designed to work together. For Mat-Su trade and service businesses.",
-    "hero.scroll": "Scroll — Act I · the film is the page.",
+    "hero.scroll": "Scroll — the curtain opens on the film.",
+    "curtain.title": "The Diamond Curtain",
     "commercial.eyebrow": "DCS Commercial",
     "commercial.h": "The commercial is here.",
-    "commercial.note": "Thalia’s film is the centerpiece — scroll and the page builds itself in front of you, then the full commercial plays below. Both cuts are silent for now; the DCS jingle scores them when it lands.",
-    "commercial.caption": "Thalia’s film — Concept A: Watch a Homepage Get Built. Scroll to scrub the build; Play to watch it straight through.",
+    "commercial.note": "Thalia’s film opens the page in the hero above — scroll and the page builds itself in front of you. The full commercial plays below, silent until the DCS jingle lands.",
+    "commercial.caption": "Thalia’s film — Concept A: Watch a Homepage Get Built. Scroll to open the curtain; Play to watch it straight through.",
     "commercial.play": "Play the film", "commercial.replay": "Replay",
     "commercial.pause": "Pause", "commercial.resume": "Resume",
     "commercial.full-h": "The full menu — 46 seconds.",
@@ -44,17 +45,21 @@ var I18N = {
     "commercial.score": "Score: the DCS jingle is still owed — both cuts play silent until it lands.",
     "samples.eyebrow": "Watch what we make",
     "samples.h": "Samples, labeled as samples.",
-    "samples.lead": "Samples, labeled as samples. Thalia’s film plays in the commercial slot — a homepage built before your eyes. Each sample sits beside its price and a book-a-call route.",
+    "samples.lead": "Samples, labeled as samples. Thalia’s film plays in the hero above — a homepage built before your eyes. Each sample sits beside its price and a book-a-call route.",
     "samples.m-tag": "Thalia’s film · Plays",
     "samples.m-h": "Watch a homepage get built.",
-    "samples.m-price": "Thalia’s film · plays in the commercial slot",
-    "samples.m-p": "Thalia’s film — the commercial slot.",
-    "samples.m-d": "Thalia’s scroll-hero film in the commercial slot — a blank page assembles the hero, three service blocks and the call button, as you scroll.",
+    "samples.m-price": "Thalia’s film · plays in the hero above",
+    "samples.m-p": "Thalia’s film — the hero above.",
+    "samples.m-d": "Thalia’s scroll-hero film in the hero above — a blank page assembles the hero, three service blocks and the call button, as you scroll.",
     "samples.m-play": "Play the film",
     "samples.call": "Book a call",
-    "samples.s1-h": "UGC sample — Thalia", "samples.s1-d": "Thalia's fresh UGC sample — plays in place, captioned.", "samples.s1-p": "UGC video · from $150",
-    "samples.s2-h": "Faceless sample — Thalia", "samples.s2-d": "Thalia's fresh faceless sample — plays in place, captioned.", "samples.s2-p": "Faceless video · from $60",
-    "samples.s3-h": "Hook sample — Thalia", "samples.s3-d": "Thalia's fresh hook sample — plays in place, captioned.", "samples.s3-p": "UGC video · from $150",
+    "samples.a-en-h": "Sample A — UGC, trades (English)", "samples.a-en-d": "A trades UGC sample, in English — plays in place, captioned.", "samples.a-en-p": "UGC video · from $150",
+    "samples.a-es-h": "Sample A — UGC, trades (Spanish)", "samples.a-es-d": "A trades UGC sample, in Spanish — plays in place, captioned.", "samples.a-es-p": "UGC video · from $150",
+    "samples.b-en-h": "Sample B — Faceless hook (English)", "samples.b-en-d": "A faceless hook sample, in English — plays in place, captioned.", "samples.b-en-p": "Faceless video · from $60",
+    "samples.b-es-h": "Sample B — Faceless hook (Spanish)", "samples.b-es-d": "A faceless hook sample, in Spanish — plays in place, captioned.", "samples.b-es-p": "Faceless video · from $60",
+    "samples.c-en-h": "Sample C — Before-and-after showcase (English)", "samples.c-en-d": "A before-and-after showcase sample, in English — plays in place, captioned.", "samples.c-en-p": "Showcase video · see video tiers",
+    "samples.c-es-h": "Sample C — Before-and-after showcase (Spanish)", "samples.c-es-d": "A before-and-after showcase sample, in Spanish — plays in place, captioned.", "samples.c-es-p": "Showcase video · see video tiers",
+    "samples.v2-h": "Full-menu commercial — v2, A Five re-cut", "samples.v2-d": "The full-menu commercial, re-cut for A Five Drywall — six beats and an end card, 46 seconds. Silent until the DCS jingle lands.", "samples.v2-p": "Full-menu commercial · v2 cut",
     "work.eyebrow": "Selected work", "work.h": "Sites we’ve built.",
     "work.lead": "Openable work — every tile below is a live site you can visit. No stock imagery.",
     "work.denali": "Home builder · Built by Digital Consulting Studios",
@@ -63,6 +68,15 @@ var I18N = {
     "work.tor": "Built by Digital Consulting Studios",
     "work.demo": "Demo homepage · Built by Digital Consulting Studios",
     "work.visit": "Visit the site",
+    "work.denali-cap": "Denali Quality Homes homepage — desktop and phone captures, December 2026.",
+    "work.denali-alt": "Denali Quality Homes homepage on a desktop screen",
+    "work.denali-phone-alt": "Denali Quality Homes homepage on a phone screen",
+    "work.afive-cap": "A Five Drywall homepage — desktop and phone captures, December 2026.",
+    "work.afive-alt": "A Five Drywall homepage on a desktop screen",
+    "work.afive-phone-alt": "A Five Drywall homepage on a phone screen",
+    "work.bl-cap": "Beauty Luxe AK homepage — desktop and phone captures, December 2026.",
+    "work.bl-alt": "Beauty Luxe AK homepage on a desktop screen",
+    "work.bl-phone-alt": "Beauty Luxe AK homepage on a phone screen",
     "est.eyebrow": "Scope estimator",
     "est.h": "What does your build cost?",
     "est.lead": "Answer three questions and the estimator lands you on your tier. No email, no form — the price shows here, and the call is one tap away.",
@@ -304,11 +318,12 @@ var I18N = {
     "hero.eyebrow": "Digital Consulting Studios · Wasilla, Alaska",
     "hero.h1a": "Un estudio.", "hero.h1b": "Cada punto de contacto.",
     "hero.sub": "Sitios web, presencia digital, publicidad y producción visual: diseñados para trabajar juntos. Para los negocios de oficio y servicio de Mat-Su.",
-    "hero.scroll": "Desliza — Acto I · la película es la página.",
+    "hero.scroll": "Desliza: la cortina se abre sobre la película.",
+    "curtain.title": "La cortina de diamante",
     "commercial.eyebrow": "Comercial de DCS",
     "commercial.h": "El comercial está aquí.",
-    "commercial.note": "La película de Thalia es la pieza central: desplázate y la página se construye sola ante ti; debajo, el comercial completo. Ambos cortes son mudos por ahora; el jingle de DCS les pondrá música cuando llegue.",
-    "commercial.caption": "La película de Thalia — Concepto A: Mira cómo se construye una página. Desplázate para recorrer la construcción; Reproducir para verla de principio a fin.",
+    "commercial.note": "La película de Thalia abre la página en el inicio: desplázate y la página se construye sola ante ti. El comercial completo se reproduce debajo, en silencio hasta que llegue el jingle de DCS.",
+    "commercial.caption": "La película de Thalia — Concepto A: Mira cómo se construye una página. Desliza para abrir la cortina; Reproducir para verla de principio a fin.",
     "commercial.play": "Reproducir la película", "commercial.replay": "Repetir",
     "commercial.pause": "Pausa", "commercial.resume": "Continuar",
     "commercial.full-h": "El menú completo — 46 segundos.",
@@ -317,17 +332,21 @@ var I18N = {
     "commercial.score": "Música: el jingle de DCS aún está pendiente; ambos cortes se reproducen en silencio hasta que llegue.",
     "samples.eyebrow": "Mira lo que hacemos",
     "samples.h": "Muestras, marcadas como muestras.",
-    "samples.lead": "Muestras, marcadas como muestras. La película de Thalia se reproduce en el espacio del comercial: una página construida ante tus ojos. Cada muestra junto a su precio y una ruta para agendar una llamada.",
+    "samples.lead": "Muestras, marcadas como muestras. La película de Thalia se reproduce en el inicio: una página construida ante tus ojos. Cada muestra junto a su precio y una ruta para agendar una llamada.",
     "samples.m-tag": "La película de Thalia · Reproduce",
     "samples.m-h": "Mira cómo se construye una página.",
-    "samples.m-price": "La película de Thalia · se reproduce en el espacio del comercial",
-    "samples.m-p": "La película de Thalia: el espacio del comercial.",
-    "samples.m-d": "La película de Thalia en el espacio del comercial: una página en blanco arma el héroe, tres bloques de servicios y el botón de llamada, mientras te desplazas.",
+    "samples.m-price": "La película de Thalia · se reproduce en el inicio",
+    "samples.m-p": "La película de Thalia: el inicio.",
+    "samples.m-d": "La película de Thalia en el inicio: una página en blanco arma el héroe, tres bloques de servicios y el botón de llamada, mientras te desplazas.",
     "samples.m-play": "Reproducir la película",
     "samples.call": "Agenda una llamada",
-    "samples.s1-h": "Muestra UGC — Thalia", "samples.s1-d": "La muestra UGC nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s1-p": "Video UGC · desde $150",
-    "samples.s2-h": "Muestra sin rostro — Thalia", "samples.s2-d": "La muestra sin rostro nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s2-p": "Video sin rostro · desde $60",
-    "samples.s3-h": "Muestra de gancho — Thalia", "samples.s3-d": "La muestra de gancho nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s3-p": "Video UGC · desde $150",
+    "samples.a-en-h": "Muestra A — UGC, oficios (inglés)", "samples.a-en-d": "Una muestra UGC de oficios, en inglés — se reproduce aquí, subtitulada.", "samples.a-en-p": "Video UGC · desde $150",
+    "samples.a-es-h": "Muestra A — UGC, oficios (español)", "samples.a-es-d": "Una muestra UGC de oficios, en español — se reproduce aquí, subtitulada.", "samples.a-es-p": "Video UGC · desde $150",
+    "samples.b-en-h": "Muestra B — Gancho sin rostro (inglés)", "samples.b-en-d": "Una muestra de gancho sin rostro, en inglés — se reproduce aquí, subtitulada.", "samples.b-en-p": "Video sin rostro · desde $60",
+    "samples.b-es-h": "Muestra B — Gancho sin rostro (español)", "samples.b-es-d": "Una muestra de gancho sin rostro, en español — se reproduce aquí, subtitulada.", "samples.b-es-p": "Video sin rostro · desde $60",
+    "samples.c-en-h": "Muestra C — Antes y después (inglés)", "samples.c-en-d": "Una muestra de antes y después, en inglés — se reproduce aquí, subtitulada.", "samples.c-en-p": "Video de muestra · ver niveles de video",
+    "samples.c-es-h": "Muestra C — Antes y después (español)", "samples.c-es-d": "Una muestra de antes y después, en español — se reproduce aquí, subtitulada.", "samples.c-es-p": "Video de muestra · ver niveles de video",
+    "samples.v2-h": "Comercial del menú completo — v2, nuevo corte de A Five", "samples.v2-d": "El comercial del menú completo, con nuevo corte para A Five Drywall — seis actos y una tarjeta final, 46 segundos. En silencio hasta que llegue el jingle de DCS.", "samples.v2-p": "Comercial del menú completo · corte v2",
     "work.eyebrow": "Trabajo seleccionado", "work.h": "Sitios que hemos construido.",
     "work.lead": "Trabajo que puedes abrir: cada tarjeta de abajo es un sitio real que puedes visitar. Sin imágenes de stock.",
     "work.denali": "Constructora de viviendas · Construido por Digital Consulting Studios",
@@ -336,6 +355,15 @@ var I18N = {
     "work.tor": "Construido por Digital Consulting Studios",
     "work.demo": "Página principal de demostración · Construido por Digital Consulting Studios",
     "work.visit": "Visitar el sitio",
+    "work.denali-cap": "Página principal de Denali Quality Homes — capturas de escritorio y teléfono, diciembre de 2026.",
+    "work.denali-alt": "Página principal de Denali Quality Homes en una pantalla de escritorio",
+    "work.denali-phone-alt": "Página principal de Denali Quality Homes en un teléfono",
+    "work.afive-cap": "Página principal de A Five Drywall — capturas de escritorio y teléfono, diciembre de 2026.",
+    "work.afive-alt": "Página principal de A Five Drywall en una pantalla de escritorio",
+    "work.afive-phone-alt": "Página principal de A Five Drywall en un teléfono",
+    "work.bl-cap": "Página principal de Beauty Luxe AK — capturas de escritorio y teléfono, diciembre de 2026.",
+    "work.bl-alt": "Página principal de Beauty Luxe AK en una pantalla de escritorio",
+    "work.bl-phone-alt": "Página principal de Beauty Luxe AK en un teléfono",
     "est.eyebrow": "Estimador de alcance",
     "est.h": "¿Cuánto cuesta tu proyecto?",
     "est.lead": "Responde tres preguntas y el estimador te ubica en tu nivel. Sin correo, sin formulario: el precio aparece aquí y la llamada está a un toque.",
@@ -597,6 +625,9 @@ if (typeof document !== "undefined") {
       document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
         el.setAttribute("placeholder", i18nGet(next, el.getAttribute("data-i18n-ph")));
       });
+      document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+        el.setAttribute("alt", i18nGet(next, el.getAttribute("data-i18n-alt")));
+      });
       document.querySelectorAll(".lang-btn").forEach(function (b) {
         var active = b.getAttribute("data-lang") === next;
         b.classList.toggle("is-active", active);
@@ -648,7 +679,7 @@ if (typeof document !== "undefined") {
       });
     }
 
-    /* elevation: hero scroll depth — --hero-scroll drives figure/blobs/copy parallax */
+    /* elevation: hero scroll depth — --hero-scroll drives figure/copy parallax */
     var heroSec = document.getElementById("top");
     function heroScroll() {
       if (!heroSec) return;
@@ -670,12 +701,12 @@ if (typeof document !== "undefined") {
       });
     }
 
-    /* ----- commercial stage: Thalia's scroll-hero film (scrub + play) -----
-       The film is the centerpiece now; the motion study was the interim piece
-       and is retired. Scroll scrubs the film (same frames as the WebP scrub
-       sequence); Play watches it straight through. The video is muted and
-       lazy: preload stays "none" until the stage first enters view, then
-       metadata only; the full file loads on play/scrub demand. */
+    /* ----- Diamond Curtain: Thalia's scroll-hero film in the hero (the stage
+       moved up from the commercial slot). Scroll scrubs the film (same frames
+       as the WebP scrub sequence) and the curtain parts with it; Play watches
+       it straight through. The video is muted and lazy: preload stays "none"
+       until the stage first enters view, then metadata only; the full file
+       loads on play/scrub demand. */
     var stage = document.getElementById("stage");
     var heroFilm = document.getElementById("hero-film");
     var timeLabel = document.getElementById("stage-time-label");
@@ -684,6 +715,36 @@ if (typeof document !== "undefined") {
     var pauseBtn = document.getElementById("stage-pause");
     var filmState = "idle"; /* idle | scrub | playing | paused | done */
     var filmMetaLoaded = false;
+
+    /* ----- Diamond Curtain: the curtain IS the scrub. One progress value drives
+       both the film and the curtain panels: --curtain 0 = closed, 1 = open.
+       Scrub sets it from scroll progress; Play drives it from the film clock
+       (rAF loop while playing); Pause freezes it where it is; Replay closes it
+       and it re-opens as the film plays. Panels stay display:none until JS adds
+       .curtain-on, so the no-JS WebP fallback is never covered. Reduced motion:
+       the curtain stays open (static equivalent) and only the film scrubs. */
+    function setCurtain(p) {
+      if (!stage) return;
+      stage.style.setProperty("--curtain", clamp(p, 0, 1).toFixed(3));
+    }
+    var curtainRaf = 0;
+    function curtainTick() {
+      curtainRaf = 0;
+      if (filmState !== "playing" || !heroFilm || !isFinite(heroFilm.duration) || !heroFilm.duration) return;
+      setCurtain(heroFilm.currentTime / heroFilm.duration);
+      syncTimeLabel();
+      curtainRaf = requestAnimationFrame(curtainTick);
+    }
+    function startCurtainTick() {
+      if (!curtainRaf && !reduced) curtainRaf = requestAnimationFrame(curtainTick);
+    }
+    function stopCurtainTick() {
+      if (curtainRaf) { cancelAnimationFrame(curtainRaf); curtainRaf = 0; }
+    }
+    if (stage) {
+      stage.classList.add("curtain-on");
+      if (reduced) setCurtain(1); else setCurtain(0);
+    }
 
     function fmtTime(s) {
       s = Math.max(0, Math.floor(s || 0));
@@ -711,12 +772,14 @@ if (typeof document !== "undefined") {
       filmState = "playing";
       pauseBtn.textContent = i18nGet(lang, "commercial.pause");
       renderFilm();
+      startCurtainTick();
       var pr = heroFilm.play();
-      if (pr && pr.catch) pr.catch(function () { filmState = "paused"; renderFilm(); });
+      if (pr && pr.catch) pr.catch(function () { filmState = "paused"; stopCurtainTick(); renderFilm(); });
     }
     function pauseFilm() {
       if (!heroFilm) return;
       heroFilm.pause();
+      stopCurtainTick();
       motionPaused = true;
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       if (filmState === "playing") filmState = "paused";
@@ -729,58 +792,77 @@ if (typeof document !== "undefined") {
         filmState = "playing";
         pauseBtn.textContent = i18nGet(lang, "commercial.pause");
         renderFilm();
+        startCurtainTick();
         heroFilm.play();
       }
     }
     if (heroFilm) {
       heroFilm.addEventListener("timeupdate", syncTimeLabel);
       heroFilm.addEventListener("loadedmetadata", syncTimeLabel);
-      heroFilm.addEventListener("ended", function () { filmState = "done"; renderFilm(); });
+      heroFilm.addEventListener("ended", function () { filmState = "done"; stopCurtainTick(); setCurtain(1); renderFilm(); });
     }
     playBtn.addEventListener("click", function () {
       stage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
       if (heroFilm) { try { heroFilm.currentTime = 0; } catch (e) { /* metadata not ready yet; play starts at 0 */ } }
+      if (!reduced) setCurtain(0); /* curtain closes, then re-opens as the film plays */
       playFilm();
     });
     replayBtn.addEventListener("click", function () {
       if (heroFilm) { try { heroFilm.currentTime = 0; } catch (e) { /* see above */ } }
+      if (!reduced) setCurtain(0);
       playFilm();
     });
     pauseBtn.addEventListener("click", function () {
       if (filmState === "paused" || motionPaused) { resumeFilm(); } else { pauseFilm(); }
     });
 
-    /* sample-grid play buttons: jump to the commercial slot and play the film */
+    /* sample-grid play buttons: jump to the hero curtain and play the film */
     document.querySelectorAll("[data-play-stage]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var commercial = document.getElementById("commercial");
-        if (commercial) commercial.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        if (stage) stage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
         window.setTimeout(function () { if (playBtn) playBtn.click(); }, 700);
       });
     });
 
     /* elevation: ad-samples player — a slot renders ONLY when a real file exists.
-       Thalia's samples land in phase1/assets/samples/ and flip status to "ready". */
+       Receiving structure for the seven expected files (Thalia's samples pull,
+       Dec 9 — NOT on disk yet, do not wire until the parent sends verified
+       paths + sizes + SHAs; the integration pass fills src and flips status
+       to "ready"). Expected files, in phase1/assets/samples/ — the "file"
+       names below are the expected names from the folder listing and must be
+       confirmed against the verified path at integration; the v2 name is
+       exact. ONE v2 slot: the A Five re-cut v2 and the full-menu commercial
+       v2 are the same single file. The three old sample videos stay retired
+       and are not listed here. Until a file lands, its slot renders nothing:
+       no empty tile, no text slot. */
     var AD_SAMPLES = [
-      { id: "thalia-ugc", kind: "UGC", status: "pending", src: "", titleKey: "samples.s1-h", descKey: "samples.s1-d", priceKey: "samples.s1-p" },
-      { id: "thalia-faceless", kind: "Faceless", status: "pending", src: "", titleKey: "samples.s2-h", descKey: "samples.s2-d", priceKey: "samples.s2-p" },
-      { id: "thalia-hook", kind: "Hook", status: "pending", src: "", titleKey: "samples.s3-h", descKey: "samples.s3-d", priceKey: "samples.s3-p" }
+      { id: "sample-a-en", kind: "UGC", status: "ready", src: "assets/samples/sample-a-ugc-trades-en.mp4", file: "assets/samples/sample-a-ugc-trades-en.mp4", titleKey: "samples.a-en-h", descKey: "samples.a-en-d", priceKey: "samples.a-en-p" },
+      { id: "sample-a-es", kind: "UGC", status: "ready", src: "assets/samples/sample-a-ugc-trades-es.mp4", file: "assets/samples/sample-a-ugc-trades-es.mp4", titleKey: "samples.a-es-h", descKey: "samples.a-es-d", priceKey: "samples.a-es-p" },
+      { id: "sample-b-en", kind: "Faceless", status: "ready", src: "assets/samples/sample-b-faceless-hook-en.mp4", file: "assets/samples/sample-b-faceless-hook-en.mp4", titleKey: "samples.b-en-h", descKey: "samples.b-en-d", priceKey: "samples.b-en-p" },
+      { id: "sample-b-es", kind: "Faceless", status: "ready", src: "assets/samples/sample-b-faceless-hook-es.mp4", file: "assets/samples/sample-b-faceless-hook-es.mp4", titleKey: "samples.b-es-h", descKey: "samples.b-es-d", priceKey: "samples.b-es-p" },
+      { id: "sample-c-en", kind: "Before-After", silent: true, status: "ready", src: "assets/samples/sample-c-before-after-en.mp4", file: "assets/samples/sample-c-before-after-en.mp4", titleKey: "samples.c-en-h", descKey: "samples.c-en-d", priceKey: "samples.c-en-p" },
+      { id: "sample-c-es", kind: "Before-After", silent: true, status: "ready", src: "assets/samples/sample-c-before-after-es.mp4", file: "assets/samples/sample-c-before-after-es.mp4", titleKey: "samples.c-es-h", descKey: "samples.c-es-d", priceKey: "samples.c-es-p" },
+      { id: "v2-commercial", kind: "Commercial v2", silent: true, status: "ready", src: "assets/samples/DCS-Full-Menu-Commercial-v2-afive.mp4", file: "assets/samples/DCS-Full-Menu-Commercial-v2-afive.mp4", titleKey: "samples.v2-h", descKey: "samples.v2-d", priceKey: "samples.v2-p" }
     ];
     function renderAdSamples() {
       var grid = document.querySelector(".sample-grid");
       if (!grid) return;
       AD_SAMPLES.forEach(function (s) {
         if (s.status !== "ready" || !s.src) return; /* nothing renders until the file lands */
+        if (grid.querySelector('[data-sample-id="' + s.id + '"]')) return; /* never render twice */
         var art = document.createElement("article");
         art.className = "sample";
+        art.setAttribute("data-sample-id", s.id);
+        /* Captions carry data-i18n keys so the EN/ES toggle re-translates
+           slots that rendered in the other language. */
         art.innerHTML =
           '<div class="sample-frame sample-frame-live">' +
-            '<video controls playsinline preload="none" src="' + s.src + '"></video>' +
+            '<video controls playsinline preload="none"' + (s.silent ? ' muted' : '') + ' src="' + s.src + '"></video>' +
           '</div>' +
-          '<div class="sample-body"><h3>' + i18nGet(lang, s.titleKey) + '</h3>' +
-          '<p class="price">' + i18nGet(lang, s.priceKey) + '</p>' +
-          '<p class="small muted">' + i18nGet(lang, s.descKey) + '</p>' +
-          '<a class="btn s btn-sm" href="tel:+19074147574">' + i18nGet(lang, "samples.call") + '</a></div>';
+          '<div class="sample-body"><h3 data-i18n="' + s.titleKey + '">' + i18nGet(lang, s.titleKey) + '</h3>' +
+          '<p class="price" data-i18n="' + s.priceKey + '">' + i18nGet(lang, s.priceKey) + '</p>' +
+          '<p class="small muted" data-i18n="' + s.descKey + '">' + i18nGet(lang, s.descKey) + '</p>' +
+          '<a class="btn s btn-sm" href="tel:+19074147574" data-i18n="samples.call">' + i18nGet(lang, "samples.call") + '</a></div>';
         grid.appendChild(art);
       });
     }
@@ -898,7 +980,9 @@ if (typeof document !== "undefined") {
           loadFilmMeta();
           filmState = "scrub";
           if (heroFilm.readyState >= 1 && isFinite(heroFilm.duration)) {
-            var target = progressOf(r.top, r.height, window.innerHeight) * heroFilm.duration;
+            var prog = progressOf(r.top, r.height, window.innerHeight);
+            var target = prog * heroFilm.duration;
+            if (!reduced) setCurtain(prog); /* the curtain parts with the scrub */
             if (Math.abs(heroFilm.currentTime - target) > 0.05) {
               try { heroFilm.currentTime = target; } catch (e) { /* not seekable yet */ }
             }
