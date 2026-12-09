@@ -11,8 +11,8 @@ function lerp(a, b, t) { return a + (b - a) * t; }
 function progressOf(rectTop, rectHeight, viewportH) {
   return clamp((viewportH - rectTop) / (viewportH + rectHeight), 0, 1);
 }
-/* beat index 1..3 from sequence progress */
-function beatFor(progress) { return clamp(1 + Math.floor(progress * 3), 1, 3); }
+/* beat index 1..5 from sequence progress */
+function beatFor(progress) { return clamp(1 + Math.floor(progress * 5), 1, 5); }
 /* estimator tier pick (plan item 5): >15 pages is custom; any automation is
    Site + Automation; 9+ pages or 3+ extras is Growth; else Starter. */
 function estPick(pages, feats, auto) {
@@ -34,25 +34,29 @@ var I18N = {
     "hero.scroll": "Scroll — Act I · the film is the page.",
     "commercial.eyebrow": "DCS Commercial",
     "commercial.h": "The commercial lands here.",
-    "commercial.note": "The DCS commercial plays here — about 30–60 seconds, scored with the DCS jingle. What you see now is the scroll-driven motion study: the mark unfolding through three beats — website, vertical creative, presence. It plays once when it enters view. Replay is yours.",
+    "commercial.note": "The DCS commercial will play here — about 30–60 seconds, scored with the DCS jingle. What you see now is the scroll-driven motion study: the mark unfolding through five beats — website, vertical creative, presence, automation, launch. It plays once when it enters view. Replay is yours.",
     "commercial.caption": "Studio concept — scroll-driven motion study",
     "commercial.play": "Play the study", "commercial.replay": "Replay",
     "commercial.pause": "Pause", "commercial.resume": "Resume",
     "commercial.score": "Score: DCS’s own branded jingle — our audio logo, laid across the whole cut.",
     "samples.eyebrow": "Watch what we make",
     "samples.h": "Samples, labeled as samples.",
-    "samples.lead": "Samples, labeled as samples. The motion study plays here — three beats, built in the browser. Each sample sits beside its price and a book-a-call route.",
+    "samples.lead": "Samples, labeled as samples. The motion study plays here — five beats, built in the browser. Each sample sits beside its price and a book-a-call route.",
     "samples.m-tag": "Motion study · Plays",
     "samples.m-h": "The film is the page.",
     "samples.m-price": "Motion study · plays in the commercial slot",
     "samples.m-p": "Motion study — the commercial slot.",
-    "samples.m-d": "The scroll-driven motion study in the commercial slot — three beats, built in the browser, with the same choreography the film will use.",
+    "samples.m-d": "The scroll-driven motion study in the commercial slot — five beats, built in the browser, with the same choreography the film will use.",
     "samples.m-play": "Play the motion study",
     "samples.call": "Book a call",
+    "samples.s1-h": "UGC sample — Thalia", "samples.s1-d": "Thalia's fresh UGC sample — plays in place, captioned.", "samples.s1-p": "UGC video · from $150",
+    "samples.s2-h": "Faceless sample — Thalia", "samples.s2-d": "Thalia's fresh faceless sample — plays in place, captioned.", "samples.s2-p": "Faceless video · from $60",
+    "samples.s3-h": "Hook sample — Thalia", "samples.s3-d": "Thalia's fresh hook sample — plays in place, captioned.", "samples.s3-p": "UGC video · from $150",
     "work.eyebrow": "Selected work", "work.h": "Sites we’ve built.",
-    "work.lead": "Live work you can open and judge yourself — no stock imagery.",
+    "work.lead": "Openable work — every tile below is a live site you can visit. No stock imagery.",
     "work.denali": "Home builder · Built by Digital Consulting Studios",
     "work.afive": "Drywall contractor · Wasilla & Anchorage",
+    "work.bl": "Lash & wax studio · Wasilla",
     "work.tor": "Built by Digital Consulting Studios",
     "work.demo": "Demo homepage · Built by Digital Consulting Studios",
     "work.visit": "Visit the site",
@@ -138,7 +142,7 @@ var I18N = {
     "feed.e1-l": "See the preview",
     "feed.e2-d": "December 7, 2026",
     "feed.e2-h": "Full remodel built — every surface, one price per line",
-    "feed.e2-p": "The whole site rebuilt from the brief: priced menu, commercial slot, samples, town pages, and the quote form — verified on disk.",
+    "feed.e2-p": "The whole site rebuilt from the brief: priced menu, commercial slot, samples, town pages, and the quote form.",
     "teardown.eyebrow": "Free first step", "teardown.h": "A free homepage teardown.",
     "teardown.lead": "Before you spend anything: a short written audit of your current homepage — what a visitor sees in the first six seconds, what to fix first, and what it would cost to fix. Free, no commitment, no sales sequence after it.",
     "teardown.l1": "First impression — what a visitor understands in six seconds, and what they miss.",
@@ -183,6 +187,14 @@ var I18N = {
     "services.c3h": "Visual production",
     "services.c3p": "Vertical UGC-style ads with animated characters, faceless product videos, motion work, and content systems that turn one input into publish-ready posts with a human review before anything goes live.",
     "services.c3l": "Video tiers and rights",
+    "services.demo-l": "Watch it answer — a missed call, answered by text.",
+    "services.demo-play": "Watch it answer", "services.demo-replay": "Replay",
+    "services.demo-b1": "Missed call — (907) 555-0134",
+    "services.demo-b2": "Hi — this is DCS. Sorry we missed you! Want a free homepage teardown?",
+    "services.demo-b3": "Yes — Tuesday 10am works.",
+    "services.demo-done": "Booked — and no one picked up the phone.",
+    "services.demo-note": "Demo — a scripted exchange, not a live call.",
+    "services.c3s": "See the samples play",
     "video.eyebrow": "Video pricing", "video.h": "Video, tier by tier.",
     "video.lead": "Every video includes organic use plus 90 days of paid-ad use, and two revision rounds. Caps: Basic up to 30 seconds; Standard up to 60 seconds; Premium videos up to 60 seconds each (faceless Premium: up to 30 seconds each). Longer briefs step up a tier or are quoted.",
     "video.ugc": "UGC Video — Animated Character",
@@ -258,9 +270,9 @@ var I18N = {
     "faq.q7": "What does one price per line mean?",
     "faq.a7": "Every service has one price, shown on the menu. The price in the written scope is the price you pay — 50% to begin, 50% on delivery. Monthly plans bill at the shown rate and cancel with one email, any time.",
     "how.h1": "The page you’re standing on",
-    "how.p1": "This site is the demo of what DCS builds: scroll-driven motion, mouse-reactive depth, and a priced menu — all in the browser, all in one page under the size budget, all readable by search engines underneath the motion.",
+    "how.p1": "This site is the demo of what DCS builds: scroll-driven motion, mouse-reactive depth, and a priced menu — all in the browser, all in one page, all readable by search engines underneath the motion.",
     "how.h2": "Automation on our own funnel",
-    "how.p2": "DCS runs its own product on itself: the quote form below delivers to a real inbox, missed calls get an automatic text-back, and every delivery triggers a review request. This page is the case study — the same systems, on our own door, working where you can watch them.",
+    "how.p2": "DCS runs its own product on itself: the quote form below and the review engine on this page are the same systems we install for clients. This page is the case study — the same systems, on our own door, working where you can watch them.",
     "how.h3": "Structured for search",
     "how.p3": "Every fact on this page — business, prices, hours, service area, answers — also exists as structured data (schema markup) and in a machine-readable summary, so Google and the AI search tools can read it and cite it accurately.",
     "how.engine-h": "How the review engine works",
@@ -275,7 +287,12 @@ var I18N = {
     "form.sent-ok": "Brief received — we’ll reply within one business day.",
     "form.sent-err": "The quote endpoint isn’t live in this preview — call (907) 414-7574 or text instead.",
     "footer.home": "Home", "footer.links": "Links", "footer.privacy": "Privacy", "footer.terms": "Terms",
-    "stage.beat": "Beat {n} of 3"
+    "stage.beat": "Beat {n} of 5",
+    "stage.c1t": "Website", "stage.c1s": "One studio. Every surface.",
+    "stage.c2t": "Vertical creative", "stage.c2s": "UGC · Faceless · Ads",
+    "stage.c3t": "Presence", "stage.c3s": "Wasilla · Palmer · Anchorage",
+    "stage.c4t": "Automation", "stage.c4s": "Answers, texts back, books.",
+    "stage.c5t": "Launch", "stage.c5s": "Live, owned, cared for."
   },
   es: {
     "skip": "Saltar al contenido",
@@ -287,25 +304,29 @@ var I18N = {
     "hero.scroll": "Desliza — Acto I · la película es la página.",
     "commercial.eyebrow": "Comercial de DCS",
     "commercial.h": "El comercial va aquí.",
-    "commercial.note": "El comercial de DCS se reproduce aquí: unos 30–60 segundos, con la música del jingle de DCS. Lo que ves ahora es el estudio de movimiento con desplazamiento: la marca desplegándose en tres tiempos — sitio web, creativo vertical, presencia. Se reproduce una vez al entrar en vista. Puedes repetirlo.",
+    "commercial.note": "El comercial de DCS se reproducirá aquí: unos 30–60 segundos, con la música del jingle de DCS. Lo que ves ahora es el estudio de movimiento con desplazamiento: la marca desplegándose en cinco actos — sitio web, creativo vertical, presencia, automatización, lanzamiento. Se reproduce una vez al entrar en vista. Puedes repetirlo.",
     "commercial.caption": "Concepto del estudio — estudio de movimiento",
     "commercial.play": "Reproducir el estudio", "commercial.replay": "Repetir",
     "commercial.pause": "Pausa", "commercial.resume": "Continuar",
     "commercial.score": "Música: nuestro propio jingle — el audio logo de DCS, a lo largo de todo el corte.",
     "samples.eyebrow": "Mira lo que hacemos",
     "samples.h": "Muestras, marcadas como muestras.",
-    "samples.lead": "Muestras, marcadas como muestras. El estudio de movimiento se reproduce aquí: tres actos, construido en el navegador. Cada muestra junto a su precio y una ruta para agendar una llamada.",
+    "samples.lead": "Muestras, marcadas como muestras. El estudio de movimiento se reproduce aquí: cinco actos, construido en el navegador. Cada muestra junto a su precio y una ruta para agendar una llamada.",
     "samples.m-tag": "Estudio de movimiento · Reproduce",
     "samples.m-h": "La película es la página.",
     "samples.m-price": "Estudio de movimiento · se reproduce en el espacio del comercial",
     "samples.m-p": "Estudio de movimiento: el espacio del comercial.",
-    "samples.m-d": "El estudio de movimiento con desplazamiento en el espacio del comercial: tres actos, construido en el navegador, con la misma coreografía que usará la película.",
+    "samples.m-d": "El estudio de movimiento con desplazamiento en el espacio del comercial: cinco actos, construido en el navegador, con la misma coreografía que usará la película.",
     "samples.m-play": "Reproducir el estudio de movimiento",
     "samples.call": "Agenda una llamada",
+    "samples.s1-h": "Muestra UGC — Thalia", "samples.s1-d": "La muestra UGC nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s1-p": "Video UGC · desde $150",
+    "samples.s2-h": "Muestra sin rostro — Thalia", "samples.s2-d": "La muestra sin rostro nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s2-p": "Video sin rostro · desde $60",
+    "samples.s3-h": "Muestra de gancho — Thalia", "samples.s3-d": "La muestra de gancho nueva de Thalia — se reproduce aquí, subtitulada.", "samples.s3-p": "Video UGC · desde $150",
     "work.eyebrow": "Trabajo seleccionado", "work.h": "Sitios que hemos construido.",
-    "work.lead": "Trabajo real que puedes abrir y juzgar tú mismo, sin imágenes de stock.",
+    "work.lead": "Trabajo que puedes abrir: cada tarjeta de abajo es un sitio real que puedes visitar. Sin imágenes de stock.",
     "work.denali": "Constructora de viviendas · Construido por Digital Consulting Studios",
     "work.afive": "Contratista de drywall · Wasilla y Anchorage",
+    "work.bl": "Estudio de pestañas y cera · Wasilla",
     "work.tor": "Construido por Digital Consulting Studios",
     "work.demo": "Página principal de demostración · Construido por Digital Consulting Studios",
     "work.visit": "Visitar el sitio",
@@ -391,7 +412,7 @@ var I18N = {
     "feed.e1-l": "Ver la vista previa",
     "feed.e2-d": "7 de diciembre de 2026",
     "feed.e2-h": "Remodel completo construido: cada superficie, un precio por línea",
-    "feed.e2-p": "Todo el sitio reconstruido desde el encargo: menú con precios, espacio del comercial, muestras, páginas de ciudades y el formulario de cotización, verificado en disco.",
+    "feed.e2-p": "Todo el sitio reconstruido desde el encargo: menú con precios, espacio del comercial, muestras, páginas de ciudades y el formulario de cotización.",
     "teardown.eyebrow": "Primer paso gratis", "teardown.h": "Una revisión gratuita de tu página principal.",
     "teardown.lead": "Antes de gastar nada: una auditoría escrita y corta de tu página principal actual — lo que un visitante ve en los primeros seis segundos, qué corregir primero y cuánto costaría corregirlo. Gratis, sin compromiso, sin secuencia de ventas después.",
     "teardown.l1": "Primera impresión — lo que un visitante entiende en seis segundos y lo que se pierde.",
@@ -436,6 +457,14 @@ var I18N = {
     "services.c3h": "Producción visual",
     "services.c3p": "Anuncios verticales estilo UGC con personajes animados, videos sin rostro, trabajo de movimiento y sistemas de contenido que convierten un insumo en publicaciones listas con revisión humana antes de que algo salga.",
     "services.c3l": "Niveles de video y derechos",
+    "services.demo-l": "Mira cómo responde: una llamada perdida, contestada por texto.",
+    "services.demo-play": "Mira cómo responde", "services.demo-replay": "Repetir",
+    "services.demo-b1": "Llamada perdida — (907) 555-0134",
+    "services.demo-b2": "Hola — somos DCS. ¡Perdón por no contestar! ¿Quieres una revisión gratuita de tu página?",
+    "services.demo-b3": "Sí — el martes a las 10 me va bien.",
+    "services.demo-done": "Reservado — sin que nadie levantara el teléfono.",
+    "services.demo-note": "Demo — un intercambio guionado, no una llamada real.",
+    "services.c3s": "Ver las muestras en acción",
     "video.eyebrow": "Precios de video", "video.h": "Video, nivel por nivel.",
     "video.lead": "Cada video incluye uso orgánico más 90 días de uso en anuncios pagados, y dos rondas de revisión. Límites: Básico hasta 30 segundos; Estándar hasta 60 segundos; Premium hasta 60 segundos por video (Premium sin rostro: hasta 30 segundos por video). Encargos más largos suben de nivel o se cotizan.",
     "video.ugc": "Video UGC — Personaje animado",
@@ -511,9 +540,9 @@ var I18N = {
     "faq.q7": "¿Qué significa un precio por línea?",
     "faq.a7": "Cada servicio tiene un precio, mostrado en el menú. El precio en el alcance escrito es el precio que pagas — 50% para comenzar, 50% a la entrega. Los planes mensuales se facturan a la tarifa mostrada y se cancelan con un correo, en cualquier momento.",
     "how.h1": "La página en la que estás",
-    "how.p1": "Este sitio es la demostración de lo que DCS construye: movimiento impulsado por el desplazamiento, profundidad que responde al cursor y un menú con precios — todo en el navegador, todo en una página dentro del presupuesto de tamaño, todo legible por los buscadores debajo del movimiento.",
+    "how.p1": "Este sitio es la demostración de lo que DCS construye: movimiento impulsado por el desplazamiento, profundidad que responde al cursor y un menú con precios — todo en el navegador, todo en una página, todo legible por los buscadores debajo del movimiento.",
     "how.h2": "Automatización en nuestro propio embudo",
-    "how.p2": "DCS usa su propio producto en sí mismo: el formulario de cotización de abajo llega a un buzón real, las llamadas perdidas reciben una respuesta automática por texto y cada entrega activa una solicitud de reseña. Esta página es el estudio de caso — los mismos sistemas, en nuestra propia puerta, funcionando donde puedes verlos.",
+    "how.p2": "DCS usa su propio producto en sí mismo: el formulario de cotización de abajo y el motor de reseñas de esta página son los mismos sistemas que instalamos para los clientes. Esta página es el estudio de caso: los mismos sistemas, en nuestra propia puerta, funcionando donde puedes verlos.",
     "how.h3": "Estructurado para la búsqueda",
     "how.p3": "Cada dato de esta página — negocio, precios, horarios, zona de servicio, respuestas — también existe como datos estructurados (marcado de esquema) y en un resumen legible por máquinas, para que Google y las herramientas de búsqueda de IA puedan leerlo y citarlo con precisión.",
     "how.engine-h": "Cómo funciona el motor de reseñas",
@@ -528,7 +557,12 @@ var I18N = {
     "form.sent-ok": "Encargo recibido — responderemos en un día hábil.",
     "form.sent-err": "El endpoint de cotización no está en vivo en esta vista previa — llama al (907) 414-7574 o escribe en su lugar.",
     "footer.home": "Inicio", "footer.links": "Enlaces", "footer.privacy": "Privacidad", "footer.terms": "Términos",
-    "stage.beat": "Tiempo {n} de 3"
+    "stage.beat": "Tiempo {n} de 5",
+    "stage.c1t": "Sitio web", "stage.c1s": "Un estudio. Cada punto de contacto.",
+    "stage.c2t": "Creativo vertical", "stage.c2s": "UGC · Sin rostro · Anuncios",
+    "stage.c3t": "Presencia", "stage.c3s": "Wasilla · Palmer · Anchorage",
+    "stage.c4t": "Automatización", "stage.c4s": "Responde, escribe, reserva.",
+    "stage.c5t": "Lanzamiento", "stage.c5s": "En vivo, tuyo, con cuidado."
   }
 };
 function i18nGet(lang, key) {
@@ -608,6 +642,28 @@ if (typeof document !== "undefined") {
       });
     }
 
+    /* elevation: hero scroll depth — --hero-scroll drives figure/blobs/copy parallax */
+    var heroSec = document.getElementById("top");
+    function heroScroll() {
+      if (!heroSec) return;
+      if (reduced) { root.style.setProperty("--hero-scroll", "0"); return; }
+      var r = heroSec.getBoundingClientRect();
+      var hp = clamp(-r.top / (r.height * 0.6), 0, 1); /* 0 at rest, 1 as the hero leaves */
+      root.style.setProperty("--hero-scroll", hp.toFixed(3));
+    }
+
+    /* elevation: hero seal — tap it and the seal turns once */
+    var ovFigure = document.getElementById("ov-figure");
+    var ovMark = document.querySelector(".ov-mark");
+    if (ovFigure && ovMark && !reduced) {
+      ovFigure.addEventListener("click", function () {
+        ovMark.classList.remove("seal-spin");
+        void ovMark.offsetWidth;
+        ovMark.classList.add("seal-spin");
+        setTimeout(function () { ovMark.classList.remove("seal-spin"); }, 650);
+      });
+    }
+
     /* ----- commercial stage: scroll-driven sequence, plays once ----- */
     var stage = document.getElementById("stage");
     var scene = document.getElementById("stage-scene");
@@ -615,7 +671,7 @@ if (typeof document !== "undefined") {
     var playBtn = document.getElementById("stage-play");
     var replayBtn = document.getElementById("stage-replay");
     var pauseBtn = document.getElementById("stage-pause");
-    var STAGE_MS = 14000; /* design-direction §5: 0–14s timing targets */
+    var STAGE_MS = 18000; /* elevation: 5 beats, 0–18s timing targets */
     var seq = { state: "idle", progress: 0, timer: 0, startedAt: 0, autoPlayed: false };
 
     function syncBeatLabel() {
@@ -675,6 +731,32 @@ if (typeof document !== "undefined") {
       });
     });
 
+    /* elevation: ad-samples player — a slot renders ONLY when a real file exists.
+       Thalia's samples land in phase1/assets/samples/ and flip status to "ready". */
+    var AD_SAMPLES = [
+      { id: "thalia-ugc", kind: "UGC", status: "pending", src: "", titleKey: "samples.s1-h", descKey: "samples.s1-d", priceKey: "samples.s1-p" },
+      { id: "thalia-faceless", kind: "Faceless", status: "pending", src: "", titleKey: "samples.s2-h", descKey: "samples.s2-d", priceKey: "samples.s2-p" },
+      { id: "thalia-hook", kind: "Hook", status: "pending", src: "", titleKey: "samples.s3-h", descKey: "samples.s3-d", priceKey: "samples.s3-p" }
+    ];
+    function renderAdSamples() {
+      var grid = document.querySelector(".sample-grid");
+      if (!grid) return;
+      AD_SAMPLES.forEach(function (s) {
+        if (s.status !== "ready" || !s.src) return; /* nothing renders until the file lands */
+        var art = document.createElement("article");
+        art.className = "sample";
+        art.innerHTML =
+          '<div class="sample-frame sample-frame-live">' +
+            '<video controls playsinline preload="none" src="' + s.src + '"></video>' +
+          '</div>' +
+          '<div class="sample-body"><h3>' + i18nGet(lang, s.titleKey) + '</h3>' +
+          '<p class="price">' + i18nGet(lang, s.priceKey) + '</p>' +
+          '<p class="small muted">' + i18nGet(lang, s.descKey) + '</p>' +
+          '<a class="btn s btn-sm" href="tel:+19074147574">' + i18nGet(lang, "samples.call") + '</a></div>';
+        grid.appendChild(art);
+      });
+    }
+
     /* ----- scope estimator (plan item 5): pages x features x automation -> §15 tier -----
        Tier rules (documented, no hidden math): >15 pages is a custom scope;
        any automation puts the build on Site + Automation; 9+ pages or 3+ extras
@@ -687,6 +769,7 @@ if (typeof document !== "undefined") {
       seo: { key: "est.f-seo", price: "$179/page" },
       review: { key: "est.f-review", price: "from $119/mo" }
     };
+    var lastTier = "";
     var EST_TIERS = {
       starter: { nameKey: "est.t-starter", price: "$2,500", whyKey: "est.why-starter" },
       growth: { nameKey: "est.t-growth", price: "$4,000", whyKey: "est.why-growth" },
@@ -711,6 +794,16 @@ if (typeof document !== "undefined") {
       var t = EST_TIERS[tier];
       nameEl.textContent = i18nGet(lang, t.nameKey);
       priceEl.textContent = t.price;
+      /* elevation: tier reveal — when the tier changes, the result settles in */
+      if (tier !== lastTier) {
+        lastTier = tier;
+        var resEl = document.getElementById("est-result");
+        if (resEl && !reduced) {
+          resEl.classList.add("tier-change");
+          void resEl.offsetWidth; /* force the 6px state to paint */
+          resEl.classList.remove("tier-change"); /* transitions back to 0 = settles in */
+        }
+      }
       var featsClause = feats > 0 ? i18nGet(lang, "est.feats-and").replace("{n}", String(feats)) : "";
       whyEl.textContent = i18nGet(lang, t.whyKey).replace("{pages}", String(pages)).replace("{feats}", featsClause);
       if (addonsEl) {
@@ -732,12 +825,42 @@ if (typeof document !== "undefined") {
     });
     updateEstimator();
 
+    /* elevation: House 02 demo — scripted missed-call text-back exchange */
+    var autoDemo = document.getElementById("auto-demo");
+    var autoBubbles = document.getElementById("auto-bubbles");
+    var autoPlay = document.getElementById("auto-play");
+    var autoTimers = [];
+    function autoBubble(key, cls) {
+      var p = document.createElement("p");
+      p.className = "auto-bubble " + cls;
+      p.textContent = i18nGet(lang, key);
+      autoBubbles.appendChild(p);
+      /* a freshly created element has no prior state, so the settle only animates
+         if the settled class lands on the next frame */
+      requestAnimationFrame(function () { p.classList.add("settled"); });
+      return p;
+    }
+    function autoRun() {
+      autoTimers.forEach(clearTimeout); autoTimers = [];
+      autoBubbles.innerHTML = "";
+      autoPlay.textContent = i18nGet(lang, "services.demo-play");
+      autoTimers.push(setTimeout(function () { autoBubble("services.demo-b1", "in"); }, 150));
+      autoTimers.push(setTimeout(function () { autoBubble("services.demo-b2", "out"); }, 950));
+      autoTimers.push(setTimeout(function () { autoBubble("services.demo-b3", "in"); }, 1750));
+      autoTimers.push(setTimeout(function () {
+        autoBubble("services.demo-done", "done");
+        autoPlay.textContent = i18nGet(lang, "services.demo-replay");
+      }, 2550));
+    }
+    if (autoPlay) autoPlay.addEventListener("click", autoRun);
+
     /* scroll drives the sequence; taking the wheel cancels the timer */
     var ticking = false;
     function onScroll() {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
+        heroScroll();
         if (!stage) return;
         var r = stage.getBoundingClientRect();
         var inView = r.bottom > 0 && r.top < window.innerHeight;
@@ -839,6 +962,8 @@ if (typeof document !== "undefined") {
     if (lang !== "en") applyLang(lang);
     renderSeq();
     onScroll();
+    heroScroll();
+    renderAdSamples();
   })();
 }
 

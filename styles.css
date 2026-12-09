@@ -106,14 +106,14 @@ h3 { font-size: 1.35rem; }
 .hero { min-height: 100svh; display: flex; align-items: center; padding: 72px 0 96px; overflow: hidden; background: radial-gradient(1100px 560px at 82% -10%, rgba(118, 82, 206, 0.30), transparent 62%), radial-gradient(800px 480px at 8% 108%, rgba(216, 188, 132, 0.12), transparent 62%); }
 .layer { position: absolute; inset: 0; pointer-events: none; }
 .layer-bg .blob { position: absolute; border-radius: 50%; background: var(--champagne); }
-.blob.b1 { width: 340px; height: 340px; top: -80px; right: -60px; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px), 0); box-shadow: 0 0 90px rgba(216, 188, 132, 0.45); }
-.blob.b2 { width: 220px; height: 220px; bottom: 6%; left: -70px; background: var(--ultraviolet); transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0); box-shadow: 0 0 90px rgba(118, 82, 206, 0.55); }
+.blob.b1 { width: 340px; height: 340px; top: -80px; right: -60px; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px + var(--hero-scroll) * -30px), 0); box-shadow: 0 0 90px rgba(216, 188, 132, 0.45); }
+.blob.b2 { width: 220px; height: 220px; bottom: 6%; left: -70px; background: var(--ultraviolet); transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px + var(--hero-scroll) * 20px), 0); box-shadow: 0 0 90px rgba(118, 82, 206, 0.55); }
 .blob.b3 { width: 90px; height: 90px; top: 22%; left: 12%; background: var(--ultraviolet); transform: translate3d(calc(var(--mx) * 30px), calc(var(--my) * 22px), 0); box-shadow: 0 0 70px rgba(118, 82, 206, 0.6); }
 .layer-mid { display: flex; justify-content: flex-end; align-items: center; }
 .ov-figure {
   position: relative; width: min(46vw, 460px); height: min(46vw, 460px); margin-right: 4vw;
   perspective: 900px;
-  transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 8px), 0) rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -4deg));
+  transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 8px + var(--hero-scroll) * 48px), 0) rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -4deg));
 }
 .band {
   position: absolute; display: flex; align-items: flex-end; padding: 14px;
@@ -123,8 +123,9 @@ h3 { font-size: 1.35rem; }
 .band-a { width: 78%; height: 30%; left: 4%; top: 8%; background: var(--plum-deep); color: var(--mineral); border: 2px solid var(--champagne); transform: translateZ(60px) rotateY(-8deg); }
 .band-b { width: 62%; height: 34%; left: 30%; top: 38%; background: var(--petrol); color: var(--mineral); transform: translateZ(10px) rotateY(6deg); }
 .band-c { width: 52%; height: 26%; left: 10%; top: 68%; background: var(--plum); color: var(--champagne); transform: translateZ(40px) rotateY(-4deg); }
-.ov-mark { position: absolute; right: 2%; bottom: 4%; width: 120px; height: 120px; transform: translateZ(90px); filter: drop-shadow(0 0 18px rgba(216, 188, 132, 0.35)); }
-.hero-in { position: relative; z-index: 2; }
+.ov-mark { position: absolute; right: 2%; bottom: 4%; width: 120px; height: 120px; transform: translateZ(90px); border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plum), 0 0 18px rgba(216, 188, 132, 0.35); object-fit: cover; transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: auto; }
+.ov-mark.seal-spin { transform: translateZ(90px) rotate(360deg); }
+.hero-in { position: relative; z-index: 2; transform: translateY(calc(var(--hero-scroll) * -24px)); }
 .hero .sub { max-width: 56ch; }
 .scroll-hint { margin-top: 48px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-ink); }
 
@@ -138,6 +139,23 @@ h3 { font-size: 1.35rem; }
    Transform only, no opacity fade, per the motion contract. */
 .beat h2, .beat .lead { transform: translateY(14px); transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .beat.in-view h2, .beat.in-view .lead { transform: translateY(0); }
+
+/* elevation: staggered settle-in — content grids follow the heading/lead by 120ms.
+   Transform only; the beat lands in sequence, not all at once. */
+.beat .proof-grid, .beat .feed-list, .beat .teardown-list, .beat .stage,
+.beat .sample-grid, .beat .gallery-grid, .beat .net-grid, .beat .chapter-grid,
+.beat .est-grid, .beat .entry-grid, .beat .addon-list, .beat .steps,
+.beat .how-grid, .beat .reviews, .beat .form {
+  transform: translateY(18px);
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms;
+}
+.beat.in-view .proof-grid, .beat.in-view .feed-list, .beat.in-view .teardown-list,
+.beat.in-view .stage, .beat.in-view .sample-grid, .beat.in-view .gallery-grid,
+.beat.in-view .net-grid, .beat.in-view .chapter-grid, .beat.in-view .est-grid,
+.beat.in-view .entry-grid, .beat.in-view .addon-list, .beat.in-view .steps,
+.beat.in-view .how-grid, .beat.in-view .reviews, .beat.in-view .form {
+  transform: translateY(0);
+}
 
 /* ---------- commercial stage (plum film chapter) ---------- */
 .stage-beat { background: var(--plum); color: var(--mineral); }
@@ -164,9 +182,13 @@ h3 { font-size: 1.35rem; }
 }
 .scene-card:nth-child(2) { background: var(--petrol); color: var(--mineral); }
 .scene-card:nth-child(3) { background: var(--plum-deep); color: var(--mineral); border: 2px solid var(--champagne); }
+.sc-auto { background: var(--plum-deep); border: 2px solid var(--plum-bright); }
+.sc-launch { background: var(--petrol); }
 .stage[data-beat="1"] .sc-web { transform: translateY(0) rotateY(0); }
 .stage[data-beat="2"] .sc-web, .stage[data-beat="2"] .sc-vert { transform: translateY(0) rotateY(0); }
-.stage[data-beat="3"] .scene-card, .stage[data-state="done"] .scene-card { transform: translateY(0) rotateY(0); }
+.stage[data-beat="3"] .sc-web, .stage[data-beat="3"] .sc-vert, .stage[data-beat="3"] .sc-pres { transform: translateY(0) rotateY(0); }
+.stage[data-beat="4"] .sc-web, .stage[data-beat="4"] .sc-vert, .stage[data-beat="4"] .sc-pres, .stage[data-beat="4"] .sc-auto { transform: translateY(0) rotateY(0); }
+.stage[data-beat="5"] .scene-card, .stage[data-state="done"] .scene-card { transform: translateY(0) rotateY(0); }
 .sc-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: var(--muted-ink); }
 .sc-sub { font-size: 0.9rem; color: var(--muted-ink); }
 .scene-card:nth-child(2) .sc-tag, .scene-card:nth-child(2) .sc-sub { color: var(--mineral); }
@@ -205,7 +227,7 @@ h3 { font-size: 1.35rem; }
 .net-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
 .net-card {
   border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px;
-  background: var(--plum-deep); cursor: pointer;
+  background: var(--plum-deep); cursor: pointer; overflow: hidden;
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 .net-card:hover, .net-card:focus-within { transform: translateY(-4px); box-shadow: 0 10px 0 var(--champagne); }
@@ -259,7 +281,7 @@ h3 { font-size: 1.35rem; }
 .site-footer a { color: var(--mineral); }
 .site-footer .muted { color: var(--champagne); }
 .colophon { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 20px; }
-.colophon-seal { border-radius: 10px; flex-shrink: 0; }
+.colophon-seal { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plum), 0 0 28px rgba(216, 188, 132, 0.35); flex-shrink: 0; }
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
@@ -294,7 +316,11 @@ h3 { font-size: 1.35rem; }
   .stage { aspect-ratio: auto; }
   .stage-poster { display: none; }
   .scene-card { transform: none; }
-  .ov-figure, .blob { transform: none !important; }
+  .ov-figure, .blob, .hero-in { transform: none !important; }
+  .beat .proof-grid, .beat .feed-list, .beat .teardown-list, .beat .stage,
+  .beat .sample-grid, .beat .gallery-grid, .beat .net-grid, .beat .chapter-grid,
+  .beat .est-grid, .beat .entry-grid, .beat .addon-list, .beat .steps,
+  .beat .how-grid, .beat .reviews, .beat .form { transform: none !important; }
 }
 
 /* ---------- full-remodel additions (2026-12-07, no-phases build) ---------- */
@@ -402,3 +428,70 @@ h3 { font-size: 1.35rem; }
   .rates th, .rates td { display: block; border-bottom: 0; padding: 6px 0; }
   .rates tr th[scope="row"] { font-size: 1.1rem; }
 }
+
+/* ---------- elevation pass (2026-12-09): "MORE" — deeper scroll, more life,
+   richer surfaces, crest as seal. Transform-only; no opacity fades; gold sparing. ---------- */
+
+/* §2D primary-button shine (transform-only, hover) */
+.btn.p { position: relative; overflow: hidden; }
+.btn.p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%); transform: translateX(-120%); transition: transform 500ms ease; pointer-events: none; }
+.btn.p:hover::after { transform: translateX(120%); }
+
+/* §2D stage state cue — Pause reads as live while the study plays */
+.stage[data-state="playing"] #stage-pause { border-color: var(--gold-bright); }
+
+/* §3B cards carry a top highlight so the plum reads as layered, not flat.
+   Placed before the hover rules; the hover shadows are the stronger state. */
+.proof-card, .chapter, .entry, .net-card, .gallery-item, .sample, .how-card, .addon-list li {
+  box-shadow: inset 0 1px 0 rgba(216, 188, 132, 0.18), 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+/* §2D tile hover lift, extended to the other card sets (.net-card keeps its own) */
+.proof-card, .entry, .gallery-item, .sample { transition: transform 160ms ease, box-shadow 160ms ease; }
+.proof-card:hover, .proof-card:focus-within, .entry:hover, .entry:focus-within,
+.gallery-item:hover, .gallery-item:focus-within, .sample:hover, .sample:focus-within { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+
+/* §2B chapter lift + row nudge — the House 01/03 moment (transform only) */
+.chapter { transition: transform 160ms ease, box-shadow 160ms ease; }
+.chapter:hover, .chapter:focus-within { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+.chapter .price-list li { transition: transform 140ms ease; }
+.chapter .price-list li:hover { transform: translateX(4px); }
+/* §2B House 02 "Watch it answer" text-back demo */
+.auto-demo { margin-top: 18px; border-top: 1px solid var(--muted-ink); padding-top: 16px; }
+.auto-bubbles p { margin: 0 0 8px; }
+.auto-bubble { max-width: 92%; padding: 10px 14px; border-radius: 12px; transform: translateY(8px); transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.auto-bubble.settled { transform: translateY(0); }
+.auto-bubble.in { background: var(--plum); border: 1px solid var(--plum-bright); margin-right: auto; }
+.auto-bubble.out { background: var(--plum-bright); margin-left: auto; text-align: right; }
+.auto-bubble.done { background: transparent; border: 1px solid var(--gold); color: var(--champagne); font-weight: 700; }
+
+/* §2C estimator tier reveal — the result settles when the tier changes */
+.est-result { transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease; }
+.est-result.tier-change { transform: translateY(6px); }
+
+/* §3A section backgrounds — layered plum, gold never above a hairline or a 0.07–0.10 glow */
+.proof { background: radial-gradient(900px 420px at 12% 0%, rgba(118, 82, 206, 0.16), transparent 60%), radial-gradient(700px 380px at 88% 100%, rgba(216, 188, 132, 0.08), transparent 60%), linear-gradient(var(--plum), var(--plum)); }
+.services { background: radial-gradient(1000px 500px at 85% 0%, rgba(118, 82, 206, 0.22), transparent 60%), linear-gradient(180deg, var(--plum-royal), var(--plum-deep)); }
+.menu { background: radial-gradient(900px 300px at 50% 0%, rgba(216, 188, 132, 0.07), transparent 65%); }
+.estimator { background: radial-gradient(800px 400px at 15% 0%, rgba(118, 82, 206, 0.18), transparent 60%), radial-gradient(600px 300px at 90% 100%, rgba(216, 188, 132, 0.07), transparent 60%); }
+.how { background: radial-gradient(900px 420px at 10% 100%, rgba(118, 82, 206, 0.15), transparent 60%), var(--plum); }
+.teardown { background: linear-gradient(180deg, var(--plum-deep), var(--ink)); }
+
+/* §3C footer colophon, more regal */
+.site-footer { background: radial-gradient(700px 260px at 50% 0%, rgba(216, 188, 132, 0.10), transparent 65%), var(--plum); }
+.colophon { border-bottom: 1px solid rgba(216, 188, 132, 0.35); padding-bottom: 20px; }
+
+/* §4B proof band carries the seal */
+.proof-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.proof-seal { border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 3px var(--plum), 0 0 20px rgba(216, 188, 132, 0.3); flex-shrink: 0; margin-top: 6px; object-fit: cover; }
+
+/* §4D seal on the estimator result — the house seals the quoted tier */
+.est-result { position: relative; }
+.est-seal { position: absolute; top: 14px; right: 14px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 3px var(--plum-deep), 0 0 16px rgba(216, 188, 132, 0.3); object-fit: cover; }
+.est-result .est-tier { padding-right: 56px; }
+
+/* §6B real captures on proof cards + work tiles (only where a file exists) */
+.proof-img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: center top; border-radius: 12px; border: 2px solid var(--plum-bright); margin-bottom: 14px; }
+.net-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; margin: -22px -22px 14px; }
+
+/* §8A ad-samples player — in-place video fills the 9:16 frame */
+.sample-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
