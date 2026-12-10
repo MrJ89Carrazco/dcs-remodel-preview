@@ -1,4 +1,10 @@
-/* DCS scroll experience — DESIGN K tokens (black plum purple / silver / gold; Juan + Aphrodite direction, 2026-12-08). Look-only re-skin of the Dec 7 build. */
+/* DCS scroll experience — DESIGN K tokens (black plum purple / silver / gold; Juan + Aphrodite direction, 2026-12-08). Look-only re-skin of the Dec 7 build.
+   APHRODITE PASS 2026-12-10: mineral canvas + plum system (see body rule). The page
+   canvas reads mineral; plum is the system color of the dark deck panels (hero,
+   commercial, samples, services, how, start, footer) and the dark cards. Locked
+   tokens only — no new hue. INTERPRETATION (flagged for Aphrodite's gate):
+   "mineral canvas" = the silver/mineral tones carry the canvas, plum carries
+   the system panels. */
 :root {
   --ink: #0E0714;
   --plum: #140A1F;
@@ -27,14 +33,16 @@ html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
 body {
   margin: 0;
-  background: var(--ink);
-  color: var(--mineral);
+  background: var(--mineral);
+  color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 img, svg, video { max-width: 100%; height: auto; display: block; }
-a { color: var(--gold-bright); }
+a { color: var(--plum-bright); }
+/* dark deck panels keep gold links (hero, commercial, samples, services, how, start, footer) */
+.hero a, .stage-beat a, .samples a, .services a, .how a, .start a, .site-footer a { color: var(--gold-bright); }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--gold-bright);
   outline-offset: 3px;
@@ -47,27 +55,29 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .skip:focus { top: 12px; }
 h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 12px; }
-h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); letter-spacing: -0.02em; }
-h2 { font-size: clamp(1.9rem, 5.5vw, 3rem); letter-spacing: -0.015em; }
-h3 { font-size: 1.35rem; }
-.lead { font-size: 1.15rem; max-width: 62ch; }
+h1 { font-size: clamp(2.6rem, 8.5vw, 5rem); letter-spacing: -0.025em; }
+h2 { font-size: clamp(2.05rem, 6vw, 3.25rem); letter-spacing: -0.02em; }
+h3 { font-size: 1.45rem; }
+.lead { font-size: 1.2rem; line-height: 1.55; max-width: 62ch; }
 .small { font-size: 0.9rem; }
-.muted { color: var(--silver); }
+.muted { color: var(--plum-bright); }
+.hero .muted, .stage-beat .muted, .how .muted, .start .muted { color: var(--silver); }
 .eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold); margin: 0 0 14px;
+  color: var(--plum-bright); margin: 0 0 14px; letter-spacing: 0.18em;
 }
+.hero .eyebrow, .stage-beat .eyebrow, .how .eyebrow, .start .eyebrow { color: var(--gold); }
 .on-dark { color: var(--mineral); }
 .eyebrow.on-dark { color: var(--champagne); }
 .price { font-size: 1.05rem; }
-.price strong { font-size: 1.25rem; }
+.price strong { font-size: 1.3rem; }
 
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
   background: var(--ink);
-  border-bottom: 2px solid var(--champagne);
+  border-bottom: 1px solid var(--gold);
 }
 .header-in { display: flex; align-items: center; gap: 16px; min-height: 68px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--mineral); }
@@ -105,7 +115,7 @@ h3 { font-size: 1.35rem; }
 
 /* ---------- beats: the scroll journey ---------- */
 .beat { padding: 96px 0; position: relative; }
-.hero { min-height: 100svh; display: flex; align-items: center; padding: 72px 0 96px; overflow: hidden; background: radial-gradient(900px 300px at 85% 0%, rgba(192, 192, 200, 0.10), transparent 60%), radial-gradient(700px 380px at 8% 100%, rgba(216, 188, 132, 0.08), transparent 60%), linear-gradient(180deg, var(--ink), var(--plum)); }
+.hero { min-height: 100svh; display: flex; align-items: center; padding: 72px 0 96px; overflow: hidden; color: var(--mineral); background: radial-gradient(900px 300px at 85% 0%, rgba(192, 192, 200, 0.10), transparent 60%), radial-gradient(700px 380px at 8% 100%, rgba(216, 188, 132, 0.08), transparent 60%), linear-gradient(180deg, var(--ink), var(--plum)); }
 .layer { position: absolute; inset: 0; pointer-events: none; }
 /* NOTE (2026-12-09 palette pass): the three parallax blobs (.layer-bg .blob b1/b2/b3)
    were REMOVED — a gold disc behind the H1's right edge and purple spheres behind
@@ -130,7 +140,7 @@ h3 { font-size: 1.35rem; }
 .ov-mark { position: absolute; right: 2%; bottom: 4%; width: 120px; height: 120px; transform: translateZ(90px); border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plum), 0 0 18px rgba(216, 188, 132, 0.35); object-fit: cover; transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: auto; }
 .ov-mark.seal-spin { transform: translateZ(90px) rotate(360deg); }
 .hero-in { position: relative; z-index: 2; transform: translateY(calc(var(--hero-scroll) * -24px)); }
-.hero .sub { max-width: 56ch; }
+.hero .sub { max-width: 56ch; font-size: 1.12rem; }
 .scroll-hint { margin-top: 48px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
 
 /* masked slide-up reveals — transform only, zero cross-dissolves */
@@ -194,7 +204,7 @@ h3 { font-size: 1.35rem; }
 }
 .sample-frame::after {
   content: ""; position: absolute; left: 18px; right: 18px; top: 38%;
-  height: 2px; background: var(--champagne);
+  height: 1px; background: var(--gold);
 }
 .sample-frame-live { border: 2px solid var(--gold); }
 .sample-frame-live::after { background: var(--gold); }
@@ -208,7 +218,7 @@ h3 { font-size: 1.35rem; }
 .net-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
 .net-card {
   border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px;
-  background: var(--plum-deep); cursor: pointer; overflow: hidden;
+  background: rgba(192, 192, 200, 0.25); cursor: pointer; overflow: hidden;
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 .net-card:hover, .net-card:focus-within { transform: translateY(-4px); box-shadow: 0 10px 0 var(--champagne); }
@@ -227,7 +237,7 @@ h3 { font-size: 1.35rem; }
 
 /* ---------- priced menu ---------- */
 .menu h3 { margin-top: 40px; }
-.price-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 2px solid var(--champagne); }
+.price-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--gold); }
 .price-list li {
   display: grid; grid-template-columns: 1fr auto auto; gap: 12px 18px; align-items: center;
   padding: 14px 4px; border-bottom: 1px solid var(--edge); min-height: 56px;
@@ -235,11 +245,11 @@ h3 { font-size: 1.35rem; }
 .price-list li strong { font-size: 1.1rem; white-space: nowrap; }
 .price-list li a { white-space: nowrap; font-weight: 600; }
 .entry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-.entry { border: 2px solid var(--edge); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
+.entry { border: 2px solid var(--edge); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); color: var(--mineral); }
 .entry .price strong { font-size: 1.6rem; }
 
 /* ---------- how / reviews ---------- */
-.how { background: var(--plum); }
+.how { background: var(--plum); color: var(--mineral); }
 .reviews { margin-top: 40px; border: 2px solid var(--champagne); border-radius: var(--radius); padding: 22px; }
 .reviews h3 { margin-bottom: 6px; }
 
@@ -258,7 +268,7 @@ h3 { font-size: 1.35rem; }
 .form .btn { grid-column: 1 / -1; justify-self: start; }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--plum); color: var(--mineral); padding: 40px 0 56px; border-top: 2px solid var(--champagne); }
+.site-footer { background: var(--plum); color: var(--mineral); padding: 40px 0 56px; border-top: 1px solid var(--gold); }
 .site-footer a { color: var(--mineral); }
 .site-footer .muted { color: var(--champagne); }
 .colophon { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 20px; }
@@ -302,18 +312,18 @@ h3 { font-size: 1.35rem; }
 
 /* proof strip */
 .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 32px 0 16px; }
-.proof-card { border: 2px solid var(--edge); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
+.proof-card { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px; background: rgba(192, 192, 200, 0.25); }
 .proof-card p { margin: 0 0 10px; }
-.proof-tag, .net-tag, .systems-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-bright); margin: 0 0 8px; }
+.proof-tag, .net-tag, .systems-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
 
 /* free teardown */
-.teardown { border-top: 2px solid var(--champagne); border-bottom: 2px solid var(--champagne); }
+.teardown { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
 .teardown-list { max-width: 62ch; padding-left: 22px; }
 .teardown-list li { margin-bottom: 10px; }
 
 /* mockup gallery */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 32px 0 16px; }
-.gallery-item { border: 2px solid var(--plum-bright); border-radius: var(--radius); overflow: hidden; background: var(--plum-deep); }
+.gallery-item { border: 2px solid var(--plum-bright); border-radius: var(--radius); overflow: hidden; background: var(--plum-deep); color: var(--mineral); }
 .ba-pair { display: grid; grid-template-columns: 1fr 1fr; }
 .ba { padding: 16px; min-height: 220px; }
 .ba.before { background: var(--plum); color: var(--silver); }
@@ -333,14 +343,14 @@ h3 { font-size: 1.35rem; }
 .services .muted { color: var(--mineral); }
 .chapter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
 .chapter { border: 2px solid var(--champagne); border-radius: var(--radius); padding: 22px; background: var(--petrol-deep); }
-.chapter .price-list { border-top-color: var(--champagne); }
+.chapter .price-list { border-top-color: var(--gold); }
 .chapter .price-list li { border-bottom-color: var(--silver); }
 .chapter a { color: var(--mineral); }
 
 /* rates tables (video tiers, care) */
 .rates { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
 .rates th, .rates td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--edge); vertical-align: top; }
-.rates thead th { border-bottom: 2px solid var(--champagne); }
+.rates thead th { border-bottom: 1px solid var(--gold); }
 .rates .num { white-space: nowrap; }
 .plain-list { max-width: 62ch; padding-left: 22px; }
 .plain-list li { margin-bottom: 8px; }
@@ -352,11 +362,11 @@ h3 { font-size: 1.35rem; }
 
 /* process */
 .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
-.steps li { border-top: 4px solid var(--champagne); padding-top: 14px; }
+.steps li { border-top: 2px solid var(--gold); padding-top: 14px; }
 .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--gold); font-weight: 700; }
 
 /* FAQ */
-.faq .q { border: 2px solid var(--edge); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; background: var(--plum-deep); }
+.faq .q { border: 2px solid var(--edge); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; background: var(--plum-deep); color: var(--mineral); }
 .faq .q summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; min-height: 44px; display: flex; align-items: center; }
 .faq .q p { margin: 10px 0 4px; }
 
@@ -378,17 +388,17 @@ h3 { font-size: 1.35rem; }
 
 /* ---------- scope estimator (plan item 5) ---------- */
 .est-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 32px 0; }
-.est-field { border: 2px solid var(--edge); border-radius: var(--radius); padding: 18px; background: var(--plum-deep); }
+.est-field { border: 2px solid var(--edge); border-radius: var(--radius); padding: 18px; background: var(--plum-deep); color: var(--mineral); }
 .est-field label { display: block; margin-bottom: 10px; }
 .est-field input[type="number"] { width: 100%; padding: 10px 12px; font-size: 1.1rem; background: var(--plum); color: var(--mineral); border: 1px solid var(--edge); border-radius: 8px; }
-.est-result { border: 2px solid var(--gold); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); }
+.est-result { border: 2px solid var(--gold); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); color: var(--mineral); }
 .est-tier { font-size: 1.25rem; }
 .est-result .btn { margin-top: 6px; }
 
 /* ---------- proof of life (plan item 8) ---------- */
 .feed-list { list-style: none; margin: 32px 0 0; padding: 0; }
 .feed-list li { border-top: 2px solid var(--edge); padding: 18px 0; }
-.feed-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: .1em; color: var(--gold-bright); margin: 0 0 6px; }
+.feed-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: .1em; color: var(--gold); margin: 0 0 6px; }
 .feed-list h3 { margin-bottom: 6px; }
 
 /* ---------- phone additions ---------- */
@@ -443,17 +453,17 @@ h3 { font-size: 1.35rem; }
 .est-result { transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease; }
 .est-result.tier-change { transform: translateY(6px); }
 
-/* §3A section backgrounds — layered plum, gold never above a hairline or a 0.07–0.10 glow */
-.proof { background: radial-gradient(900px 420px at 12% 0%, rgba(118, 82, 206, 0.08), transparent 60%), radial-gradient(700px 380px at 88% 100%, rgba(216, 188, 132, 0.08), transparent 60%), linear-gradient(var(--plum), var(--plum)); }
+/* §3A section backgrounds — mineral canvas, plum system panels; gold never above a hairline */
+.proof { background: var(--mineral); }
 .services { background: radial-gradient(1000px 500px at 85% 0%, rgba(118, 82, 206, 0.10), transparent 60%), linear-gradient(180deg, var(--plum-royal), var(--plum-deep)); }
 .menu { background: radial-gradient(900px 300px at 50% 0%, rgba(216, 188, 132, 0.07), transparent 65%); }
 .estimator { background: radial-gradient(800px 400px at 15% 0%, rgba(118, 82, 206, 0.08), transparent 60%), radial-gradient(600px 300px at 90% 100%, rgba(216, 188, 132, 0.07), transparent 60%); }
 .how { background: radial-gradient(900px 420px at 10% 100%, rgba(118, 82, 206, 0.08), transparent 60%), var(--plum); }
-.teardown { background: linear-gradient(180deg, var(--plum-deep), var(--ink)); }
+.teardown { background: var(--mineral); }
 
 /* §3C footer colophon, more regal */
 .site-footer { background: radial-gradient(700px 260px at 50% 0%, rgba(216, 188, 132, 0.10), transparent 65%), var(--ink); }
-.colophon { border-bottom: 1px solid rgba(216, 188, 132, 0.35); padding-bottom: 20px; }
+.colophon { border-bottom: 1px solid var(--gold); padding-bottom: 20px; }
 
 /* §4B proof band carries the seal */
 .proof-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
@@ -480,9 +490,10 @@ h3 { font-size: 1.35rem; }
    The hero's signature moment: Thalia's scroll-hero film behind a curtain that
    OPENS to reveal it. The curtain is CSS/JS only — no new video.
    PALETTE (locked tokens only — see :root): black + black plum base, gold diamond
-   lattice, silver seam edge and frame. Purple is the base of the page; gold is
-   the accent (sparingly); silver and black are pulled UP here so they read —
-   the curtain is black, the seam and the frame are silver, the lattice is gold.
+   lattice, silver seam edge and frame. The page canvas is mineral; plum is the
+   system color of the deck panels. Gold is the accent (sparingly); silver and
+   black are pulled UP here so they read — the curtain is black, the seam and
+   the frame are silver, the lattice is gold.
    Alpha forms below (rgba) are the same locked tokens with opacity, the file's
    established pattern — no new hue is introduced.
    Mechanics: JS sets --curtain on .stage, 0 = closed, 1 = open. Scrub sets it
@@ -580,7 +591,7 @@ h3 { font-size: 1.35rem; }
 .proof-card, .chapter, .entry, .how-card, .addon-list li, .faq .q, .est-field, .est-result { border-radius: var(--deck); }
 
 /* typography with weight — headings land heavier. */
-h1, h2 { font-weight: 800; }
+h1, h2 { font-weight: 900; }
 
 /* fast transitions (120ms) + silver edge-glow on hover — the deck answers at once. */
 .proof-card, .entry, .how-card, .chapter { transition: transform 120ms ease, box-shadow 120ms ease; }
@@ -589,6 +600,19 @@ h1, h2 { font-weight: 800; }
   transform: translateY(-4px);
   box-shadow: 0 0 0 1px var(--silver), 0 14px 34px rgba(0, 0, 0, 0.5);
 }
+
+/* secondary buttons on the mineral canvas read ink; inside the dark deck panels
+   (estimator result) they keep mineral text. */
+.proof .btn.s, .feed .btn.s, .teardown .btn.s, .gallery .btn.s, .network .btn.s,
+.video-tiers .btn.s, .estimator .btn.s, .menu .btn.s, .care .btn.s, .addons .btn.s,
+.process .btn.s, .faq .btn.s { color: var(--ink); border-color: var(--plum-bright); box-shadow: 0 4px 0 var(--champagne); }
+.est-result .btn.s { color: var(--mineral); border-color: var(--champagne); box-shadow: 0 4px 0 var(--champagne); }
+
+/* one booking link per section, and the first-scroll proof row in the hero */
+.section-book { margin: 20px 0 0; }
+.section-book a { font-weight: 700; }
+.hero-proof { margin: 18px 0 0; font-size: 0.95rem; color: var(--silver); max-width: 400px; }
+.hero-proof a { color: var(--gold-bright); font-weight: 700; }
 
 /* phone: equal columns and the cascade reset — no overflow, no stray gaps.
    minmax(0, 1fr), not bare 1fr: a bare fr track takes the items' min-content
