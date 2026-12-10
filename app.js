@@ -111,6 +111,12 @@ var I18N = {
     "menu.care-note": "Hosting, security, edits and monitoring. Every project includes 30 days free; paid Care starts only if you opt in. One email cancels. Care $179 · Growth $479 · Systems $1,079.",
     "menu.entry": "Entry offers",
     "menu.e1h": "Homepage Mockup", "menu.e1d": "Design files of your new homepage — not a built website. One revision round included. Not a credit toward a build.",
+    "price.care1": "$179/mo", "price.care2": "$479/mo", "price.care3": "$1,079/mo",
+    "price.inv": "$600 setup + from $200/mo", "price.c1": "$599/mo", "price.a2": "$750/mo", "price.a3": "$800/mo",
+    "price.w4": "from $7,500", "price.gbp-addon": "Setup $300 · Management from $119/mo", "price.seo-addon": "from $179/page", "price.email-addon": "Setup $360 · Monthly from $239/mo",
+    "price.a2-addon": "from $479/mo", "price.a3-addon": "from $119/mo", "price.a6-addon": "from $119/mo", "price.a7-addon": "from $359", "price.a8-addon": "from $119/round",
+    "est.px-gbp": "$300 setup", "est.px-email": "$360 setup", "est.px-seo": "from $179/page", "est.px-review": "from $119/mo",
+    "footer.rights": "© 2026 Digital Consulting Studios. All rights reserved.",
     "menu.pay": "Pay $60",
     "menu.e2h": "UGC video — 30 seconds or less", "menu.e2d": "One vertical video, one hook, burned-in captions included.",
     "menu.pay2": "Pay $150",
@@ -349,7 +355,7 @@ var I18N = {
     "samples.m-h": "Mira cómo se construye una página.",
     "samples.m-price": "Película del inicio · se reproduce en el inicio",
     "samples.m-p": "La película del inicio.",
-    "samples.m-d": "La película del inicio: una página en blanco arma el héroe, tres bloques de servicios y el botón de llamada, mientras te desplazas.",
+    "samples.m-d": "La película del inicio: una página en blanco arma el héroe, tres bloques de servicios y el botón de llamada, mientras usted se desplaza.",
     "samples.m-play": "Reproducir la película",
     "samples.call": "Agende una llamada introductoria gratuita",
     "samples.a-en-h": "Muestra A — UGC, oficios (inglés)", "samples.a-en-d": "Un video vertical, un gancho, subtítulos integrados. Estilo persona real, hecho para oficios y turismo.", "samples.a-en-p": "Video UGC · desde $150",
@@ -395,7 +401,7 @@ var I18N = {
     "est.addons-l": "Complementos elegidos, con precio por separado:",
     "est.note": "El precio del nivel es el precio del menú. Los complementos se cobran por separado y se listan arriba: la estimación nunca los suma en un solo número, porque el alcance se confirma en la llamada.",
     "menu.eyebrow": "El menú completo", "menu.h": "Un precio por línea.",
-    "menu.lead": "Cada servicio que vende DCS, con su precio. Sin facturación por hora, sin facturas sorpresa. Apruebas el alcance y el precio antes de empezar. 50% para comenzar, 50% a la entrega. Todo es tuyo al lanzar.",
+    "menu.lead": "Cada servicio que vende DCS, con su precio. Sin facturación por hora, sin facturas sorpresa. Usted aprueba el alcance y el precio antes de empezar. 50% para comenzar, 50% a la entrega. Todo es suyo al lanzar.",
     "menu.websites": "Sitios web",
     "menu.w1": "Inicial", "menu.w2": "Crecimiento", "menu.w3": "Sitio + Automatización",
     "menu.w4": "Sitio web a medida", "menu.w5": "Página de destino", "menu.w6": "Maqueta de portada",
@@ -408,6 +414,12 @@ var I18N = {
     "menu.care-note": "Alojamiento, seguridad, ediciones y monitoreo. Cada proyecto incluye 30 días gratis; el cuidado pagado empieza solo si usted lo elige. Un correo cancela. Cuidado $179 · Crecimiento $479 · Sistemas $1,079.",
     "menu.entry": "Ofertas iniciales",
     "menu.e1h": "Maqueta de portada", "menu.e1d": "Archivos de diseño de su nueva portada; no es un sitio construido. Una ronda de revisión incluida. No es crédito hacia una construcción.",
+    "price.care1": "$179/mes", "price.care2": "$479/mes", "price.care3": "$1,079/mes",
+    "price.inv": "$600 de instalación + desde $200/mes", "price.c1": "$599/mes", "price.a2": "$750/mes", "price.a3": "$800/mes",
+    "price.w4": "desde $7,500", "price.gbp-addon": "Instalación $300 · Gestión desde $119/mes", "price.seo-addon": "desde $179/página", "price.email-addon": "Instalación $360 · Mensual desde $239/mes",
+    "price.a2-addon": "desde $479/mes", "price.a3-addon": "desde $119/mes", "price.a6-addon": "desde $119/mes", "price.a7-addon": "desde $359", "price.a8-addon": "desde $119/ronda",
+    "est.px-gbp": "$300 de instalación", "est.px-email": "$360 de instalación", "est.px-seo": "desde $179/página", "est.px-review": "desde $119/mes",
+    "footer.rights": "© 2026 Digital Consulting Studios. Todos los derechos reservados.",
     "menu.pay": "Pagar $60",
     "menu.e2h": "Video UGC — 30 segundos o menos", "menu.e2d": "Un video vertical, un gancho, subtítulos integrados.",
     "menu.pay2": "Pagar $150",
@@ -467,14 +479,14 @@ var I18N = {
     "feed.e4-d": "Nov 2026",
     "feed.e4-h": "True Owner Recovery.",
     "feed.e4-p": "23 videos publicados en el canal educativo que producimos.",
-    "teardown.eyebrow": "Primer paso gratis", "teardown.h": "Una revisión gratuita de tu página principal.",
-    "teardown.lead": "Antes de gastar nada: una auditoría escrita y corta de tu página principal actual — lo que un visitante ve en los primeros seis segundos, qué corregir primero y cuánto costaría corregirlo. Gratis, sin compromiso, sin secuencia de ventas después.",
+    "teardown.eyebrow": "Primer paso gratis", "teardown.h": "Una revisión gratuita de su página principal.",
+    "teardown.lead": "Antes de gastar nada: una auditoría escrita y corta de su página principal actual — lo que un visitante ve en los primeros seis segundos, qué corregir primero y cuánto costaría corregirlo. Gratis, sin compromiso ni presiones de venta después.",
     "teardown.l1": "Primera impresión — lo que un visitante entiende en seis segundos y lo que se pierde.",
-    "teardown.l2": "Titular y llamada a la acción — ¿dicen lo que haces y qué hacer después?",
+    "teardown.l2": "Titular y llamada a la acción — ¿dicen lo que usted hace y qué hacer después?",
     "teardown.l3": "Experiencia en el teléfono — ¿puede un visitante llamar con un toque y la página se sostiene en un teléfono?",
     "teardown.l4": "Búsqueda básica — ¿pueden Google y las herramientas de búsqueda de IA leer lo que vendes y dónde estás?",
     "teardown.l5": "La lista de correcciones, en orden — qué cambiar primero y el precio de cambiarlo.",
-    "teardown.ends": "La revisión termina en la Maqueta de Página Principal de $60 — el siguiente paso pagado, si quieres ver la nueva página diseñada antes de construirla.",
+    "teardown.ends": "La revisión termina en la Maqueta de portada de $60 — el siguiente paso pagado, si usted quiere ver la nueva página diseñada antes de construirla.",
     "teardown.cta": "Quiero mi revisión gratis", "teardown.mockup": "Ver la maqueta de $60",
     "gallery.eyebrow": "Antes / después", "gallery.h": "Vea la diferencia que hace una maqueta",
     "gallery.lead": "Una maqueta de portada es el diseño de su nueva página principal — sus servicios, sus fotos, llamada con un toque — dibujado antes de construir nada. Estos marcos son conceptos etiquetados; las capturas reales de antes y después llegan con la aprobación del cliente.",
@@ -505,7 +517,7 @@ var I18N = {
     "services.c1p2": "También: automatizaciones para el trabajo repetitivo — seguimiento de clientes, respuesta por texto a llamadas perdidas, informes — además de Perfil de Negocio de Google, páginas locales de SEO, reseñas y reservas en línea.",
     "services.c1l": "Precios de sitios web", "services.c1l2": "Planes de cuidado", "services.c1l3": "Complementos",
     "services.c2h": "Publicidad en redes sociales",
-    "services.c2p": "Campañas de anuncios en Meta y Google, creadas y gestionadas: público objetivo, creativos, alineación con la página de aterrizaje y ajuste mensual con informes en lenguaje sencillo sobre lo que produjo tu inversión. La configuración es detallada: estructura de Business Manager, instalación de Pixel + API de conversiones, creación de público y el primer conjunto creativo.",
+    "services.c2p": "Campañas de anuncios en Meta y Google, creadas y gestionadas: público objetivo, creativos, alineación con la página de aterrizaje y ajuste mensual con informes en lenguaje sencillo sobre lo que produjo su inversión. La configuración es detallada: estructura de Business Manager, instalación de Pixel + API de conversiones, creación de público y el primer conjunto creativo.",
     "services.formula": "Cuando el gasto mensual en anuncios supera unos $5,000, la tarifa mensual es la tarifa del nivel o el 15% del gasto mensual total en anuncios, lo que sea mayor.",
     "services.spend": "Inicial $750/mes · Video $800/mes. Cuando el gasto mensual en anuncios pasa de unos $5,000, la tarifa es la del nivel o el 15% del gasto, lo que sea mayor. Usted paga directamente a Meta o Google: DCS nunca retiene ni recarga su gasto publicitario. Sin garantía de clientes, ingresos ni posiciones, nunca.",
     "services.c3h": "Contenido y video",
@@ -557,11 +569,11 @@ var I18N = {
     "addons.eyebrow": "Complementos de crecimiento y marketing", "addons.h": "Complementos, con precio uno por uno.",
     "addons.lead": "Complementos mensuales que se suman a cualquier plan de cuidado, o funcionan por separado en un sitio que construimos. Precios sencillos, sin contratos largos, cancela con un correo. Los precios de abajo son los precios, junto a cada complemento.",
     "addons.a1h": "Perfil de Negocio de Google",
-    "addons.a1d": "Configuración o limpieza de tu perfil — categorías, fotos, servicios, zona de servicio — luego publicaciones mensuales, preguntas y respuestas y actualizaciones; los datos del perfil se mantienen; las posiciones varían.",
+    "addons.a1d": "Configuración o limpieza de su perfil — categorías, fotos, servicios, zona de servicio — luego publicaciones mensuales, preguntas y respuestas y actualizaciones; los datos del perfil se mantienen; las posiciones varían.",
     "addons.a2h": "Gestión de redes sociales",
-    "addons.a2d": "Contenido creado, programado y publicado por ti, con comentarios y mensajes respondidos en la voz de tu marca. Apruebas antes de que algo salga.",
+    "addons.a2d": "Contenido creado, programado y publicado por usted, con comentarios y mensajes respondidos en la voz de su marca. Usted aprueba antes de que algo salga.",
     "addons.a3h": "Gestión de reseñas",
-    "addons.a3d": "Cada reseña nueva monitoreada en Google y Facebook, con respuestas profesionales redactadas para tu aprobación — además de un flujo constante de nuevas solicitudes de reseñas.",
+    "addons.a3d": "Cada reseña nueva monitoreada en Google y Facebook, con respuestas profesionales redactadas para su aprobación — además de un flujo constante de nuevas solicitudes de reseñas.",
     "addons.a4h": "Páginas de contenido SEO local",
     "addons.a4d": "Páginas de servicio y de zona de servicio construidas para la búsqueda local: texto local real, marcado de esquema, enlaces internos — escritas para las búsquedas “cerca de mí” que los clientes realmente hacen. Las posiciones varían.",
     "addons.a5h": "Marketing por correo",
@@ -569,7 +581,7 @@ var I18N = {
     "addons.a6h": "Analítica e informes",
     "addons.a6d": "Seguimiento de llamadas, seguimiento de formularios y un informe mensual de marketing en lenguaje sencillo: de dónde vinieron los clientes, cuánto costaron y qué hacer después.",
     "addons.a7h": "Reservas en línea",
-    "addons.a7d": "Un sistema de reservas conectado a tu sitio — los clientes eligen un horario, el trabajo llega a tu calendario y los recordatorios salen automáticamente.",
+    "addons.a7d": "Un sistema de reservas conectado a su sitio — los clientes eligen un horario, el trabajo llega a su calendario y los recordatorios salen automáticamente.",
     "addons.a8h": "Actualización de sitio y fotos",
     "addons.a8d": "Menús, listas de precios, ofertas de temporada y fotos nuevas actualizados en una pasada — para que el sitio siempre coincida con lo que el negocio realmente vende.",
     "addons.note": "La publicidad en redes sociales tiene precio en el panel de publicidad de arriba. El gasto en anuncios siempre lo pagas tú directamente a la plataforma.",
@@ -917,17 +929,17 @@ if (typeof document !== "undefined") {
        prices and NEVER summed into the tier price. */
     var EST_ADDON_PRICE = {
       booking: { key: "est.f-booking", price: "$359" },
-      gbp: { key: "est.f-gbp", price: "$300 setup" },
-      email: { key: "est.f-email", price: "$360 setup" },
-      seo: { key: "est.f-seo", price: "from $179/page" },
-      review: { key: "est.f-review", price: "from $119/mo" }
+      gbp: { key: "est.f-gbp", priceKey: "est.px-gbp" },
+      email: { key: "est.f-email", priceKey: "est.px-email" },
+      seo: { key: "est.f-seo", priceKey: "est.px-seo" },
+      review: { key: "est.f-review", priceKey: "est.px-review" }
     };
     var lastTier = "";
     var EST_TIERS = {
       starter: { nameKey: "est.t-starter", price: "$2,500", whyKey: "est.why-starter" },
       growth: { nameKey: "est.t-growth", price: "$4,000", whyKey: "est.why-growth" },
       automation: { nameKey: "est.t-auto", price: "$7,500", whyKey: "est.why-auto" },
-      custom: { nameKey: "est.t-custom", price: "from $7,500", whyKey: "est.why-custom" }
+      custom: { nameKey: "est.t-custom", priceKey: "price.w4", whyKey: "est.why-custom" }
     };
     function updateEstimator() {
       var pagesEl = document.getElementById("est-pages");
@@ -946,7 +958,7 @@ if (typeof document !== "undefined") {
       var tier = estPick(pages, feats, auto);
       var t = EST_TIERS[tier];
       nameEl.textContent = i18nGet(lang, t.nameKey);
-      priceEl.textContent = t.price;
+      priceEl.textContent = t.priceKey ? i18nGet(lang, t.priceKey) : t.price;
       /* elevation: tier reveal — when the tier changes, the result settles in */
       if (tier !== lastTier) {
         lastTier = tier;
@@ -965,7 +977,7 @@ if (typeof document !== "undefined") {
           var parts = [];
           checked.forEach(function (box) {
             var a = EST_ADDON_PRICE[box.value];
-            if (a) parts.push(i18nGet(lang, a.key) + " " + a.price);
+            if (a) parts.push(i18nGet(lang, a.key) + " " + (a.priceKey ? i18nGet(lang, a.priceKey) : a.price));
           });
           addonsEl.textContent = i18nGet(lang, "est.addons-l") + " " + parts.join(" · ");
         }
