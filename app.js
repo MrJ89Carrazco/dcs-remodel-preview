@@ -879,24 +879,15 @@ if (typeof document !== "undefined") {
         fullFilm.load();
         if (wasPlaying) { var p = fullFilm.play(); if (p && p.catch) p.catch(function () {}); }
       }
-      var tileVideo = document.querySelector('[data-sample-id="commercial"] video');
-      if (tileVideo && tileVideo.getAttribute("data-src-en")) {
-        var tileWant = langNow === "es" ? tileVideo.getAttribute("data-src-es") : tileVideo.getAttribute("data-src-en");
-        if (tileVideo.getAttribute("src") !== tileWant) {
-          var tileWasPlaying = !tileVideo.paused;
-          tileVideo.setAttribute("src", tileWant);
-          tileVideo.load();
-          if (tileWasPlaying) { var tp = tileVideo.play(); if (tp && tp.catch) tp.catch(function () {}); }
-        }
-      }
     }
 
     /* ad-samples player — a slot renders ONLY when a real file exists.
-       Seven slots, all landed and verified on disk (Dec 10 swap): Samples A
+       Six slots, all landed and verified on disk (Dec 10 swap): Samples A
        (UGC, EN/ES) and B (faceless, EN/ES) unchanged; Sample C (before-after,
-       EN/ES) now carries real voiceover, 8.36s; the full-menu commercial is
-       ONE slot with TWO language cuts (EN/ES, real voiceover, 46.5s) — the
-       EN/ES toggle swaps its source. Until a file lands, its slot renders
+       EN/ES) now carries real voiceover, 8.36s. The full-menu commercial is
+       NOT a samples tile — it has its own dedicated #full-film slot above
+       (one slot, two language cuts, EN/ES, real voiceover, 46.5s); the EN/ES
+       toggle swaps its source there. Until a file lands, its slot renders
        nothing: no empty tile, no text slot. */
     var AD_SAMPLES = [
       { id: "sample-a-en", kind: "UGC", status: "ready", src: "assets/samples/sample-a-ugc-trades-en.mp4", file: "assets/samples/sample-a-ugc-trades-en.mp4", titleKey: "samples.a-en-h", descKey: "samples.a-en-d", priceKey: "samples.a-en-p" },
@@ -904,8 +895,7 @@ if (typeof document !== "undefined") {
       { id: "sample-b-en", kind: "Faceless", status: "ready", src: "assets/samples/sample-b-faceless-hook-en.mp4", file: "assets/samples/sample-b-faceless-hook-en.mp4", titleKey: "samples.b-en-h", descKey: "samples.b-en-d", priceKey: "samples.b-en-p" },
       { id: "sample-b-es", kind: "Faceless", status: "ready", src: "assets/samples/sample-b-faceless-hook-es.mp4", file: "assets/samples/sample-b-faceless-hook-es.mp4", titleKey: "samples.b-es-h", descKey: "samples.b-es-d", priceKey: "samples.b-es-p" },
       { id: "sample-c-en", kind: "Before-After", status: "ready", src: "assets/samples/sample-c-before-after-en.mp4", file: "assets/samples/sample-c-before-after-en.mp4", titleKey: "samples.c-en-h", descKey: "samples.c-en-d", priceKey: "samples.c-en-p" },
-      { id: "sample-c-es", kind: "Before-After", status: "ready", src: "assets/samples/sample-c-before-after-es.mp4", file: "assets/samples/sample-c-before-after-es.mp4", titleKey: "samples.c-es-h", descKey: "samples.c-es-d", priceKey: "samples.c-es-p" },
-      { id: "commercial", kind: "Commercial", status: "ready", src: "assets/samples/full-menu-commercial-en.mp4", srcEn: "assets/samples/full-menu-commercial-en.mp4", srcEs: "assets/samples/full-menu-commercial-es.mp4", file: "assets/samples/full-menu-commercial-en.mp4", titleKey: "samples.commercial-h", descKey: "samples.commercial-d", priceKey: "samples.commercial-p" }
+      { id: "sample-c-es", kind: "Before-After", status: "ready", src: "assets/samples/sample-c-before-after-es.mp4", file: "assets/samples/sample-c-before-after-es.mp4", titleKey: "samples.c-es-h", descKey: "samples.c-es-d", priceKey: "samples.c-es-p" }
     ];
     function renderAdSamples() {
       var grid = document.querySelector(".sample-grid");
