@@ -46,7 +46,7 @@ a { color: var(--plum-bright); }
 .hero a, .stage-beat a, .samples a, .services a, .how a, .start a, .site-footer a { color: var(--gold-bright); }
 /* inline text links need a 44px hit height (EGM iter-07) — .btn and .footer-nav
    already meet it, so they are excluded; .net-shots image links are already large */
-.hero-proof a, .proof-card p a, .net-card p a, .feed-list p a, .chapter p a, .systems-proof p a, .section-book a:not(.btn), .site-footer p a { display: inline-block; min-height: 44px; padding: 12px 0; }
+.hero-proof a, .proof-card p a, .net-card p a, .feed-list p a, .chapter p a, .systems-proof p a, .section-book a:not(.btn), .site-footer p a, #book-call-pending a { display: inline-block; min-height: 44px; padding: 12px 0; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--gold-bright);
   outline-offset: 3px;
