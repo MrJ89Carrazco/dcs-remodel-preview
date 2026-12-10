@@ -4,6 +4,13 @@
    no scroll hijack, no pinned wait, no pointer-only narrative. */
 "use strict";
 
+/* no-JS fallback: <html> starts as class="no-js" (index.html); JS swaps it so the
+   .no-js rules (e.g. the H1 reveal fallback) stop applying once JS is running.
+   The estimator inputs start disabled in HTML (they need JS to compute a tier);
+   enable them now that JS is running. */
+document.documentElement.classList.replace("no-js", "js");
+document.querySelectorAll("#estimator input").forEach(function (el) { el.disabled = false; });
+
 /* ---------- pure helpers (node-testable) ---------- */
 function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 function lerp(a, b, t) { return a + (b - a) * t; }
@@ -951,6 +958,7 @@ if (typeof document !== "undefined") {
       var pages = parseInt(pagesEl.value, 10);
       if (isNaN(pages) || pages < 1) pages = 1;
       if (pages > 30) pages = 30;
+      pagesEl.value = pages; /* write the clamp back so the field never contradicts the result */
       var checked = document.querySelectorAll("[data-est-add]:checked");
       var feats = checked.length;
       var autoEl = document.querySelector("input[name=\"est-auto\"]:checked");
@@ -970,7 +978,9 @@ if (typeof document !== "undefined") {
         }
       }
       var featsClause = feats > 0 ? i18nGet(lang, "est.feats-and").replace("{n}", String(feats)) : "";
-      whyEl.textContent = i18nGet(lang, t.whyKey).replace("{pages}", String(pages)).replace("{feats}", featsClause);
+      var why = i18nGet(lang, t.whyKey).replace("{pages}", String(pages)).replace("{feats}", featsClause);
+      if (pages === 1) why = why.replace("1 pages", "1 page").replace("1 páginas", "1 página");
+      whyEl.textContent = why;
       if (addonsEl) {
         if (feats === 0) { addonsEl.textContent = ""; }
         else {

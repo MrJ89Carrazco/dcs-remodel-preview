@@ -181,7 +181,7 @@ h3 { font-size: 1.45rem; }
 }
 /* the scroll-hero film fills the 9:16 frame exactly (source is 1080x1920) */
 .film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--plum-deep); }
-.film-noscript { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-noscript { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 /* full-menu commercial: same 9:16 frame, native controls, plays in place */
 .full-commercial { margin: 36px auto 0; max-width: 460px; }
 .full-commercial h3 { margin-bottom: 8px; }

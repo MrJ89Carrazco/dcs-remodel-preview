@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -449,27 +449,28 @@
       <div class="est-grid">
         <div class="est-field">
           <label for="est-pages" data-i18n="est.pages-l">How many pages?</label>
-          <input id="est-pages" type="number" min="1" max="30" value="5" inputmode="numeric">
+          <input id="est-pages" type="number" min="1" max="30" value="5" inputmode="numeric" disabled>
           <p class="small muted" data-i18n="est.pages-h">Count every page a visitor can open — home, services, contact, and each town or service page.</p>
         </div>
         <fieldset class="est-field">
           <p class="est-field-label" data-i18n="est.feat-l">What else does it need?</p>
-          <label><input type="checkbox" value="booking" data-est-add> <span data-i18n="est.f-booking">Online booking</span> <span class="muted">· $359</span></label>
-          <label><input type="checkbox" value="gbp" data-est-add> <span data-i18n="est.f-gbp">Google Business Profile</span> · <span class="muted" data-i18n="est.px-gbp">$300 setup</span></label>
-          <label><input type="checkbox" value="email" data-est-add> <span data-i18n="est.f-email">Email marketing</span> · <span class="muted" data-i18n="est.px-email">$360 setup</span></label>
-          <label><input type="checkbox" value="seo" data-est-add> <span data-i18n="est.f-seo">Local SEO pages</span> · <span class="muted" data-i18n="est.px-seo">from $179/page</span></label>
-          <label><input type="checkbox" value="review" data-est-add> <span data-i18n="est.f-review">Review management</span> · <span class="muted" data-i18n="est.px-review">from $119/mo</span></label>
+          <label><input type="checkbox" value="booking" data-est-add disabled> <span data-i18n="est.f-booking">Online booking</span> <span class="muted">· $359</span></label>
+          <label><input type="checkbox" value="gbp" data-est-add disabled> <span data-i18n="est.f-gbp">Google Business Profile</span> · <span class="muted" data-i18n="est.px-gbp">$300 setup</span></label>
+          <label><input type="checkbox" value="email" data-est-add disabled> <span data-i18n="est.f-email">Email marketing</span> · <span class="muted" data-i18n="est.px-email">$360 setup</span></label>
+          <label><input type="checkbox" value="seo" data-est-add disabled> <span data-i18n="est.f-seo">Local SEO pages</span> · <span class="muted" data-i18n="est.px-seo">from $179/page</span></label>
+          <label><input type="checkbox" value="review" data-est-add disabled> <span data-i18n="est.f-review">Review management</span> · <span class="muted" data-i18n="est.px-review">from $119/mo</span></label>
         </fieldset>
         <fieldset class="est-field">
           <p class="est-field-label" data-i18n="est.auto-l">What should run itself?</p>
-          <label><input type="radio" name="est-auto" value="none" checked> <span data-i18n="est.a-none">Nothing — I answer every call myself</span></label>
-          <label><input type="radio" name="est-auto" value="textback"> <span data-i18n="est.a-textback">Missed-call text-back</span> <span class="muted">· $359</span></label>
-          <label><input type="radio" name="est-auto" value="assistant"> <span data-i18n="est.a-assistant">AI assistant on the site</span> <span class="muted">· $359 / $599 / $959</span></label>
-          <label><input type="radio" name="est-auto" value="phone"> <span data-i18n="est.a-phone">AI Phone Agent</span> <span class="muted">· $719</span></label>
+          <label><input type="radio" name="est-auto" value="none" checked disabled> <span data-i18n="est.a-none">Nothing — I answer every call myself</span></label>
+          <label><input type="radio" name="est-auto" value="textback" disabled> <span data-i18n="est.a-textback">Missed-call text-back</span> <span class="muted">· $359</span></label>
+          <label><input type="radio" name="est-auto" value="assistant" disabled> <span data-i18n="est.a-assistant">AI assistant on the site</span> <span class="muted">· $359 / $599 / $959</span></label>
+          <label><input type="radio" name="est-auto" value="phone" disabled> <span data-i18n="est.a-phone">AI Phone Agent</span> <span class="muted">· $719</span></label>
         </fieldset>
       </div>
       <div class="est-result" id="est-result" aria-live="polite">
         <img class="est-seal" src="assets/brand/crest-header-160.jpg" alt="Digital Consulting Studios — house seal" width="44" height="44">
+        <noscript><p class="small">The estimator needs JavaScript to calculate your tier — see the menu prices below, or call (907) 414-7574.</p></noscript>
         <p class="est-tier"><span data-i18n="est.your-tier">Your tier</span> <strong id="est-tier-name">Starter Site</strong> — <strong id="est-tier-price">$2,500</strong></p>
         <p class="small" id="est-why">5 pages — the Starter Site covers it.</p>
         <p class="small muted" id="est-addons"></p>
