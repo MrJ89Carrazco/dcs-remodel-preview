@@ -919,7 +919,7 @@ if (typeof document !== "undefined") {
       booking: { key: "est.f-booking", price: "$359" },
       gbp: { key: "est.f-gbp", price: "$300 setup" },
       email: { key: "est.f-email", price: "$360 setup" },
-      seo: { key: "est.f-seo", price: "$179/page" },
+      seo: { key: "est.f-seo", price: "from $179/page" },
       review: { key: "est.f-review", price: "from $119/mo" }
     };
     var lastTier = "";

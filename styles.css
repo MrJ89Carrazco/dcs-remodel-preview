@@ -29,7 +29,7 @@
   --hero-scroll: 0;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 html, body { overflow-x: clip; }
 body {
   margin: 0;
@@ -295,6 +295,7 @@ h3 { font-size: 1.45rem; }
   .main-nav { display: none; }
   .header-in { gap: 10px; }
   .tel { display: none; }
+  html { scroll-padding-top: 140px; } /* phone: the two-row sticky header is ~122px; anchor jumps must clear it */
 }
 
 /* ---------- reduced motion: the static equivalent ---------- */
@@ -394,7 +395,9 @@ h3 { font-size: 1.45rem; }
 .est-field { border: 2px solid var(--edge); border-radius: var(--radius); padding: 18px; background: var(--plum-deep); color: var(--mineral); }
 .est-field label { display: block; margin-bottom: 10px; }
 .est-field-label { margin: 0 0 10px; }
-.est-field input[type="number"] { width: 100%; padding: 10px 12px; font-size: 1.1rem; background: var(--plum); color: var(--mineral); border: 1px solid var(--edge); border-radius: 8px; }
+fieldset.est-field label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 4px; }
+fieldset.est-field input[type="checkbox"], fieldset.est-field input[type="radio"] { width: 22px; height: 22px; flex: none; }
+.est-field input[type="number"] { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 1.1rem; background: var(--plum); color: var(--mineral); border: 1px solid var(--edge); border-radius: 8px; }
 .est-result { border: 2px solid var(--gold); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); color: var(--mineral); }
 .est-tier { font-size: 1.25rem; }
 .est-result .btn { margin-top: 6px; }
