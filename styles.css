@@ -342,6 +342,7 @@ h3 { font-size: 1.45rem; }
 .services { background: var(--petrol); color: var(--mineral); }
 .services .eyebrow { color: var(--champagne); }
 .services .muted { color: var(--mineral); }
+.entry .muted { color: var(--silver); }
 .chapter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
 .chapter { border: 2px solid var(--champagne); border-radius: var(--radius); padding: 22px; background: var(--petrol-deep); }
 .chapter .price-list { border-top-color: var(--gold); }
