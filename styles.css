@@ -30,6 +30,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+section, h2, h3 { scroll-margin-top: 100px; } /* anchor/tab landings must clear the sticky header (EGM iter-07) */
 html, body { overflow-x: clip; }
 body {
   margin: 0;
@@ -43,6 +44,9 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--plum-bright); }
 /* dark deck panels keep gold links (hero, commercial, samples, services, how, start, footer) */
 .hero a, .stage-beat a, .samples a, .services a, .how a, .start a, .site-footer a { color: var(--gold-bright); }
+/* inline text links need a 44px hit height (EGM iter-07) — .btn and .footer-nav
+   already meet it, so they are excluded; .net-shots image links are already large */
+.hero-proof a, .proof-card p a, .net-card p a, .feed-list p a, .chapter p a, .systems-proof p a, .section-book a:not(.btn), .site-footer p a { display: inline-block; min-height: 44px; padding: 12px 0; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--gold-bright);
   outline-offset: 3px;
@@ -53,7 +57,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   position: absolute; left: 16px; top: -60px; z-index: 50;
   background: var(--plum-bright); color: var(--mineral); padding: 12px 18px; border-radius: 8px;
 }
-.skip:focus { top: 12px; }
+.skip:focus { top: 84px; } /* below the ~84px desktop sticky header, clear of the lockup (EGM iter-07) */
 h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 12px; }
 h1 { font-size: clamp(2.6rem, 8.5vw, 5rem); letter-spacing: -0.025em; }
 h2 { font-size: clamp(2.05rem, 6vw, 3.25rem); letter-spacing: -0.02em; }
@@ -64,7 +68,7 @@ h3 { font-size: 1.45rem; }
 .hero .muted, .stage-beat .muted, .how .muted, .start .muted { color: var(--silver); }
 .eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--plum-bright); margin: 0 0 14px; letter-spacing: 0.18em;
 }
 .hero .eyebrow, .stage-beat .eyebrow, .how .eyebrow, .start .eyebrow { color: var(--gold); }
@@ -142,7 +146,7 @@ h3 { font-size: 1.45rem; }
 .ov-mark.seal-spin { transform: translateZ(90px) rotate(360deg); }
 .hero-in { position: relative; z-index: 2; transform: translateY(calc(var(--hero-scroll) * -24px)); }
 .hero .sub { max-width: 56ch; font-size: 1.12rem; }
-.scroll-hint { margin-top: 48px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+.scroll-hint { margin-top: 48px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
 
 /* masked slide-up reveals — transform only, zero cross-dissolves */
 .reveal { display: inline-block; overflow: hidden; vertical-align: bottom; }
@@ -210,7 +214,7 @@ h3 { font-size: 1.45rem; }
 .sample-frame-live { border: 2px solid var(--gold); }
 .sample-frame-live::after { background: var(--gold); }
 .sample-title { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
-.sample-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+.sample-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; }
 .sample-pending { font-size: 0.9rem; color: var(--champagne); }
 .sample-body { padding: 18px; }
 .sample-body .btn { margin-top: 6px; }
@@ -296,6 +300,8 @@ h3 { font-size: 1.45rem; }
   .header-in { gap: 10px; }
   .tel { display: none; }
   html { scroll-padding-top: 140px; } /* phone: the two-row sticky header is ~122px; anchor jumps must clear it */
+  section, h2, h3 { scroll-margin-top: 140px; }
+  .skip:focus { top: 140px; } /* below the ~122px phone sticky header (EGM iter-07) */
 }
 
 /* ---------- reduced motion: the static equivalent ---------- */
@@ -316,7 +322,9 @@ h3 { font-size: 1.45rem; }
 .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 32px 0 16px; }
 .proof-card { border: 2px solid var(--plum-bright); border-radius: var(--radius); padding: 22px; background: rgba(192, 192, 200, 0.25); }
 .proof-card p { margin: 0 0 10px; }
-.proof-tag, .net-tag, .systems-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+.proof-tag, .net-tag, .systems-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; }
+.proof-tag, .net-tag { color: var(--plum-bright); } /* gold-on-mineral was 1.98:1; plum-bright is 11.17:1 (EGM iter-07) */
+.systems-tag { color: var(--gold); } /* on plum, ~7.45:1 — unchanged */
 
 /* free teardown */
 .teardown { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
@@ -330,7 +338,7 @@ h3 { font-size: 1.45rem; }
 .ba { padding: 16px; min-height: 220px; }
 .ba.before { background: var(--plum); color: var(--silver); }
 .ba.after { background: var(--petrol); color: var(--mineral); }
-.ba-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.12em; font-size: 0.78rem; text-transform: uppercase; color: var(--champagne); }
+.ba-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.12em; font-size: 0.875rem; text-transform: uppercase; color: var(--champagne); }
 .ba p { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.5; }
 .gallery-body { padding: 18px; }
 .gallery-body .btn { margin-top: 6px; }
@@ -405,7 +413,7 @@ fieldset.est-field input[type="checkbox"], fieldset.est-field input[type="radio"
 /* ---------- proof of life (plan item 8) ---------- */
 .feed-list { list-style: none; margin: 32px 0 0; padding: 0; }
 .feed-list li { border-top: 2px solid var(--edge); padding: 18px 0; }
-.feed-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; letter-spacing: .1em; color: var(--gold); margin: 0 0 6px; }
+.feed-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; letter-spacing: .1em; color: var(--gold); margin: 0 0 6px; }
 .feed-list h3 { margin-bottom: 6px; }
 
 /* ---------- phone additions ---------- */
