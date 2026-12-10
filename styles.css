@@ -343,6 +343,7 @@ h3 { font-size: 1.45rem; }
 .services .eyebrow { color: var(--champagne); }
 .services .muted { color: var(--mineral); }
 .entry .muted { color: var(--silver); }
+.estimator .muted { color: var(--silver); }
 .chapter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
 .chapter { border: 2px solid var(--champagne); border-radius: var(--radius); padding: 22px; background: var(--petrol-deep); }
 .chapter .price-list { border-top-color: var(--gold); }
@@ -392,6 +393,7 @@ h3 { font-size: 1.45rem; }
 .est-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 32px 0; }
 .est-field { border: 2px solid var(--edge); border-radius: var(--radius); padding: 18px; background: var(--plum-deep); color: var(--mineral); }
 .est-field label { display: block; margin-bottom: 10px; }
+.est-field-label { margin: 0 0 10px; }
 .est-field input[type="number"] { width: 100%; padding: 10px 12px; font-size: 1.1rem; background: var(--plum); color: var(--mineral); border: 1px solid var(--edge); border-radius: 8px; }
 .est-result { border: 2px solid var(--gold); border-radius: var(--radius); padding: 22px; background: var(--plum-deep); color: var(--mineral); }
 .est-tier { font-size: 1.25rem; }
@@ -577,6 +579,8 @@ h3 { font-size: 1.45rem; }
 .proof, .feed, .gallery, .network, .video-tiers, .estimator, .menu, .care, .addons, .process, .faq, .how {
   border-top: 1px solid var(--edge-faint);
 }
+/* feed gets a gold seam — the faint silver hairline lets teardown and feed blur into one light run. */
+.feed { border-top: 1px solid var(--gold); }
 
 /* asymmetry: the grids are no longer three equal columns — the lead panel is
    wider and the tail panel narrower, so the rows stop reading as stock. */
