@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Consulting Studios — Websites, Automation, Advertising & Film · Wasilla, Alaska</title>
+<meta name="description" content="Digital Consulting Studios, Wasilla, Alaska: websites, automation, advertising and visual production for Alaska trade and tourism businesses. One price per line. Starter $2,500 · Growth $4,000 · Site + Automation $7,500. English and Spanish.">
+<meta property="og:title" content="Digital Consulting Studios — Wasilla, Alaska">
+<meta property="og:description" content="Websites, automation, advertising and film, built to a royal standard. One price per line.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0614'/%3E%3Cpath d='M10 44 L6 24 L20 33 L32 16 L44 33 L58 24 L54 44 Z' fill='%23d9b45c'/%3E%3Crect x='10' y='47' width='44' height='4' fill='%23c9ccd6'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Consulting Studios","email":"digitalconsultingstudios@gmail.com","telephone":"+1-907-414-7574","address":{"@type":"PostalAddress","addressLocality":"Wasilla","addressRegion":"AK","addressCountry":"US"},"areaServed":["Wasilla","Palmer","Anchorage","Eagle River","Mat-Su Borough","Sitka","Ketchikan","Homer","Kodiak","Bethel"],"openingHours":"Mo-Fr 09:00-18:00","priceRange":"$","description":"Websites, digital presence, advertising and visual production for Alaska trade and tourism businesses. One price per line.","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website — Starter"},"price":"2500","priceCurrency":"USD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website — Growth"},"price":"4000","priceCurrency":"USD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website — Site + Automation"},"price":"7500","priceCurrency":"USD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Homepage Mockup"},"price":"60","priceCurrency":"USD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landing Page"},"price":"355","priceCurrency":"USD"}]}
+</script>
+<style>
+:root{
+  --plum-950:#0c0513; --plum-900:#130826; --plum-850:#180b31; --plum-800:#1f0f3f; --plum-700:#2c1660;
+  --violet:#7a5af8; --violet-soft:rgba(122,90,248,.16);
+  --silver:#c9ccd6; --silver-hi:#eef0f7; --silver-dim:#979db2;
+  --gold:#d9b45c; --gold-hi:#f0d48a; --gold-deep:#a8823a;
+  --ink:#eceaf4; --ink-dim:#b9b4cc;
+  --line:rgba(201,204,214,.16); --line-gold:rgba(217,180,92,.45);
+  --card:rgba(24,11,49,.72); --card-hi:rgba(31,15,63,.85);
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--plum-950);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--plum-950)}
+a{color:var(--silver-hi)}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+/* ambient world */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(1100px 520px at 85% -10%,rgba(122,90,248,.20),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(76,29,149,.20),transparent 60%),
+  radial-gradient(1000px 700px at 50% 115%,rgba(44,22,96,.35),transparent 65%);} 
+main,header,footer{position:relative;z-index:1}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-hi));z-index:60;box-shadow:0 0 12px rgba(217,180,92,.7)}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s var(--ease),border-color .35s,padding .35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(12,5,19,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+.hbar{display:flex;align-items:center;gap:18px;padding:16px 0;transition:padding .35s}
+header.scrolled .hbar{padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mark{width:40px;height:40px;flex:none}
+.brand .bt{line-height:1.15}
+.brand .bt b{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.04em;color:var(--silver-hi);display:block}
+.brand .bt span{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+nav.main{margin-left:auto;display:flex;gap:26px;align-items:center}
+nav.main a{color:var(--silver);text-decoration:none;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;transition:color .25s}
+nav.main a:hover{color:var(--gold-hi)}
+.langtog{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langtog button{background:transparent;border:0;color:var(--silver-dim);font:600 12px var(--sans);letter-spacing:.12em;padding:7px 12px;cursor:pointer;transition:.25s}
+.langtog button.on{background:var(--gold);color:var(--plum-950)}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em;padding:13px 24px;border-radius:2px;transition:transform .25s var(--ease),box-shadow .25s,background .25s;cursor:pointer;border:1px solid transparent}
+.btn-gold{background:linear-gradient(160deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));color:#221503;box-shadow:0 6px 24px rgba(217,180,92,.28)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(217,180,92,.4)}
+.btn-ghost{border-color:var(--line);color:var(--silver-hi);background:rgba(201,204,214,.04)}
+.btn-ghost:hover{border-color:var(--line-gold);color:var(--gold-hi);transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:13.5px}
+.hcta{margin-left:6px}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:150px 0 90px;position:relative}
+.hero .crest{width:min(300px,62vw);margin:0 auto 8px;filter:drop-shadow(0 18px 50px rgba(122,90,248,.35));transform-style:preserve-3d;will-change:transform}
+.eyebrow{text-align:center;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:18px 0 20px}
+h1{font-family:var(--serif);font-weight:600;text-align:center;font-size:clamp(40px,7.2vw,76px);line-height:1.06;letter-spacing:.01em;color:var(--silver-hi);max-width:16em;margin:0 auto}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 60%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{text-align:center;color:var(--ink-dim);max-width:44em;margin:26px auto 0;font-size:clamp(16px,2vw,19px)}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.hero .micro{text-align:center;margin-top:20px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver-dim)}
+.hero .micro b{color:var(--gold);font-weight:600}
+.scrollcue{margin:56px auto 0;width:26px;height:44px;border:1px solid var(--line);border-radius:14px;position:relative;opacity:.85}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(16px);opacity:0}100%{opacity:0}}
+/* sections */
+section{padding:96px 0}
+.kicker{font-size:11.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:38px;height:1px;background:var(--line-gold)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.12;color:var(--silver-hi);margin:16px 0 14px;max-width:20em}
+.lede{color:var(--ink-dim);max-width:46em;font-size:17.5px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* proof band */
+.proofband{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(31,15,63,.5),rgba(19,8,38,.25));padding:64px 0}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.case,.tile,.tier,.hcard,.frow{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px;position:relative;transition:transform .3s var(--ease),border-color .3s,background .3s;overflow:hidden}
+.case::before,.tile::before,.tier::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(217,180,92,.10),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.case:hover,.tile:hover,.tier:hover{transform:translateY(-4px);border-color:var(--line-gold);background:var(--card-hi)}
+.case:hover::before,.tile:hover::before,.tier:hover::before{opacity:1}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-gold);padding:4px 9px;border-radius:999px;margin-bottom:14px}
+.case h3,.tile h3{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--silver-hi);margin-bottom:4px}
+.case .who,.tile .who{color:var(--silver-dim);font-size:13.5px;letter-spacing:.06em;margin-bottom:14px}
+.case p,.tile p{color:var(--ink-dim);font-size:15px}
+.case p b,.tile p b{color:var(--silver);font-weight:600}
+.visit{display:inline-flex;gap:8px;align-items:center;margin-top:18px;color:var(--gold-hi);text-decoration:none;font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line-gold);padding-bottom:2px}
+.visit:hover{color:var(--gold)}
+.honest{margin-top:22px;border-left:2px solid var(--gold);padding:6px 0 6px 18px;color:var(--ink-dim);font-size:15px;max-width:52em}
+.honest b{color:var(--silver-hi)}
+/* film slot */
+.filmstage{margin-top:36px;border:1px solid var(--line);border-radius:8px;background:radial-gradient(900px 420px at 50% -10%,rgba(122,90,248,.22),transparent 60%),linear-gradient(180deg,var(--plum-850),var(--plum-900));padding:52px 26px 40px;text-align:center;position:relative;overflow:hidden}
+.filmstage .emblem{width:min(210px,50vw);margin:0 auto;transition:transform .6s var(--ease),filter .6s}
+.filmstage .beat{max-width:36em;margin:22px auto 0;min-height:96px}
+.filmstage .beat h3{font-family:var(--serif);font-size:26px;color:var(--silver-hi);font-weight:600}
+.filmstage .beat p{color:var(--ink-dim);font-size:15.5px;margin-top:6px}
+.beatdots{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.beatdots i{width:34px;height:3px;background:var(--line);border-radius:2px;transition:.4s}
+.beatdots i.on{background:var(--gold);box-shadow:0 0 10px rgba(217,180,92,.8)}
+.filmlabel{margin-top:20px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--silver-dim)}
+.filmlabel b{color:var(--gold);font-weight:600}
+/* houses */
+.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.hcard .num{font-family:var(--serif);font-size:44px;color:transparent;-webkit-text-stroke:1px var(--line-gold);line-height:1}
+.hcard h3{font-family:var(--serif);font-size:24px;color:var(--silver-hi);font-weight:600;margin:12px 0 8px}
+.hcard p{color:var(--ink-dim);font-size:15px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.tier .price{font-family:var(--serif);font-size:36px;color:var(--gold-hi);margin:8px 0 2px}
+.tier .per{color:var(--silver-dim);font-size:13px;letter-spacing:.08em}
+.tier h3{font-family:var(--serif);font-size:21px;color:var(--silver-hi);font-weight:600}
+.tier ul{list-style:none;margin:14px 0 18px}
+.tier li{color:var(--ink-dim);font-size:14.5px;padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed rgba(201,204,214,.08)}
+.tier li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:9px;top:10px}
+.tier.flag{border-color:var(--line-gold);background:linear-gradient(180deg,rgba(217,180,92,.07),var(--card))}
+.tier .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.menutable{width:100%;border-collapse:collapse;margin-top:22px}
+.menutable th,.menutable td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.menutable th{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--silver-dim);font-weight:600}
+.menutable td.p{font-family:var(--serif);color:var(--gold-hi);font-size:17px;white-space:nowrap}
+.menutable td.d{color:var(--ink-dim);font-size:14px}
+.note{color:var(--silver-dim);font-size:13.5px;margin-top:14px;max-width:56em}
+.subhead{font-family:var(--serif);font-size:26px;color:var(--silver-hi);font-weight:600;margin:52px 0 4px}
+/* examples grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.tile .frame{aspect-ratio:9/16;max-height:300px;width:100%;border:1px solid var(--line);border-radius:4px;background:radial-gradient(300px 200px at 50% 0%,rgba(122,90,248,.25),transparent 70%),var(--plum-900);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin-bottom:16px;color:var(--silver-dim)}
+.tile .frame.wide{aspect-ratio:16/10;max-height:none}
+.play{width:54px;height:54px;border-radius:50%;border:1px solid var(--line-gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:19px;background:rgba(217,180,92,.07);cursor:pointer;transition:.25s}
+.play:hover{background:rgba(217,180,92,.18);transform:scale(1.06)}
+.slotnote{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.ba div{padding:14px;font-size:13.5px;color:var(--ink-dim)}
+.ba .b{background:rgba(12,5,19,.65)}
+.ba .a{background:rgba(217,180,92,.08);color:var(--silver)}
+.ba b{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:6px}
+.ba .b b{color:var(--silver-dim)} .ba .a b{color:var(--gold)}
+.price-line{display:flex;align-items:baseline;gap:10px;margin:10px 0 14px}
+.price-line .p{font-family:var(--serif);font-size:24px;color:var(--gold-hi)}
+.price-line .n{color:var(--silver);font-weight:600}
+/* estimator */
+.est{border:1px solid var(--line-gold);border-radius:8px;background:linear-gradient(180deg,rgba(217,180,92,.05),var(--card));padding:34px;margin-top:34px;display:grid;grid-template-columns:1.25fr .9fr;gap:34px}
+.est fieldset{border:0;margin-bottom:22px}
+.est legend,.est .flabel{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--line);background:rgba(201,204,214,.03);color:var(--silver);padding:9px 15px;border-radius:999px;font-size:14px;cursor:pointer;transition:.22s;font-family:var(--sans)}
+.chip:hover{border-color:var(--line-gold)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#221503;font-weight:600}
+.estout{background:rgba(12,5,19,.6);border:1px solid var(--line);border-radius:6px;padding:24px;align-self:start;position:sticky;top:96px}
+.estout .t{font-family:var(--serif);font-size:24px;color:var(--silver-hi)}
+.estout .big{font-family:var(--serif);font-size:44px;color:var(--gold-hi);line-height:1.1;margin:8px 0 2px}
+.estout .mo{color:var(--silver-dim);font-size:14px;min-height:20px}
+.estout .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* feed */
+.feed{margin-top:30px;border-top:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:130px 1fr;gap:20px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 4px}
+.frow .d{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.frow p{color:var(--ink-dim);font-size:15.5px}.frow p b{color:var(--silver-hi)}
+/* faq */
+.faq{margin-top:30px;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:0 22px;transition:border-color .3s}
+details[open ]{border-color:var(--line-gold)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-family:var(--serif);font-size:19px;color:var(--silver-hi);display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:22px;font-family:var(--sans)}
+details[open ] summary::after{content:"–"}
+details p{color:var(--ink-dim);font-size:15.5px;padding:0 0 20px;max-width:52em}
+/* towns */
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.town{border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--silver);text-decoration:none;font-size:14.5px;transition:.25s;background:rgba(201,204,214,.03)}
+.town:hover{border-color:var(--line-gold);color:var(--gold-hi);transform:translateY(-2px)}
+.town.ws{border-style:dashed}
+/* booking */
+.book{border:1px solid var(--line-gold);border-radius:8px;background:radial-gradient(800px 300px at 50% -20%,rgba(122,90,248,.25),transparent 60%),var(--card);padding:40px;margin-top:34px}
+.bookgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px}
+.direct{display:grid;gap:12px;margin-top:20px}
+.direct a{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:6px;padding:16px 18px;text-decoration:none;color:var(--silver-hi);transition:.25s;background:rgba(12,5,19,.45)}
+.direct a:hover{border-color:var(--line-gold);transform:translateY(-2px)}
+.direct a span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.direct a b{font-family:var(--serif);font-size:19px;font-weight:600}
+form .frow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver-dim);margin:14px 0 6px}
+input,select,textarea{width:100%;background:rgba(12,5,19,.65);border:1px solid var(--line);border-radius:4px;color:var(--ink);font:15px var(--sans);padding:12px 14px;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+/* facts */
+.facts{border-top:1px solid var(--line);padding:64px 0}
+.facts .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:22px}
+.facts h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.facts li,.facts p{color:var(--ink-dim);font-size:14.5px;list-style:none;padding:3px 0}
+/* footer */
+footer{border-top:1px solid var(--line);background:rgba(12,5,19,.7);padding:56px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer h5{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+footer p,footer a{color:var(--ink-dim);font-size:14.5px;text-decoration:none}
+footer a:hover{color:var(--gold-hi)}
+.colophon{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--silver-dim);font-size:13px}
+@media (max-width:960px){
+  .cases,.houses,.tiers,.grid,.facts .cols,.fgrid{grid-template-columns:1fr 1fr}
+  .est,.bookgrid{grid-template-columns:1fr}
+  .estout{position:static}
+  nav.main a{display:none}
+  nav.main a.keep{display:block}
+}
+@media (max-width:620px){
+  .cases,.houses,.tiers,.grid,.facts .cols,.fgrid,form .frow2{grid-template-columns:1fr}
+  section{padding:68px 0}
+  .hero{padding-top:120px}
+  .frow{grid-template-columns:1fr;gap:4px}
+  .hcta{display:none}
+  .book,.est{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="aurora"></div>
+<div id="progress"></div>
+
+<header id="hdr">
+  <div class="wrap hbar">
+    <a class="brand" href="#top" aria-label="Digital Consulting Studios">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 L4 20 L19 30 L32 13 L45 30 L60 20 L56 42 Z" fill="none" stroke="#d9b45c" stroke-width="2.4"/><path d="M32 30 L38 35 L32 41 L26 35 Z" fill="#c9ccd6"/><rect x="10" y="46" width="44" height="3.4" fill="#c9ccd6"/><rect x="17" y="52" width="30" height="3" fill="#d9b45c"/></svg>
+      <span class="bt"><b>Digital Consulting Studios</b><span data-en="Wasilla · Alaska" data-es="Wasilla · Alaska">Wasilla · Alaska</span></span>
+    </a>
+    <nav class="main">
+      <a href="#work" data-en="Work" data-es="Trabajos">Work</a>
+      <a href="#houses" data-en="Services" data-es="Servicios">Services</a>
+      <a href="#estimator" data-en="Estimator" data-es="Cotizador">Estimator</a>
+      <a href="#faq" data-en="FAQ" data-es="Preguntas">FAQ</a>
+      <a class="keep" href="tel:+19074147574">(907) 414-7574</a>
+      <span class="langtog" role="group" aria-label="Language">
+        <button id="btnEN" class="on" type="button">EN</button>
+        <button id="btnES" type="button">ES</button>
+      </span>
+      <a class="btn btn-gold btn-sm hcta" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="crest" id="crest" aria-hidden="true">
+      <svg viewBox="0 0 200 172">
+        <defs>
+          <linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0d48a"/><stop offset=".55" stop-color="#d9b45c"/><stop offset="1" stop-color="#a8823a"/>
+          </linearGradient>
+          <linearGradient id="silg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eef0f7"/><stop offset="1" stop-color="#979db2"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 96 L18 38 L60 68 L100 22 L140 68 L182 38 L168 96 Z" fill="url(#goldg)" stroke="#eef0f7" stroke-width="1.6"/>
+        <circle cx="18" cy="34" r="5.5" fill="url(#silg)"/><circle cx="100" cy="17" r="6.5" fill="url(#silg)"/><circle cx="182" cy="34" r="5.5" fill="url(#silg)"/>
+        <path d="M100 66 L117 76 L117 97 L100 107 L83 97 L83 76 Z" fill="#180b31" stroke="url(#silg)" stroke-width="1.8"/>
+        <path d="M83 76 L100 86 L117 76 M100 86 L100 107" fill="none" stroke="#d9b45c" stroke-width="1.6"/>
+        <path d="M100 40 L103.5 52 L116 52 L106 59.5 L109.5 72 L100 64.5 L90.5 72 L94 59.5 L84 52 L96.5 52 Z" fill="url(#silg)" opacity=".92"/>
+        <rect x="42" y="118" width="116" height="7" fill="url(#silg)"/>
+        <rect x="56" y="131" width="88" height="7" fill="url(#goldg)"/>
+        <rect x="70" y="144" width="60" height="7" fill="url(#silg)" opacity=".75"/>
+        <rect x="84" y="157" width="32" height="5" fill="url(#goldg)" opacity=".8"/>
+      </svg>
+    </div>
+    <p class="eyebrow" data-en="Digital Consulting Studios · Wasilla, Alaska" data-es="Digital Consulting Studios · Wasilla, Alaska">Digital Consulting Studios · Wasilla, Alaska</p>
+    <h1><span data-en="Websites built to a" data-es="Sitios web construidos con">Websites built to a</span> <em data-en="royal standard." data-es="estándar real.">royal standard.</em></h1>
+    <p class="sub" data-en="One studio for your website, automation, advertising and film — built for Alaska's trade and tourism businesses, with every price on the table and proof you can open and judge yourself." data-es="Un solo estudio para su sitio web, automatización, publicidad y video — creado para negocios de oficios y turismo de Alaska, con cada precio a la vista y pruebas que usted puede abrir y juzgar.">One studio for your website, automation, advertising and film — built for Alaska's trade and tourism businesses, with every price on the table and proof you can open and judge yourself.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a>
+      <a class="btn btn-ghost" href="tel:+19074147574" data-en="Book a call · (907) 414-7574" data-es="Agende una llamada · (907) 414-7574">Book a call · (907) 414-7574</a>
+    </div>
+    <p class="micro"><b data-en="One price per line" data-es="Un precio por línea">One price per line</b> · <span data-en="English & Spanish" data-es="Inglés y español">English &amp; Spanish</span> · <span data-en="You own everything" data-es="Usted es dueño de todo">You own everything</span></p>
+    <div class="scrollcue" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ PROOF BAND ============ -->
+<section class="proofband" id="work" style="padding-top:64px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="Proof, first" data-es="La prueba, primero">Proof, first</p>
+    <h2 class="rv" data-en="Built, shipped, live. Open them and judge." data-es="Construido, entregado, en vivo. Ábralos y juzgue.">Built, shipped, live. Open them and judge.</h2>
+    <p class="lede rv" data-en="No claims we cannot show you. Every case below is a real build with a live link — the problem it solved, and what was built." data-es="Nada que no podamos mostrarle. Cada caso es un trabajo real con enlace en vivo: el problema que resolvió y lo que se construyó.">No claims we cannot show you. Every case below is a real build with a live link — the problem it solved, and what was built.</p>
+    <div class="cases">
+      <article class="case rv">
+        <span class="tag" data-en="Client build · Live" data-es="Trabajo de cliente · En vivo">Client build · Live</span>
+        <h3>A Five Drywall</h3>
+        <p class="who" data-en="Drywall contractor · Wasilla & Anchorage" data-es="Contratista de drywall · Wasilla y Anchorage">Drywall contractor · Wasilla &amp; Anchorage</p>
+        <p><b data-en="Problem:" data-es="Problema:">Problem:</b> <span data-en="an established crew with no web presence — every lead came by word of mouth, and nothing showed up in search." data-es="un equipo establecido sin presencia web: cada cliente llegaba por recomendación y nada aparecía en las búsquedas.">an established crew with no web presence — every lead came by word of mouth, and nothing showed up in search.</span></p>
+        <p style="margin-top:8px"><b data-en="Built:" data-es="Construido:">Built:</b> <span data-en="full marketing site with services, project gallery and FAQ, click-to-call in the header, a free-estimate banner, and a complete English/Spanish translation for the valley's bilingual customer base." data-es="sitio completo de marketing con servicios, galería de proyectos y preguntas frecuentes, llamada con un toque en el encabezado, banner de cotización gratuita y traducción completa inglés/español para la clientela bilingüe del valle.">full marketing site with services, project gallery and FAQ, click-to-call in the header, a free-estimate banner, and a complete English/Spanish translation for the valley's bilingual customer base.</span></p>
+        <a class="visit" href="https://afivedrywall.com" target="_blank" rel="noopener"><span data-en="Visit the live site" data-es="Visite el sitio en vivo">Visit the live site</span> →</a>
+      </article>
+      <article class="case rv">
+        <span class="tag" data-en="Client build · Live" data-es="Trabajo de cliente · En vivo">Client build · Live</span>
+        <h3>Denali Quality Homes</h3>
+        <p class="who" data-en="Home builder · Mat-Su, Alaska" data-es="Constructor de casas · Mat-Su, Alaska">Home builder · Mat-Su, Alaska</p>
+        <p><b data-en="Problem:" data-es="Problema:">Problem:</b> <span data-en="a builder whose finished homes deserved a showcase equal to the work — photos, film and a name buyers could find." data-es="un constructor cuyas casas terminadas merecían una vitrina a la altura del trabajo: fotos, video y un nombre que los compradores pudieran encontrar.">a builder whose finished homes deserved a showcase equal to the work — photos, film and a name buyers could find.</span></p>
+        <p style="margin-top:8px"><b data-en="Built:" data-es="Construido:">Built:</b> <span data-en="a builder's site with a build film on the homepage, a ten-photo gallery of real houses, the builder's own section, and tap-to-call throughout." data-es="un sitio para el constructor con un video de obra en la portada, una galería de diez fotos de casas reales, la sección del propio constructor y llamada con un toque en todo el sitio.">a builder's site with a build film on the homepage, a ten-photo gallery of real houses, the builder's own section, and tap-to-call throughout.</span></p>
+        <a class="visit" href="https://denaliqualityhomes.com" target="_blank" rel="noopener"><span data-en="Visit the live site" data-es="Visite el sitio en vivo">Visit the live site</span> →</a>
+      </article>
+      <article class="case rv">
+        <span class="tag" data-en="Client build · Live" data-es="Trabajo de cliente · En vivo">Client build · Live</span>
+        <h3>Beauty Luxe AK</h3>
+        <p class="who" data-en="Lash & wax studio · Wasilla" data-es="Estudio de pestañas y depilación · Wasilla">Lash &amp; wax studio · Wasilla</p>
+        <p><b data-en="Problem:" data-es="Problema:">Problem:</b> <span data-en="a licensed lash and wax artist with no website — her work was hard to find for anyone searching." data-es="una artista licenciada de pestañas y depilación sin sitio web: su trabajo era difícil de encontrar para quien buscaba.">a licensed lash and wax artist with no website — her work was hard to find for anyone searching.</span></p>
+        <p style="margin-top:8px"><b data-en="Built:" data-es="Construido:">Built:</b> <span data-en="a studio site with an animated service menu, before-and-after gallery, and Book Now buttons wired straight into her existing GlossGenius booking — no workflow change for her." data-es="un sitio de estudio con menú de servicios animado, galería de antes y después, y botones de reserva conectados directamente a su sistema GlossGenius de siempre, sin cambiar su forma de trabajar.">a studio site with an animated service menu, before-and-after gallery, and Book Now buttons wired straight into her existing GlossGenius booking — no workflow change for her.</span></p>
+        <a class="visit" href="https://beautyluxeak.com" target="_blank" rel="noopener"><span data-en="Visit the live site" data-es="Visite el sitio en vivo">Visit the live site</span> →</a>
+      </article>
+    </div>
+    <p class="honest rv"><b data-en="Honest labels, on purpose." data-es="Etiquetas honestas, a propósito.">Honest labels, on purpose.</b> <span data-en="Named testimonials are sourced from owners and shown only with the owner's approval — none is shown until then. Google reviews: none yet. Our review engine is armed and the first asks go out on delivered work. Until reviews exist, the live builds above carry the proof." data-es="Los testimonios con nombre se obtienen de los dueños y se muestran solo con su aprobación; ninguno se muestra hasta entonces. Reseñas de Google: ninguna todavía. Nuestro motor de reseñas está activo y las primeras solicitudes salen con el trabajo entregado. Mientras tanto, la prueba la llevan los sitios en vivo de arriba.">Named testimonials are sourced from owners and shown only with the owner's approval — none is shown until then. Google reviews: none yet. Our review engine is armed and the first asks go out on delivered work. Until reviews exist, the live builds above carry the proof.</span></p>
+  </div>
+</section>
+
+<!-- ============ FILM SLOT ============ -->
+<section id="film">
+  <div class="wrap">
+    <p class="kicker rv" data-en="The commercial" data-es="El comercial">The commercial</p>
+    <h2 class="rv" data-en="The film is the page." data-es="El video es la página.">The film is the page.</h2>
+    <p class="lede rv" data-en="Our scroll-driven commercial plays as you move through this site — three beats: the website, the film, the presence. What stands here today is the motion study; the finished commercial takes this exact slot." data-es="Nuestro comercial se reproduce al avanzar por este sitio, en tres actos: el sitio web, el video, la presencia. Lo que ve hoy es el estudio de movimiento; el comercial terminado ocupará este mismo espacio.">Our scroll-driven commercial plays as you move through this site — three beats: the website, the film, the presence. What stands here today is the motion study; the finished commercial takes this exact slot.</p>
+    <div class="filmstage rv" id="filmstage">
+      <svg class="emblem" id="filmEmblem" viewBox="0 0 200 172" aria-hidden="true">
+        <path d="M32 96 L18 38 L60 68 L100 22 L140 68 L182 38 L168 96 Z" fill="url(#goldg)" stroke="#eef0f7" stroke-width="1.6"/>
+        <circle cx="18" cy="34" r="5.5" fill="url(#silg)"/><circle cx="100" cy="17" r="6.5" fill="url(#silg)"/><circle cx="182" cy="34" r="5.5" fill="url(#silg)"/>
+        <path d="M100 66 L117 76 L117 97 L100 107 L83 97 L83 76 Z" fill="#180b31" stroke="url(#silg)" stroke-width="1.8"/>
+        <path d="M83 76 L100 86 L117 76 M100 86 L100 107" fill="none" stroke="#d9b45c" stroke-width="1.6"/>
+        <rect x="42" y="118" width="116" height="7" fill="url(#silg)"/>
+        <rect x="56" y="131" width="88" height="7" fill="url(#goldg)"/>
+        <rect x="70" y="144" width="60" height="7" fill="url(#silg)" opacity=".75"/>
+      </svg>
+      <div class="beat">
+        <h3 id="beatTitle">Beat 1 — The Website</h3>
+        <p id="beatText">A homepage that says what you do, shows what it costs, and puts the phone number one tap away.</p>
+      </div>
+      <div class="beatdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="filmlabel"><b data-en="Motion study" data-es="Estudio de movimiento">Motion study</b> · <span data-en="the DCS commercial film lands in this slot, scored with our own branded jingle" data-es="el comercial de DCS ocupará este espacio, con nuestro propio jingle de marca">the DCS commercial film lands in this slot, scored with our own branded jingle</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOUSES / SERVICES ============ -->
+<section id="houses" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="What we do" data-es="Lo que hacemos">What we do</p>
+    <h2 class="rv" data-en="Three houses. One studio. Every price on the table." data-es="Tres casas. Un estudio. Cada precio a la vista.">Three houses. One studio. Every price on the table.</h2>
+    <p class="lede rv" data-en="Every service is scoped and priced on its own line. Fixed price agreed up front — 50% to begin, 50% on delivery — and you own everything at launch." data-es="Cada servicio tiene su propio alcance y precio. Precio fijo acordado por adelantado — 50% al inicio, 50% a la entrega — y usted es dueño de todo al lanzar.">Every service is scoped and priced on its own line. Fixed price agreed up front — 50% to begin, 50% on delivery — and you own everything at launch.</p>
+
+    <div class="houses">
+      <article class="hcard rv"><p class="num">01</p><h3 data-en="Websites & Presence" data-es="Sitios web y presencia">Websites &amp; Presence</h3><p data-en="Fast, phone-first sites, service-area pages, Google Business Profile, and advertising that turns a search into a phone call." data-es="Sitios rápidos pensados para el teléfono, páginas por zona de servicio, perfil de Google Business y publicidad que convierte una búsqueda en una llamada.">Fast, phone-first sites, service-area pages, Google Business Profile, and advertising that turns a search into a phone call.</p></article>
+      <article class="hcard rv"><p class="num">02</p><h3 data-en="Automation & Systems" data-es="Automatización y sistemas">Automation &amp; Systems</h3><p data-en="The repetitive work, handled: missed-call text-back, AI assistants and phone agents, lead follow-up, invoice processing, review requests." data-es="El trabajo repetitivo, resuelto: respuesta automática a llamadas perdidas, asistentes de IA y agentes telefónicos, seguimiento de clientes, procesamiento de facturas y solicitudes de reseñas.">The repetitive work, handled: missed-call text-back, AI assistants and phone agents, lead follow-up, invoice processing, review requests.</p></article>
+      <article class="hcard rv"><p class="num">03</p><h3 data-en="Content & Video" data-es="Contenido y video">Content &amp; Video</h3><p data-en="Vertical UGC-style ads, faceless product videos, monthly content, design and a branded jingle — production that makes the phone ring." data-es="Anuncios verticales estilo UGC, videos de producto sin rostro, contenido mensual, diseño y un jingle de marca: producción que hace sonar el teléfono.">Vertical UGC-style ads, faceless product videos, monthly content, design and a branded jingle — production that makes the phone ring.</p></article>
+    </div>
+
+    <h3 class="subhead rv" data-en="House 01 — Websites" data-es="Casa 01 — Sitios web">House 01 — Websites</h3>
+    <div class="tiers">
+      <article class="tier rv">
+        <h3 data-en="Starter" data-es="Inicial">Starter</h3>
+        <p class="price">$2,500</p><p class="per" data-en="one time" data-es="pago único">one time</p>
+        <ul>
+          <li data-en="Custom site, up to 5 pages, phone-first" data-es="Sitio a medida, hasta 5 páginas, pensado para el teléfono">Custom site, up to 5 pages, phone-first</li>
+          <li data-en="Click-to-call and quote form" data-es="Llamada con un toque y formulario de cotización">Click-to-call and quote form</li>
+          <li data-en="Local search structure and schema" data-es="Estructura de búsqueda local y datos estructurados">Local search structure and schema</li>
+          <li data-en="Google Business Profile setup" data-es="Configuración del perfil de Google Business">Google Business Profile setup</li>
+        </ul>
+        <div class="row"><a class="btn btn-gold btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a><a class="btn btn-ghost btn-sm" href="tel:+19074147574" data-en="Book a call" data-es="Agende una llamada">Book a call</a></div>
+      </article>
+      <article class="tier rv">
+        <h3 data-en="Growth" data-es="Crecimiento">Growth</h3>
+        <p class="price">$4,000</p><p class="per" data-en="one time" data-es="pago único">one time</p>
+        <ul>
+          <li data-en="Everything in Starter, up to 12 pages" data-es="Todo lo del Inicial, hasta 12 páginas">Everything in Starter, up to 12 pages</li>
+          <li data-en="Service-area (town) pages" data-es="Páginas por zona de servicio (pueblos)">Service-area (town) pages</li>
+          <li data-en="Gallery, reviews wiring, booking link" data-es="Galería, conexión de reseñas y enlace de reservas">Gallery, reviews wiring, booking link</li>
+          <li data-en="English / Spanish parity" data-es="Paridad inglés / español">English / Spanish parity</li>
+        </ul>
+        <div class="row"><a class="btn btn-gold btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a><a class="btn btn-ghost btn-sm" href="tel:+19074147574" data-en="Book a call" data-es="Agende una llamada">Book a call</a></div>
+      </article>
+      <article class="tier flag rv">
+        <span class="tag" data-en="Flagship" data-es="Insignia">Flagship</span>
+        <h3 data-en="Site + Automation" data-es="Sitio + Automatización">Site + Automation</h3>
+        <p class="price">$7,500</p><p class="per" data-en="one time · composed of named parts" data-es="pago único · compuesto de partes con nombre">one time · composed of named parts</p>
+        <ul>
+          <li data-en="Cinematic design system — custom type, motion and film" data-es="Sistema de diseño cinematográfico: tipografía, movimiento y video a medida">Cinematic design system — custom type, motion and film</li>
+          <li data-en="Everything in Growth, full build" data-es="Todo lo del Crecimiento, construcción completa">Everything in Growth, full build</li>
+          <li data-en="Automation installed: text-back, follow-up, review engine" data-es="Automatización instalada: respuesta por texto, seguimiento y motor de reseñas">Automation installed: text-back, follow-up, review engine</li>
+          <li data-en="Bilingual parity and local search depth" data-es="Paridad bilingüe y profundidad de búsqueda local">Bilingual parity and local search depth</li>
+        </ul>
+        <div class="row"><a class="btn btn-gold btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a><a class="btn btn-ghost btn-sm" href="tel:+19074147574" data-en="Book a call" data-es="Agende una llamada">Book a call</a></div>
+      </article>
+    </div>
+    <table class="menutable rv">
+      <tr><th data-en="Entry & more" data-es="Entrada y más">Entry &amp; more</th><th data-en="What it is" data-es="Qué es">What it is</th><th data-en="Price" data-es="Precio">Price</th></tr>
+      <tr><td data-en="Homepage Mockup" data-es="Maqueta de portada">Homepage Mockup</td><td class="d" data-en="Design files of your new homepage — not a built website. One revision round included. Not a credit toward a build." data-es="Archivos de diseño de su nueva portada; no es un sitio construido. Una ronda de revisión incluida. No es crédito hacia una construcción.">Design files of your new homepage — not a built website. One revision round included. Not a credit toward a build.</td><td class="p">$60</td></tr>
+      <tr><td data-en="Landing Page" data-es="Página de destino">Landing Page</td><td class="d" data-en="One page built to convert a campaign. Standard $595 · Premium $955." data-es="Una página creada para convertir una campaña. Estándar $595 · Premium $955.">One page built to convert a campaign. Standard $595 · Premium $955.</td><td class="p">$355</td></tr>
+      <tr><td data-en="Custom Website" data-es="Sitio web a medida">Custom Website</td><td class="d" data-en="Scope beyond the tiers — quoted in writing before work starts." data-es="Alcance más allá de los niveles; se cotiza por escrito antes de comenzar.">Scope beyond the tiers — quoted in writing before work starts.</td><td class="p" data-en="from $7,500" data-es="desde $7,500">from $7,500</td></tr>
+      <tr><td data-en="Care plans" data-es="Planes de cuidado">Care plans</td><td class="d" data-en="Hosting, security, edits and monitoring. Every project includes 30 days free; paid Care starts only if you opt in. One email cancels. Care $179 · Growth $479 · Systems $1,079." data-es="Alojamiento, seguridad, ediciones y monitoreo. Cada proyecto incluye 30 días gratis; el cuidado pagado empieza solo si usted lo elige. Un correo cancela. Cuidado $179 · Crecimiento $479 · Sistemas $1,079.">Hosting, security, edits and monitoring. Every project includes 30 days free; paid Care starts only if you opt in. One email cancels. Care $179 · Growth $479 · Systems $1,079.</td><td class="p">$179–$1,079<span data-en="/mo" data-es="/mes">/mo</span></td></tr>
+      <tr><td data-en="Ads setup" data-es="Configuración de anuncios">Ads setup</td><td class="d" data-en="Business Manager structure, Pixel + Conversions API, audience build, first creative set." data-es="Estructura de Business Manager, Pixel + API de conversiones, audiencias y primer set creativo.">Business Manager structure, Pixel + Conversions API, audience build, first creative set.</td><td class="p">$500</td></tr>
+      <tr><td data-en="Ads management" data-es="Gestión de anuncios">Ads management</td><td class="d" data-en="Starter $750/mo · Video $800/mo. Once monthly ad spend passes about $5,000, the fee is the tier rate or 15% of spend, whichever is greater. You pay Meta or Google directly — DCS never holds or marks up your ad spend. No guaranteed leads, revenue or placement — ever." data-es="Inicial $750/mes · Video $800/mes. Cuando el gasto mensual en anuncios pasa de unos $5,000, la tarifa es la del nivel o el 15% del gasto, lo que sea mayor. Usted paga directamente a Meta o Google: DCS nunca retiene ni recarga su gasto publicitario. Sin garantía de clientes, ingresos ni posiciones, nunca.">Starter $750/mo · Video $800/mo. Once monthly ad spend passes about $5,000, the fee is the tier rate or 15% of spend, whichever is greater. You pay Meta or Google directly — DCS never holds or marks up your ad spend. No guaranteed leads, revenue or placement — ever.</td><td class="p">$750<span data-en="/mo" data-es="/mes">/mo</span></td></tr>
+    </table>
+
+    <h3 class="subhead rv" data-en="House 02 — Automation & Systems" data-es="Casa 02 — Automatización y sistemas">House 02 — Automation &amp; Systems</h3>
+    <table class="menutable rv">
+      <tr><th data-en="System" data-es="Sistema">System</th><th data-en="What it does" data-es="Qué hace">What it does</th><th data-en="Price" data-es="Precio">Price</th></tr>
+      <tr><td data-en="Missed-Call Text-Back" data-es="Respuesta a llamadas perdidas">Missed-Call Text-Back</td><td class="d" data-en="A missed call gets an automatic text in seconds, so the job does not go to the next name on the list. Demos in seconds; the obvious pain, fixed." data-es="Una llamada perdida recibe un texto automático en segundos, para que el trabajo no pase al siguiente nombre de la lista. Se demuestra en segundos; el dolor evidente, resuelto.">A missed call gets an automatic text in seconds, so the job does not go to the next name on the list. Demos in seconds; the obvious pain, fixed.</td><td class="p">$359</td></tr>
+      <tr><td data-en="AI Assistants" data-es="Asistentes de IA">AI Assistants</td><td class="d" data-en="Booking assistant $359 · Chat assistant $599 · Bundle $959 — installed on your site and number, trained on your business." data-es="Asistente de reservas $359 · Asistente de chat $599 · Paquete $959: instalados en su sitio y su número, entrenados en su negocio.">Booking assistant $359 · Chat assistant $599 · Bundle $959 — installed on your site and number, trained on your business.</td><td class="p">$359–$959</td></tr>
+      <tr><td data-en="AI Phone Agent" data-es="Agente telefónico de IA">AI Phone Agent</td><td class="d" data-en="After-hours and overflow call answering on your own number, in your business's voice and facts." data-es="Atención de llamadas fuera de horario y en desborde en su propio número, con la voz y los datos de su negocio.">After-hours and overflow call answering on your own number, in your business's voice and facts.</td><td class="p">$719</td></tr>
+      <tr><td data-en="Invoice Processing" data-es="Procesamiento de facturas">Invoice Processing</td><td class="d" data-en="Setup $600, then from $200/mo: intake by email, upload or scan; extraction, validation, and a human-review queue. You approve every payment — DCS never pays your bills and never holds your funds." data-es="Configuración $600 y desde $200/mes: recepción por correo, carga o escaneo; extracción, validación y una fila de revisión humana. Usted aprueba cada pago: DCS nunca paga sus cuentas ni retiene sus fondos.">Setup $600, then from $200/mo: intake by email, upload or scan; extraction, validation, and a human-review queue. You approve every payment — DCS never pays your bills and never holds your funds.</td><td class="p">$600 <span data-en="+ from $200/mo" data-es="+ desde $200/mes">+ from $200/mo</span></td></tr>
+    </table>
+
+    <h3 class="subhead rv" data-en="House 03 — Content & Video" data-es="Casa 03 — Contenido y video">House 03 — Content &amp; Video</h3>
+    <table class="menutable rv">
+      <tr><th data-en="Production" data-es="Producción">Production</th><th data-en="What it is" data-es="Qué es">What it is</th><th data-en="Price" data-es="Precio">Price</th></tr>
+      <tr><td data-en="UGC Video" data-es="Video UGC">UGC Video</td><td class="d" data-en="Vertical 9:16, real-person style. Basic $150 (≤30s) · Standard $250 (≤60s) · Premium $375. Every tier includes organic use + 90 days of paid use. Rights: 12-month +40% · perpetual +125% · whitelisting +30%/mo. Bundles: 3-pack −10% · 5-pack −15%." data-es="Vertical 9:16, estilo persona real. Básico $150 (≤30s) · Estándar $250 (≤60s) · Premium $375. Cada nivel incluye uso orgánico + 90 días de uso pagado. Derechos: 12 meses +40% · perpetuo +125% · whitelisting +30%/mes. Paquetes: 3 videos −10% · 5 videos −15%.">Vertical 9:16, real-person style. Basic $150 (≤30s) · Standard $250 (≤60s) · Premium $375. Every tier includes organic use + 90 days of paid use. Rights: 12-month +40% · perpetual +125% · whitelisting +30%/mo. Bundles: 3-pack −10% · 5-pack −15%.</td><td class="p">$150–$375</td></tr>
+      <tr><td data-en="Faceless Video" data-es="Video sin rostro">Faceless Video</td><td class="d" data-en="Product video with no on-camera talent. Basic $60 · Standard $130 · Premium $270. Same rights stack and revision rules as UGC." data-es="Video de producto sin talento en cámara. Básico $60 · Estándar $130 · Premium $270. Los mismos derechos y reglas de revisión que UGC.">Product video with no on-camera talent. Basic $60 · Standard $130 · Premium $270. Same rights stack and revision rules as UGC.</td><td class="p">$60–$270</td></tr>
+      <tr><td data-en="Monthly Content Pack" data-es="Paquete mensual de contenido">Monthly Content Pack</td><td class="d" data-en="A month of publish-ready posts from one input, with a human review before anything goes live." data-es="Un mes de publicaciones listas a partir de una sola entrada, con revisión humana antes de que algo salga.">A month of publish-ready posts from one input, with a human review before anything goes live.</td><td class="p">$599<span data-en="/mo" data-es="/mes">/mo</span></td></tr>
+      <tr><td data-en="Branded Jingle" data-es="Jingle de marca">Branded Jingle</td><td class="d" data-en="Your audio logo — the sound your ads and videos sign with." data-es="Su logotipo sonoro: el sonido con el que firman sus anuncios y videos.">Your audio logo — the sound your ads and videos sign with.</td><td class="p">$239</td></tr>
+      <tr><td data-en="Design Pack" data-es="Paquete de diseño">Design Pack</td><td class="d" data-en="Menu, flyer and social graphics starter set from the studio. Scope fixed in writing before work starts." data-es="Set inicial de gráficos para menú, volantes y redes sociales, desde el estudio. Alcance fijado por escrito antes de comenzar.">Menu, flyer and social graphics starter set from the studio. Scope fixed in writing before work starts.</td><td class="p">$299</td></tr>
+    </table>
+    <p class="note rv" data-en="Two revision rounds on every website and video package; the Homepage Mockup includes one. Longer video briefs step up a tier or are quoted in writing." data-es="Dos rondas de revisión en cada paquete de sitio web y video; la maqueta de portada incluye una. Los encargos de video más largos suben de nivel o se cotizan por escrito.">Two revision rounds on every website and video package; the Homepage Mockup includes one. Longer video briefs step up a tier or are quoted in writing.</p>
+  </div>
+</section>
+
+<!-- ============ EXAMPLES / AD EXAMPLES ============ -->
+<section id="examples" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="Watch what we make" data-es="Vea lo que hacemos">Watch what we make</p>
+    <h2 class="rv" data-en="Examples and ad examples — labeled as what they are." data-es="Ejemplos y ejemplos de anuncios, etiquetados como lo que son.">Examples and ad examples — labeled as what they are.</h2>
+    <p class="lede rv" data-en="Fresh cuts are produced in-house and land in these frames as they are finished. Each sample sits beside its price and a route to start. Nothing here is dressed up as client work it is not." data-es="Las piezas nuevas se producen en casa y ocupan estos marcos al terminarse. Cada muestra va junto a su precio y una ruta para comenzar. Nada aquí se disfraza de trabajo de cliente que no es.">Fresh cuts are produced in-house and land in these frames as they are finished. Each sample sits beside its price and a route to start. Nothing here is dressed up as client work it is not.</p>
+    <div class="grid">
+      <article class="tile rv">
+        <div class="frame"><button class="play" type="button" data-slot aria-label="Play sample">▶</button><span class="slotnote" data-en="Sample · 9:16 · ≤30s" data-es="Muestra · 9:16 · ≤30s">Sample · 9:16 · ≤30s</span><span class="slotnote slotmsg" data-en="Fresh cut in production" data-es="Pieza nueva en producción">Fresh cut in production</span></div>
+        <span class="tag" data-en="Sample" data-es="Muestra">Sample</span>
+        <h3 data-en="Before-and-after showcase" data-es="Muestra de antes y después">Before-and-after showcase</h3>
+        <div class="price-line"><span class="n" data-en="Homepage Mockup" data-es="Maqueta de portada">Homepage Mockup</span><span class="p">$60</span></div>
+        <p data-en="The redesign story in thirty seconds — the fastest way a buyer understands what a new homepage does." data-es="La historia del rediseño en treinta segundos: la forma más rápida de que un comprador entienda lo que hace una portada nueva.">The redesign story in thirty seconds — the fastest way a buyer understands what a new homepage does.</p>
+        <div style="margin-top:16px"><a class="btn btn-gold btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a></div>
+      </article>
+      <article class="tile rv">
+        <div class="frame"><button class="play" type="button" data-slot aria-label="Play sample">▶</button><span class="slotnote" data-en="Sample · 9:16 · ≤30s" data-es="Muestra · 9:16 · ≤30s">Sample · 9:16 · ≤30s</span><span class="slotnote slotmsg" data-en="Fresh cut in production" data-es="Pieza nueva en producción">Fresh cut in production</span></div>
+        <span class="tag" data-en="Sample" data-es="Muestra">Sample</span>
+        <h3 data-en="Trades UGC" data-es="UGC para oficios">Trades UGC</h3>
+        <div class="price-line"><span class="n" data-en="UGC video" data-es="Video UGC">UGC video</span><span class="p" data-en="from $150" data-es="desde $150">from $150</span></div>
+        <p data-en="One vertical video, one hook, burned-in captions. Real-person style, made for trades and tourism." data-es="Un video vertical, un gancho, subtítulos integrados. Estilo persona real, hecho para oficios y turismo.">One vertical video, one hook, burned-in captions. Real-person style, made for trades and tourism.</p>
+        <div style="margin-top:16px"><a class="btn btn-gold btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a></div>
+      </article>
+      <article class="tile rv">
+        <div class="frame"><button class="play" type="button" data-slot aria-label="Play sample">▶</button><span class="slotnote" data-en="Sample · 9:16 · ≤30s" data-es="Muestra · 9:16 · ≤30s">Sample · 9:16 · ≤30s</span><span class="slotnote slotmsg" data-en="Fresh cut in production" data-es="Pieza nueva en producción">Fresh cut in production</span></div>
+        <span class="tag" data-en="Sample" data-es="Muestra">Sample</span>
+        <h3 data-en="Short hook" data-es="Gancho corto">Short hook</h3>
+        <div class="price-line"><span class="n" data-en="Faceless video" data-es="Video sin rostro">Faceless video</span><span class="p" data-en="from $60" data-es="desde $60">from $60</span></div>
+        <p data-en="One short video, no on-camera talent needed. The hook that stops the scroll." data-es="Un video corto, sin necesidad de talento en cámara. El gancho que detiene el desplazamiento.">One short video, no on-camera talent needed. The hook that stops the scroll.</p>
+        <div style="margin-top:16px"><a class="btn btn-gold btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a></div>
+      </article>
+    </div>
+
+    <h3 class="subhead rv" data-en="See the difference a mockup makes" data-es="Vea la diferencia que hace una maqueta">See the difference a mockup makes</h3>
+    <p class="lede rv" data-en="A Homepage Mockup is the design of your new homepage — your services, your photos, tap-to-call — drawn before anything is built. These frames are labeled concepts; real before-and-after captures land with client approval." data-es="Una maqueta de portada es el diseño de su nueva página principal — sus servicios, sus fotos, llamada con un toque — dibujado antes de construir nada. Estos marcos son conceptos etiquetados; las capturas reales de antes y después llegan con la aprobación del cliente.">A Homepage Mockup is the design of your new homepage — your services, your photos, tap-to-call — drawn before anything is built. These frames are labeled concepts; real before-and-after captures land with client approval.</p>
+    <div class="grid">
+      <article class="tile rv">
+        <div class="ba"><div class="b"><b data-en="Before — concept" data-es="Antes — concepto">Before — concept</b><span data-en="A homepage that lists services in a wall of text. No call button above the fold. Visitors leave to call a competitor." data-es="Una portada que lista servicios en una pared de texto. Sin botón de llamada visible. Los visitantes se van a llamar a un competidor.">A homepage that lists services in a wall of text. No call button above the fold. Visitors leave to call a competitor.</span></div><div class="a"><b data-en="After — concept" data-es="Después — concepto">After — concept</b><span data-en="The same business, redesigned: a headline that says what you do, tap-to-call in the header, services and photos in order." data-es="El mismo negocio, rediseñado: un titular que dice lo que hace, llamada con un toque en el encabezado, servicios y fotos en orden.">The same business, redesigned: a headline that says what you do, tap-to-call in the header, services and photos in order.</span></div></div>
+        <h3 data-en="Trade business homepage" data-es="Portada para negocio de oficios">Trade business homepage</h3>
+        <div class="price-line"><span class="n" data-en="Homepage Mockup" data-es="Maqueta de portada">Homepage Mockup</span><span class="p">$60</span></div>
+        <a class="btn btn-ghost btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a>
+      </article>
+      <article class="tile rv">
+        <div class="ba"><div class="b"><b data-en="Before — concept" data-es="Antes — concepto">Before — concept</b><span data-en="A booking page buried three taps deep. Customers give up and call — or don't." data-es="Una página de reservas enterrada a tres toques. Los clientes se rinden y llaman, o no.">A booking page buried three taps deep. Customers give up and call — or don't.</span></div><div class="a"><b data-en="After — concept" data-es="Después — concepto">After — concept</b><span data-en="Booking on the first screen, wired into the system the business already uses. No workflow change." data-es="Reservas en la primera pantalla, conectadas al sistema que el negocio ya usa. Sin cambiar su forma de trabajar.">Booking on the first screen, wired into the system the business already uses. No workflow change.</span></div></div>
+        <h3 data-en="Service business homepage" data-es="Portada para negocio de servicios">Service business homepage</h3>
+        <div class="price-line"><span class="n" data-en="Homepage Mockup" data-es="Maqueta de portada">Homepage Mockup</span><span class="p">$60</span></div>
+        <a class="btn btn-ghost btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a>
+      </article>
+      <article class="tile rv">
+        <div class="ba"><div class="b"><b data-en="Before — concept" data-es="Antes — concepto">Before — concept</b><span data-en="A site that looks the same on a phone as on a desk — squeezed, slow, and hard to read." data-es="Un sitio que se ve igual en el teléfono que en el escritorio: apretado, lento y difícil de leer.">A site that looks the same on a phone as on a desk — squeezed, slow, and hard to read.</span></div><div class="a"><b data-en="After — concept" data-es="Después — concepto">After — concept</b><span data-en="Built phone-first: one column, thumb-sized targets, the phone number always one tap away." data-es="Pensado para el teléfono: una columna, botones al tamaño del pulgar y el número siempre a un toque.">Built phone-first: one column, thumb-sized targets, the phone number always one tap away.</span></div></div>
+        <h3 data-en="Phone-first homepage" data-es="Portada pensada para el teléfono">Phone-first homepage</h3>
+        <div class="price-line"><span class="n" data-en="Homepage Mockup" data-es="Maqueta de portada">Homepage Mockup</span><span class="p">$60</span></div>
+        <a class="btn btn-ghost btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTIMATOR ============ -->
+<section id="estimator" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="Scope estimator" data-es="Cotizador de alcance">Scope estimator</p>
+    <h2 class="rv" data-en="Build your scope. Land on your price." data-es="Arme su alcance. Llegue a su precio.">Build your scope. Land on your price.</h2>
+    <p class="lede rv" data-en="Answer three questions. The estimator places you on the published tier — the same price you see on the menu above. The estimate is the quote's first draft, not a teaser." data-es="Responda tres preguntas. El cotizador lo ubica en el nivel publicado: el mismo precio del menú de arriba. La estimación es el primer borrador de su cotización, no un anzuelo.">Answer three questions. The estimator places you on the published tier — the same price you see on the menu above. The estimate is the quote's first draft, not a teaser.</p>
+    <div class="est rv">
+      <div>
+        <fieldset>
+          <legend data-en="1 · What are we building?" data-es="1 · ¿Qué vamos a construir?">1 · What are we building?</legend>
+          <div class="chips" id="chKind">
+            <button class="chip on" type="button" data-v="new" data-en="New website" data-es="Sitio nuevo">New website</button>
+            <button class="chip" type="button" data-v="redo" data-en="Redesign" data-es="Rediseño">Redesign</button>
+            <button class="chip" type="button" data-v="landing" data-en="Landing page" data-es="Página de destino">Landing page</button>
+          </div>
+        </fieldset>
+        <fieldset id="fsSize">
+          <legend data-en="2 · How big?" data-es="2 · ¿Qué tamaño?">2 · How big?</legend>
+          <div class="chips" id="chSize">
+            <button class="chip on" type="button" data-v="s" data-en="Up to 5 pages" data-es="Hasta 5 páginas">Up to 5 pages</button>
+            <button class="chip" type="button" data-v="m" data-en="6–12 pages" data-es="6–12 páginas">6–12 pages</button>
+            <button class="chip" type="button" data-v="l" data-en="13+ / custom" data-es="13+ / a medida">13+ / custom</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-en="3 · Add automation" data-es="3 · Agregue automatización">3 · Add automation</legend>
+          <div class="chips" id="chAuto">
+            <button class="chip" type="button" data-v="359" data-en="Missed-call text-back · $359" data-es="Respuesta a llamadas perdidas · $359">Missed-call text-back · $359</button>
+            <button class="chip" type="button" data-v="359b" data-en="AI booking assistant · $359" data-es="Asistente de reservas IA · $359">AI booking assistant · $359</button>
+            <button class="chip" type="button" data-v="719" data-en="AI phone agent · $719" data-es="Agente telefónico IA · $719">AI phone agent · $719</button>
+            <button class="chip" type="button" data-v="600" data-en="Invoice processing · $600" data-es="Procesamiento de facturas · $600">Invoice processing · $600</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-en="4 · Language" data-es="4 · Idioma">4 · Language</legend>
+          <div class="chips" id="chLang">
+            <button class="chip on" type="button" data-v="en" data-en="English" data-es="Inglés">English</button>
+            <button class="chip" type="button" data-v="bi" data-en="English + Spanish" data-es="Inglés + Español">English + Spanish</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="estout" aria-live="polite">
+        <p class="flabel" data-en="Your tier" data-es="Su nivel" style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600">Your tier</p>
+        <p class="t" id="estTier">Starter Website</p>
+        <p class="big" id="estPrice">$2,500</p>
+        <p class="mo" id="estNote">One-time. 50% to begin, 50% on delivery.</p>
+        <div class="row">
+          <a class="btn btn-gold btn-sm" href="#book" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</a>
+          <a class="btn btn-ghost btn-sm" href="tel:+19074147574" data-en="Book a call" data-es="Agende una llamada">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF OF LIFE + AUTOMATION CASE ============ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="Latest from the studio" data-es="Lo último del estudio">Latest from the studio</p>
+    <h2 class="rv" data-en="A pulse, dated." data-es="Un pulso, con fecha.">A pulse, dated.</h2>
+    <div class="feed rv">
+      <div class="frow"><span class="d" data-en="Dec 2026" data-es="Dic 2026">Dec 2026</span><p><b data-en="Our own house, rebuilt." data-es="Nuestra propia casa, reconstruida.">Our own house, rebuilt.</b> <span data-en="The DCS site itself: cinematic design system, one price per line, full English/Spanish parity — the standard we sell, on our own door." data-es="El propio sitio de DCS: sistema de diseño cinematográfico, un precio por línea, paridad completa inglés/español: el estándar que vendemos, en nuestra propia puerta.">The DCS site itself: cinematic design system, one price per line, full English/Spanish parity — the standard we sell, on our own door.</span></p></div>
+      <div class="frow"><span class="d" data-en="Dec 2026" data-es="Dic 2026">Dec 2026</span><p><b>A Five Drywall.</b> <span data-en="Site live on its own domain — afivedrywall.com — with bilingual pages and tap-to-call throughout." data-es="Sitio en vivo en su propio dominio, afivedrywall.com, con páginas bilingües y llamada con un toque en todo el sitio.">Site live on its own domain — afivedrywall.com — with bilingual pages and tap-to-call throughout.</span></p></div>
+      <div class="frow"><span class="d" data-en="Nov 2026" data-es="Nov 2026">Nov 2026</span><p><b>Denali Quality Homes.</b> <span data-en="Build film live on the homepage, over a gallery of real houses." data-es="Video de obra en vivo en la portada, sobre una galería de casas reales.">Build film live on the homepage, over a gallery of real houses.</span></p></div>
+      <div class="frow"><span class="d" data-en="Nov 2026" data-es="Nov 2026">Nov 2026</span><p><b>True Owner Recovery.</b> <span data-en="23 videos published on the education channel we produce." data-es="23 videos publicados en el canal educativo que producimos.">23 videos published on the education channel we produce.</span></p></div>
+    </div>
+
+    <h3 class="subhead rv" data-en="This site runs what we sell" data-es="Este sitio usa lo que vendemos">This site runs what we sell</h3>
+    <p class="lede rv" data-en="Automation is our open lane — no Alaska competitor leads with it. So the case study is our own funnel: missed calls to our number get an automatic text-back, every delivery triggers a review request, and every fact on this page also exists as structured data Google and the AI search tools can read and cite." data-es="La automatización es nuestro carril abierto: ningún competidor de Alaska lo lidera. Por eso el caso de estudio es nuestro propio embudo: las llamadas perdidas a nuestro número reciben un texto automático, cada entrega activa una solicitud de reseña, y cada dato de esta página existe también como datos estructurados que Google y las búsquedas con IA pueden leer y citar.">Automation is our open lane — no Alaska competitor leads with it. So the case study is our own funnel: missed calls to our number get an automatic text-back, every delivery triggers a review request, and every fact on this page also exists as structured data Google and the AI search tools can read and cite.</p>
+    <p class="honest rv"><b data-en="Google reviews: none yet." data-es="Reseñas de Google: ninguna todavía.">Google reviews: none yet.</b> <span data-en="The review engine runs from launch: the ask goes out on day 3 after a delivery, a nudge on day 10, a final ask on day 30. Reviews land on this page as they arrive — nothing is shown until it is real." data-es="El motor de reseñas corre desde el lanzamiento: la solicitud sale el día 3 tras una entrega, un recordatorio el día 10 y una última solicitud el día 30. Las reseñas llegan a esta página cuando existen; nada se muestra hasta que es real.">The review engine runs from launch: the ask goes out on day 3 after a delivery, a nudge on day 10, a final ask on day 30. Reviews land on this page as they arrive — nothing is shown until it is real.</span></p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="Straight answers" data-es="Respuestas directas">Straight answers</p>
+    <h2 class="rv" data-en="Questions we get asked" data-es="Preguntas frecuentes">Questions we get asked</h2>
+    <div class="faq rv">
+      <details>
+        <summary data-en="Why does a build cost what it costs?" data-es="¿Por qué una construcción cuesta lo que cuesta?">Why does a build cost what it costs?</summary>
+        <p data-en="Because it is composed of named parts, each priced: the design system (custom type, motion and film), the build itself, the automation installed inside it, bilingual parity, and the local search structure underneath. On the flagship tier those parts are listed on the menu, not bundled into a mystery number. You can remove a part and watch the price change — that is what a price composed of parts means." data-es="Porque está compuesto de partes con nombre, cada una con precio: el sistema de diseño (tipografía, movimiento y video a medida), la construcción misma, la automatización instalada dentro, la paridad bilingüe y la estructura de búsqueda local debajo. En el nivel insignia esas partes están listadas en el menú, no escondidas en un número misterioso. Usted puede quitar una parte y ver cómo cambia el precio: eso significa un precio compuesto de partes.">Because it is composed of named parts, each priced: the design system (custom type, motion and film), the build itself, the automation installed inside it, bilingual parity, and the local search structure underneath. On the flagship tier those parts are listed on the menu, not bundled into a mystery number. You can remove a part and watch the price change — that is what a price composed of parts means.</p>
+      </details>
+      <details>
+        <summary data-en="Do I own the website?" data-es="¿El sitio web es mío?">Do I own the website?</summary>
+        <p data-en="Completely. You own the domain, the hosting account and the code. Every credential and the documentation are handed over at launch. We do not hold sites hostage behind a monthly fee — care plans are optional and cancellable any time." data-es="Por completo. Usted es dueño del dominio, la cuenta de alojamiento y el código. Cada credencial y la documentación se entregan al lanzar. No retenemos sitios como rehenes detrás de una mensualidad: los planes de cuidado son opcionales y cancelables en cualquier momento.">Completely. You own the domain, the hosting account and the code. Every credential and the documentation are handed over at launch. We do not hold sites hostage behind a monthly fee — care plans are optional and cancellable any time.</p>
+      </details>
+      <details>
+        <summary data-en="What if I don't like it?" data-es="¿Y si no me gusta?">What if I don't like it?</summary>
+        <p data-en="The first payment covers the build to a reviewable state. If what you see doesn't match what we agreed in writing, you don't pay the second half and owe nothing further. Two rounds of revisions are included in every website and video package; the Homepage Mockup includes one revision round." data-es="El primer pago cubre la construcción hasta un estado revisable. Si lo que ve no coincide con lo acordado por escrito, no paga la segunda mitad y no debe nada más. Dos rondas de revisión están incluidas en cada paquete de sitio web y video; la maqueta de portada incluye una ronda.">The first payment covers the build to a reviewable state. If what you see doesn't match what we agreed in writing, you don't pay the second half and owe nothing further. Two rounds of revisions are included in every website and video package; the Homepage Mockup includes one revision round.</p>
+      </details>
+      <details>
+        <summary data-en="How long does it take?" data-es="¿Cuánto tiempo toma?">How long does it take?</summary>
+        <p data-en="Starter Site: typically 1–2 weeks from approved scope. Growth Site: 2–4 weeks. Automation work depends on how many systems are involved and gets a firm date in the written quote. If a date is going to slip, you hear it from us before it does." data-es="Sitio Inicial: típicamente 1–2 semanas desde el alcance aprobado. Sitio Crecimiento: 2–4 semanas. El trabajo de automatización depende de cuántos sistemas incluya y recibe una fecha firme en la cotización escrita. Si una fecha va a moverse, lo sabrá por nosotros antes de que ocurra.">Starter Site: typically 1–2 weeks from approved scope. Growth Site: 2–4 weeks. Automation work depends on how many systems are involved and gets a firm date in the written quote. If a date is going to slip, you hear it from us before it does.</p>
+      </details>
+      <details>
+        <summary data-en="Do I have to take a care plan?" data-es="¿Tengo que tomar un plan de cuidado?">Do I have to take a care plan?</summary>
+        <p data-en="No. Every project includes 30 days free. After that, nothing continues and nothing is billed unless you pick a plan — paid Care starts only if you opt in. If you do pick one, cancelling is one email, any time." data-es="No. Cada proyecto incluye 30 días gratis. Después, nada continúa ni se cobra a menos que usted elija un plan: el cuidado pagado empieza solo si usted lo acepta. Si elige uno, cancelar es un solo correo, en cualquier momento.">No. Every project includes 30 days free. After that, nothing continues and nothing is billed unless you pick a plan — paid Care starts only if you opt in. If you do pick one, cancelling is one email, any time.</p>
+      </details>
+      <details>
+        <summary data-en="What does one price per line mean?" data-es="¿Qué significa un precio por línea?">What does one price per line mean?</summary>
+        <p data-en="Every service has one price, shown on the menu. The price in the written scope is the price you pay — 50% to begin, 50% on delivery. Monthly plans bill at the shown rate and cancel with one email, any time." data-es="Cada servicio tiene un precio, mostrado en el menú. El precio del alcance escrito es el precio que usted paga: 50% al inicio, 50% a la entrega. Los planes mensuales cobran la tarifa mostrada y se cancelan con un correo, en cualquier momento.">Every service has one price, shown on the menu. The price in the written scope is the price you pay — 50% to begin, 50% on delivery. Monthly plans bill at the shown rate and cancel with one email, any time.</p>
+      </details>
+      <details>
+        <summary data-en="How can a small studio deliver this?" data-es="¿Cómo puede un estudio pequeño entregar esto?">How can a small studio deliver this?</summary>
+        <p data-en="Years of building our own products means the repetitive parts of a web build are already solved — our testing, deployment and QA tooling is written and battle-tested. We spend our time on the parts specific to your business, not reinventing the plumbing. Every client-facing deliverable is reviewed and approved by a person before it ships, and you always have someone to call." data-es="Años construyendo nuestros propios productos significan que las partes repetitivas de un sitio ya están resueltas: nuestras herramientas de prueba, despliegue y calidad están escritas y probadas. Dedicamos el tiempo a lo específico de su negocio, no a reinventar la plomería. Cada entrega al cliente la revisa y aprueba una persona antes de salir, y usted siempre tiene a quién llamar.">Years of building our own products means the repetitive parts of a web build are already solved — our testing, deployment and QA tooling is written and battle-tested. We spend our time on the parts specific to your business, not reinventing the plumbing. Every client-facing deliverable is reviewed and approved by a person before it ships, and you always have someone to call.</p>
+      </details>
+      <details>
+        <summary data-en="Do you work in Spanish?" data-es="¿Trabajan en español?">Do you work in Spanish?</summary>
+        <p data-en="Yes — fully. This entire site exists in Spanish at the same quality as the English (use the EN/ES switch at the top), and client builds carry the same parity: pages, prices, FAQ and captions. In the Mat-Su and across Alaska, that is not a courtesy. It is half the market." data-es="Sí, por completo. Todo este sitio existe en español con la misma calidad que el inglés (use el botón EN/ES arriba), y los trabajos de clientes llevan la misma paridad: páginas, precios, preguntas y subtítulos. En Mat-Su y en todo Alaska, esto no es una cortesía. Es la mitad del mercado.">Yes — fully. This entire site exists in Spanish at the same quality as the English (use the EN/ES switch at the top), and client builds carry the same parity: pages, prices, FAQ and captions. In the Mat-Su and across Alaska, that is not a courtesy. It is half the market.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOWNS ============ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="Where we work" data-es="Dónde trabajamos">Where we work</p>
+    <h2 class="rv" data-en="Wasilla first. Then the towns the field forgot." data-es="Wasilla primero. Luego los pueblos que el mercado olvidó.">Wasilla first. Then the towns the field forgot.</h2>
+    <p class="lede rv" data-en="We serve Wasilla, Palmer, Anchorage, Eagle River and the Mat-Su Borough — and Alaska's white-space towns, where a strong site has the field nearly to itself. Every town page carries the same film, estimator and production value as this one." data-es="Servimos a Wasilla, Palmer, Anchorage, Eagle River y el borough de Mat-Su, y a los pueblos de Alaska con espacio abierto, donde un sitio fuerte tiene el campo casi para él solo. Cada página de pueblo lleva el mismo video, cotizador y nivel de producción que esta.">We serve Wasilla, Palmer, Anchorage, Eagle River and the Mat-Su Borough — and Alaska's white-space towns, where a strong site has the field nearly to itself. Every town page carries the same film, estimator and production value as this one.</p>
+    <div class="towns rv">
+      <a class="town" href="wasilla.html">Wasilla</a>
+      <a class="town" href="palmer.html">Palmer</a>
+      <a class="town" href="anchorage.html">Anchorage</a>
+      <a class="town ws" href="sitka.html">Sitka</a>
+      <a class="town ws" href="ketchikan.html">Ketchikan</a>
+      <a class="town ws" href="homer.html">Homer</a>
+      <a class="town ws" href="kodiak.html">Kodiak</a>
+      <a class="town ws" href="bethel.html">Bethel</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker rv" data-en="Start here" data-es="Comience aquí">Start here</p>
+    <h2 class="rv" data-en="Tell us what you need built." data-es="Cuéntenos qué necesita construir.">Tell us what you need built.</h2>
+    <p class="lede rv" data-en="Every real inquiry gets a reply within one business day: a quote, a question, or an honest “we're not the right studio for this.” Not sure yet? Ask for the free homepage teardown — a short written audit of what a visitor sees in the first six seconds, and what to fix first." data-es="Cada consulta real recibe respuesta en un día hábil: una cotización, una pregunta o un honesto «no somos el estudio adecuado para esto». ¿Aún no está seguro? Pida la revisión gratuita de su portada: una auditoría escrita y breve de lo que un visitante ve en los primeros seis segundos y qué corregir primero.">Every real inquiry gets a reply within one business day: a quote, a question, or an honest “we're not the right studio for this.” Not sure yet? Ask for the free homepage teardown — a short written audit of what a visitor sees in the first six seconds, and what to fix first.</p>
+    <div class="book rv">
+      <div class="bookgrid">
+        <div>
+          <p class="flabel" style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600" data-en="Direct lines" data-es="Líneas directas">Direct lines</p>
+          <div class="direct">
+            <a href="tel:+19074147574"><span data-en="Call" data-es="Llamar">Call</span><b>(907) 414-7574</b></a>
+            <a href="sms:+19074147574"><span data-en="Text" data-es="Texto">Text</span><b>(907) 414-7574</b></a>
+            <a href="mailto:digitalconsultingstudios@gmail.com"><span data-en="Email" data-es="Correo">Email</span><b style="font-size:15px">digitalconsultingstudios@gmail.com</b></a>
+          </div>
+          <p class="note" data-en="Fixed price agreed up front. 50% to start, 50% on delivery. Full ownership handed over at launch. Monday–Friday, 9:00–18:00 AKST." data-es="Precio fijo acordado por adelantado. 50% al inicio, 50% a la entrega. Propiedad total entregada al lanzar. Lunes a viernes, 9:00–18:00 AKST.">Fixed price agreed up front. 50% to start, 50% on delivery. Full ownership handed over at launch. Monday–Friday, 9:00–18:00 AKST.</p>
+        </div>
+        <form id="quoteForm">
+          <div class="frow2">
+            <div><label for="fName" data-en="Your name" data-es="Su nombre">Your name</label><input id="fName" required autocomplete="name"></div>
+            <div><label for="fEmail" data-en="Email" data-es="Correo">Email</label><input id="fEmail" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="frow2">
+            <div><label for="fPhone" data-en="Phone (optional)" data-es="Teléfono (opcional)">Phone (optional)</label><input id="fPhone" type="tel" autocomplete="tel"></div>
+            <div><label for="fNeed" data-en="What do you need?" data-es="¿Qué necesita?">What do you need?</label>
+              <select id="fNeed">
+                <option data-en="A website" data-es="Un sitio web">A website</option>
+                <option data-en="Automation / AI systems" data-es="Automatización / sistemas de IA">Automation / AI systems</option>
+                <option data-en="Video / content" data-es="Video / contenido">Video / content</option>
+                <option data-en="Advertising" data-es="Publicidad">Advertising</option>
+                <option data-en="The free homepage teardown" data-es="La revisión gratuita de portada">The free homepage teardown</option>
+                <option data-en="Something else" data-es="Otra cosa">Something else</option>
+              </select></div>
+          </div>
+          <label for="fMsg" data-en="Tell us about the project" data-es="Cuéntenos del proyecto">Tell us about the project</label>
+          <textarea id="fMsg"></textarea>
+          <p class="note" data-en="Do not include passwords, payment-card numbers or sensitive identity documents. No newsletter, no automated sales sequence — a person replies." data-es="No incluya contraseñas, números de tarjeta ni documentos de identidad sensibles. Sin boletines ni secuencias automáticas de venta: responde una persona.">Do not include passwords, payment-card numbers or sensitive identity documents. No newsletter, no automated sales sequence — a person replies.</p>
+          <div style="margin-top:18px"><button class="btn btn-gold" type="submit" data-en="Start Your Project Today" data-es="Comience su proyecto hoy">Start Your Project Today</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAIN FACTS (SEO / AI SEARCH) ============ -->
+<section class="facts">
+  <div class="wrap">
+    <p class="kicker" data-en="The facts, plainly" data-es="Los datos, sin rodeos">The facts, plainly</p>
+    <div class="cols">
+      <div>
+        <h4 data-en="Services & prices" data-es="Servicios y precios">Services &amp; prices</h4>
+        <ul>
+          <li>Website Starter — $2,500 · Growth — $4,000 · Site + Automation — $7,500 · Custom — from $7,500</li>
+          <li>Homepage Mockup — $60 · Landing Page — $355 / $595 / $955</li>
+          <li>Care plans — $179 / $479 / $1,079 per month</li>
+          <li>Ads setup — $500 · Ads management — $750/mo Starter · $800/mo Video</li>
+          <li>AI assistants — $359 / $599 / $959 · AI Phone Agent — $719 · Missed-Call Text-Back — $359</li>
+          <li>Invoice Processing — $600 setup + from $200/mo</li>
+          <li>UGC video — $150 / $250 / $375 · Faceless video — $60 / $130 / $270</li>
+          <li>Monthly Content Pack — $599/mo · Branded Jingle — $239 · Design Pack — $299</li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Service area" data-es="Zona de servicio">Service area</h4>
+        <p data-en="Wasilla, Palmer, Anchorage, Eagle River and the Mat-Su Borough, Alaska — plus Sitka, Ketchikan, Homer, Kodiak and Bethel. Niche: Alaska trade businesses (drywall, builders, repair, contractors) and tourism businesses (lodges, charters, studios), with automation as the differentiator." data-es="Wasilla, Palmer, Anchorage, Eagle River y el borough de Mat-Su, Alaska, además de Sitka, Ketchikan, Homer, Kodiak y Bethel. Nicho: negocios de oficios de Alaska (drywall, constructores, reparación, contratistas) y de turismo (lodges, charters, estudios), con la automatización como diferenciador.">Wasilla, Palmer, Anchorage, Eagle River and the Mat-Su Borough, Alaska — plus Sitka, Ketchikan, Homer, Kodiak and Bethel. Niche: Alaska trade businesses (drywall, builders, repair, contractors) and tourism businesses (lodges, charters, studios), with automation as the differentiator.</p>
+      </div>
+      <div>
+        <h4 data-en="Business" data-es="El negocio">Business</h4>
+        <ul>
+          <li>Digital Consulting Studios</li>
+          <li>Wasilla, Alaska</li>
+          <li>(907) 414-7574</li>
+          <li>digitalconsultingstudios@gmail.com</li>
+          <li data-en="Hours: Monday–Friday, 9:00–18:00 AKST" data-es="Horario: lunes a viernes, 9:00–18:00 AKST">Hours: Monday–Friday, 9:00–18:00 AKST</li>
+          <li data-en="One price per line. 50% to begin, 50% on delivery. Client owns domain, hosting and code." data-es="Un precio por línea. 50% al inicio, 50% a la entrega. El cliente es dueño del dominio, el alojamiento y el código.">One price per line. 50% to begin, 50% on delivery. Client owns domain, hosting and code.</li>
+          <li data-en="Full English and Spanish parity on every page." data-es="Paridad completa inglés y español en cada página.">Full English and Spanish parity on every page.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h5>Digital Consulting Studios</h5>
+        <p data-en="Websites, digital presence, advertising and visual production — designed to work together. Wasilla, Alaska." data-es="Sitios web, presencia digital, publicidad y producción visual, diseñados para trabajar juntos. Wasilla, Alaska.">Websites, digital presence, advertising and visual production — designed to work together. Wasilla, Alaska.</p>
+      </div>
+      <div>
+        <h5 data-en="Houses" data-es="Casas">Houses</h5>
+        <p><a href="#houses" data-en="01 · Websites & Presence" data-es="01 · Sitios web y presencia">01 · Websites &amp; Presence</a><br>
+        <a href="#houses" data-en="02 · Automation & Systems" data-es="02 · Automatización y sistemas">02 · Automation &amp; Systems</a><br>
+        <a href="#houses" data-en="03 · Content & Video" data-es="03 · Contenido y video">03 · Content &amp; Video</a><br>
+        <a href="#estimator" data-en="Scope estimator" data-es="Cotizador de alcance">Scope estimator</a></p>
+      </div>
+      <div>
+        <h5 data-en="Contact" data-es="Contacto">Contact</h5>
+        <p><a href="tel:+19074147574">(907) 414-7574</a><br>
+        <a href="mailto:digitalconsultingstudios@gmail.com">digitalconsultingstudios@gmail.com</a><br>
+        <span data-en="Monday–Friday, 9:00–18:00 AKST" data-es="Lunes a viernes, 9:00–18:00 AKST">Monday–Friday, 9:00–18:00 AKST</span></p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Digital Consulting Studios · Wasilla, Alaska</span>
+      <span data-en="Built by the studio, on the studio's own standard." data-es="Construido por el estudio, con el estándar del propio estudio.">Built by the studio, on the studio's own standard.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var lang="en";
+  /* ---------- starfield ---------- */
+  var cv=document.getElementById("stars"),cx=cv.getContext("2d"),stars=[],W,H;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=[];
+    for(var i=0;i<Math.min(150,innerWidth/9);i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:.4+Math.random()*.8});}
+  size();addEventListener("resize",size);
+  (function draw(t){cx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i];var a=.25+.55*Math.abs(Math.sin(t*.0004*s.s+s.p));
+      cx.globalAlpha=a;cx.fillStyle=i%7===0?"#d9b45c":"#c9ccd6";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.29);cx.fill();}
+    cx.globalAlpha=1;requestAnimationFrame(draw);})(0);
+  /* ---------- header + progress ---------- */
+  var hdr=document.getElementById("hdr"),prog=document.getElementById("progress");
+  addEventListener("scroll",function(){
+    hdr.classList.toggle("scrolled",scrollY>30);
+    var h=document.documentElement;prog.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+"%";
+    filmBeat();
+  },{passive:true});
+  /* ---------- reveal ---------- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  /* ---------- crest tilt + card glow ---------- */
+  var crest=document.getElementById("crest");
+  if(matchMedia("(pointer:fine)").matches){
+    addEventListener("mousemove",function(e){
+      var dx=(e.clientX/innerWidth-.5),dy=(e.clientY/innerHeight-.5);
+      if(crest)crest.style.transform="perspective(900px) rotateY("+(dx*10)+"deg) rotateX("+(-dy*8)+"deg)";
+    },{passive:true});
+    document.querySelectorAll(".case,.tile,.tier").forEach(function(c){
+      c.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect();
+        c.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+        c.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");});
+    });
+  }
+  /* ---------- film beats ---------- */
+  var beats={
+    en:[["Beat 1 — The Website","A homepage that says what you do, shows what it costs, and puts the phone number one tap away."],
+        ["Beat 2 — The Film","Vertical creative that stops the scroll: your work, your town, your name — captioned in English and Spanish."],
+        ["Beat 3 — The Presence","Found in search, answered by automation, reviewed by real customers. The house, working while you work."]],
+    es:[["Acto 1 — El sitio web","Una portada que dice lo que hace, muestra lo que cuesta y pone el teléfono a un toque."],
+        ["Acto 2 — El video","Creatividad vertical que detiene el desplazamiento: su trabajo, su pueblo, su nombre, con subtítulos en inglés y español."],
+        ["Acto 3 — La presencia","Encontrado en las búsquedas, atendido por automatización, reseñado por clientes reales. La casa, trabajando mientras usted trabaja."]]};
+  var stage=document.getElementById("filmstage"),bT=document.getElementById("beatTitle"),bX=document.getElementById("beatText"),
+      dots=document.querySelectorAll(".beatdots i"),emb=document.getElementById("filmEmblem"),curBeat=-1;
+  function setBeat(i){if(i===curBeat)return;curBeat=i;var b=beats[lang][i];
+    bT.textContent=b[0];bX.textContent=b[1];
+    dots.forEach(function(d,j){d.classList.toggle("on",j===i)});
+    emb.style.transform="scale("+(1+i*.05)+") rotate("+((i-1)*2.5)+"deg)";
+    emb.style.filter="drop-shadow(0 10px "+(26+i*10)+"px rgba(217,180,92,"+(.18+i*.1)+"))";}
+  function filmBeat(){if(!stage)return;var r=stage.getBoundingClientRect();
+    var p=(innerHeight*.75-r.top)/(r.height);p=Math.max(0,Math.min(.999,p));setBeat(Math.floor(p*3));}
+  setBeat(0);
+  /* ---------- sample slots ---------- */
+  document.querySelectorAll("[data-slot]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var m=b.parentElement.querySelector(".slotmsg");
+      m.textContent=(lang==="es")?"En producción — este marco es su hogar":"In production — this frame is its home";
+      b.style.transform="scale(1.12)";setTimeout(function(){b.style.transform=""},220);
+    });});
+  /* ---------- estimator ---------- */
+  var kind="new",sizeV="s",bi=false,auto={};
+  function single(id,fn){var box=document.getElementById(id);
+    box.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;
+      box.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});b.classList.add("on");fn(b.dataset.v);render();});}
+  single("chKind",function(v){kind=v;document.getElementById("fsSize").style.display=(v==="landing")?"none":"";});
+  single("chSize",function(v){sizeV=v});
+  single("chLang",function(v){bi=(v==="bi")});
+  document.getElementById("chAuto").addEventListener("click",function(e){
+    var b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");
+    var v=b.dataset.v;if(b.classList.contains("on"))auto[v]=1;else delete auto[v];render();});
+  function money(n){return "$"+n.toLocaleString("en-US")}
+  function render(){
+    var tier,price;
+    if(kind==="landing"){tier=(lang==="es")?"Página de destino":"Landing Page";price=355;}
+    else if(sizeV==="s"){tier=(lang==="es")?"Sitio Inicial":"Starter Website";price=2500;}
+    else if(sizeV==="m"){tier=(lang==="es")?"Sitio Crecimiento":"Growth Website";price=4000;}
+    else{tier=(lang==="es")?"Sitio + Automatización":"Site + Automation";price=7500;}
+    if(kind!=="landing"&&bi&&price===2500){tier=(lang==="es")?"Sitio Crecimiento":"Growth Website";price=4000;}
+    var add=0,inv=false;
+    Object.keys(auto).forEach(function(k){add+=(k==="359b")?359:parseInt(k,10);if(k==="600")inv=true;});
+    var total=price+add;
+    document.getElementById("estTier").textContent=tier+(add?((lang==="es")?" + automatización":" + automation"):"");
+    document.getElementById("estPrice").textContent=money(total);
+    var note=(lang==="es")?"Pago único. 50% al inicio, 50% a la entrega.":"One-time. 50% to begin, 50% on delivery.";
+    if(bi&&kind!=="landing")note+=" "+((lang==="es")?"Paridad inglés/español incluida.":"English/Spanish parity included.");
+    if(inv)note+=" "+((lang==="es")?"Facturación: desde $200/mes tras la configuración.":"Invoice processing: from $200/mo after setup.");
+    document.getElementById("estNote").textContent=note;
+  }
+  render();
+  /* ---------- language ---------- */
+  function setLang(l){lang=l;document.documentElement.lang=l;
+    document.querySelectorAll("[data-en]").forEach(function(el){el.textContent=el.dataset[l];});
+    document.getElementById("btnEN").classList.toggle("on",l==="en");
+    document.getElementById("btnES").classList.toggle("on",l==="es");
+    curBeat=-1;filmBeat();render();}
+  document.getElementById("btnEN").addEventListener("click",function(){setLang("en")});
+  document.getElementById("btnES").addEventListener("click",function(){setLang("es")});
+  /* ---------- quote form -> email ---------- */
+  document.getElementById("quoteForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var g=function(id){return document.getElementById(id).value.trim()};
+    var subj=encodeURIComponent("Project inquiry — "+g("fName"));
+    var body=encodeURIComponent("Name: "+g("fName")+"\nEmail: "+g("fEmail")+"\nPhone: "+g("fPhone")+"\nNeed: "+g("fNeed")+"\n\n"+g("fMsg"));
+    location.href="mailto:digitalconsultingstudios@gmail.com?subject="+subj+"&body="+body;
+  });
+})();
+</script>
+</body>
+</html>
